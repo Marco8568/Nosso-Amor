@@ -1,0 +1,654 @@
+
+:root {
+    --fundo: #10070d;
+    --painel: #1c0b15;
+    --vinho: #401020;
+    --vinho-claro: #5c1933;
+    --rosa: #ff8fba;
+    --rosa-claro: #ffd3e3;
+    --texto: #fff0f6;
+    --borda: #59233c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--fundo);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+        radial-gradient(ellipse at top, #351020 0%, transparent 55%),
+        var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+    width: min(100%, 520px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 22px 22px 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.topo {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.topo p {
+    color: var(--rosa);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+
+.mini-coracao {
+    color: var(--rosa);
+    font-size: 25px;
+}
+
+.tela {
+    display: none;
+    animation: aparecer 0.35s ease;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    text-align: center;
+    padding: 15px 5px 25px;
+}
+
+.coracao-grande {
+    color: var(--rosa);
+    font-size: 70px;
+    line-height: 1.3;
+    text-shadow: 0 0 30px #ff4e9566;
+    animation: pulsar 1.8s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+h1 {
+    color: var(--rosa-claro);
+    font-size: clamp(32px, 9vw, 45px);
+    margin: 8px 0;
+}
+
+h2 {
+    text-align: center;
+    color: var(--rosa);
+    font-size: 27px;
+    margin: 22px 0 10px;
+}
+
+h3 {
+    color: var(--rosa-claro);
+}
+
+.subtitulo {
+    font-size: 19px;
+    color: var(--texto);
+}
+
+.subtitulo span {
+    color: var(--rosa);
+}
+
+.descricao,
+.introducao {
+    color: #d8b5c5;
+    line-height: 1.7;
+    text-align: center;
+    font-size: 15px;
+}
+
+.descricao {
+    max-width: 340px;
+    margin: 18px auto 0;
+}
+
+.botoes {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.botao {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 15px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--vinho), #29101d);
+    color: var(--rosa-claro);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    opacity: 1;
+    filter: none;
+    box-shadow: none;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.botao span {
+    color: var(--rosa);
+    margin-right: 8px;
+}
+
+.botao:hover {
+    background: linear-gradient(135deg, var(--vinho-claro), var(--vinho));
+}
+
+.botao:active {
+    transform: scale(0.97);
+}
+
+/* Botões principais continuam com destaque */
+.botao.principal {
+    background: linear-gradient(135deg, #7c2348, #451329);
+    border-color: #a13b66;
+    color: #fff4f8;
+}
+
+.botao.principal:hover {
+    background: linear-gradient(135deg, #8a2a50, #50172f);
+}
+
+.voltar {
+    border: 0;
+    background: transparent;
+    color: var(--rosa);
+    font-size: 15px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    color: var(--rosa-claro);
+    font-size: 14px;
+    margin: 20px 0 8px;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 51px;
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #21101b;
+    color: white;
+    outline: none;
+    color-scheme: dark;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px #ff8fba20;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #b994a6;
+}
+
+form .botao,
+#calcular-tempo,
+#calcular-idades {
+    margin-top: 23px;
+}
+
+.aviso {
+    min-height: 25px;
+    text-align: center;
+    color: var(--rosa);
+    line-height: 1.5;
+}
+
+.resultado {
+    display: block;
+    width: 100%;
+    margin: 22px 0;
+    padding: 23px 16px;
+    text-align: center;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #29101e, #180a13);
+    color: var(--texto);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.resultado strong {
+    color: var(--rosa);
+}
+
+.resultado-coracao {
+    color: var(--rosa);
+    font-size: 35px;
+}
+
+.carta {
+    margin: 20px 0;
+    padding: 24px 20px;
+    background: linear-gradient(145deg, #29101e, #190a13);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #f9dce8;
+}
+
+.carta-coracao {
+    text-align: center;
+    color: var(--rosa);
+    font-size: 40px;
+}
+
+.saudacao {
+    color: var(--rosa);
+    font-size: 20px;
+}
+
+.assinatura {
+    margin-top: 25px;
+    text-align: right;
+    color: var(--rosa-claro);
+}
+
+.rodape {
+    margin: 28px 0 8px;
+    text-align: center;
+    color: #b58b9f;
+    font-size: 12px;
+}
+
+/* Corações flutuantes */
+#coracoes {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.coracao-flutuante {
+    position: absolute;
+    bottom: -40px;
+    color: var(--rosa);
+    opacity: 0.25;
+    animation: subir linear forwards;
+    user-select: none;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.3;
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+#senha-flutuante {
+    position: fixed;
+    top: 18%;
+    left: 12%;
+    color: #ff8fba80;
+    font-size: 13px;
+    font-family: monospace;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Tela Tempo Juntos */
+#tempo > .botao {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 14px;
+    clear: both;
+}
+
+/* Força o botão a usar a mesma aparência dos botões comuns */
+#tempo #calcular-tempo {
+    background: linear-gradient(135deg, var(--vinho), #29101d) !important;
+    color: var(--rosa-claro) !important;
+    border: 1px solid var(--borda) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+    margin-top: 14px;
+    margin-bottom: 18px;
+}
+
+#tempo #calcular-tempo:hover {
+    background: linear-gradient(135deg, var(--vinho-claro), var(--vinho)) !important;
+}
+
+#tempo #resultado-tempo {
+    display: block;
+    width: 100%;
+    margin: 18px 0;
+}
+
+/* Galeria de fotos */
+.galeria-fotos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.foto-card {
+    position: relative;
+    min-width: 0;
+}
+
+.foto-casal {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.mensagem-fotos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 24px 8px;
+}
+
+.remover-foto {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #8b1538;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.remover-foto:hover {
+    background: #c2184b;
+}
+
+.adicionar-foto {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, var(--vinho), #29101d);
+    color: var(--rosa-claro);
+    text-align: center;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+#selecionar-fotos {
+    display: none !important;
+}
+
+/* Mensagem romântica */
+.mensagem-romantica {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(255, 105, 180, 0.12);
+    line-height: 1.7;
+    text-align: center;
+}
+
+.mensagem-romantica p {
+    margin: 10px 0;
+}
+
+/* Lista de músicas */
+.lista-musicas {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin: 24px auto;
+}
+
+.musica-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 22px 16px;
+    border-radius: 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #29101e, #190a13);
+    border: 1px solid var(--borda);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.musica-card h3 {
+    color: var(--rosa);
+    margin: 10px 0 6px;
+}
+
+.musica-card p {
+    color: #d8b5c5;
+    margin: 8px 0 12px;
+}
+
+.musica-card audio {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 16px auto 0;
+    border-radius: 30px;
+    accent-color: var(--rosa);
+    color-scheme: dark;
+}
+
+.nota-musical {
+    font-size: 32px;
+    color: var(--rosa);
+}
+
+.subtitulo-musicas {
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Ajustes para telas pequenas */
+@media (max-width: 360px) {
+    .app {
+        padding: 16px 14px 28px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .botao {
+        font-size: 12px;
+        padding: 13px;
+    }
+}
+
+@media (min-width: 600px) {
+    .app {
+        padding-top: 35px;
+    }
+
+    .hero {
+        padding-top: 25px;
+    }
+
+    .botao {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Deixar o botão TEMPO JUNTOS igual aos outros do menu */
+#menu-principal button[data-ir="tempo"],
+#menu-principal .botao[data-ir="tempo"] {
+    background: linear-gradient(135deg, #401020, #29101d) !important;
+    color: #ffd3e3 !important;
+    border: 1px solid #59233c !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+/* Aba do versículo e declaração */
+.painel-versiculo {
+    max-width: 720px;
+    margin: 30px auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #1c0b15, #10070d);
+    border: 1px solid #59233c;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(255, 143, 186, 0.08);
+    color: #fff0f6;
+    text-align: center;
+}
+
+.subtitulo-versiculo {
+    color: #ff8fba;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.painel-versiculo h2 {
+    color: #ffd3e3;
+    margin-bottom: 25px;
+}
+
+.frase-biblica {
+    color: #ffb6d0;
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.referencia-biblica {
+    color: #ff8fba;
+    font-size: 14px;
+}
+
+.linha-romantica {
+    width: 65%;
+    height: 1px;
+    background: #59233c;
+    margin: 25px auto;
+}
+
+.texto-romantico {
+    text-align: left;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.texto-romantico h3 {
+    text-align: center;
+    color: #ff8fba;
+    margin-bottom: 20px;
+}
+
+.assinatura-romantica {
+    text-align: center;
+    color: #ffb6d0;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.painel-versiculo [data-voltar-menu] {
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .painel-versiculo {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    .frase-biblica {
+        font-size: 21px;
+    }
+}

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#10070D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nosso Amor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10070D">
+    <title>Nosso Amor ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="coracoes" aria-hidden="true"></div>
+
+    <main class="app">
+        <header class="topo">
+            <span class="mini-coracao">♥</span>
+            <p>UM CANTINHO SÓ NOSSO</p>
+        </header>
+
+        <!-- MENU INICIAL -->
+        <section id="inicio" class="tela ativa">
+            <div class="hero">
+                <div class="coracao-grande">♥</div>
+                <h1>Nosso Amor</h1>
+                <p class="descricao">
+                    Um lugar para guardar nossa história,
+                    nossos momentos e todo o nosso amor.
+                </p>
+            </div>
+
+            <div class="botoes">
+                <button class="botao principal" data-ir="nomes">
+                    <span>♥</span> NOSSA HISTÓRIA
+                </button>
+            </div>
+
+            <p class="rodape">Feito com amor, para você. ♥</p>
+        </section>
+
+        <!-- MENU PRINCIPAL -->
+        <section id="menu-principal" class="tela">
+            <h2>Marco ♥ Alicia</h2>
+            <p class="introducao">Nosso cantinho, nossa história.</p>
+
+            <div class="botoes">
+                <button class="botao" data-ir="musicas">
+                    ♫ NOSSAS MÚSICAS
+                </button>
+
+                <button class="botao principal" data-ir="tempo">
+                    ♥ TEMPO JUNTOS
+                </button>
+
+                <button class="botao" data-ir="aniversarios">
+                    ♡ NOSSOS ANIVERSÁRIOS
+                </button>
+
+                <button class="botao" data-ir="mensagem">
+                    ♡ MINHA DECLARAÇÃO
+                </button>
+
+                <button class="botao" data-ir="fotos">
+                    ♡ NOSSAS FOTOS
+                </button>
+
+                <button class="botao" data-ir="versiculo">
+                    ♥ NOSSO AMOR E A PALAVRA DE DEUS
+                </button>
+            </div>
+
+            <button class="voltar" data-ir="inicio">
+                ← Voltar ao início
+            </button>
+        </section>
+
+        <!-- CONFIRMAÇÃO DOS NOMES -->
+        <section id="nomes" class="tela">
+            <button class="voltar" data-ir="inicio">← Voltar</button>
+
+            <h2>Nossa História ♥</h2>
+            <p class="introducao">Vamos confirmar quem somos?</p>
+
+            <form id="form-nomes">
+                <label for="nome-dele">Nome dele</label>
+                <input
+                    id="nome-dele"
+                    type="text"
+                    placeholder="Digite o nome dele"
+                    required
+                >
+
+                <label for="nome-dela">Seu nome</label>
+                <input
+                    id="nome-dela"
+                    type="text"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+                <button class="botao principal" type="submit">
+                    CONFIRMAR ♥
+                </button>
+            </form>
+
+            <p id="aviso-nomes" class="aviso" aria-live="polite"></p>
+        </section>
+
+        <!-- TEMPO JUNTOS -->
+        <section id="tempo" class="tela">
+            <button class="voltar" data-ir="menu-principal">
+                ← Voltar ao menu
+            </button>
+
+            <h2>Nosso Tempo Juntos</h2>
+
+            <p class="introducao">
+                Cada segundo ao seu lado vale a pena.
+            </p>
+
+            <label for="data-relacionamento">
+                Quando nosso namoro começou?
+            </label>
+
+            <input
+                id="data-relacionamento"
+                type="date"
+                value="2024-02-14"
+            >
+
+            <button id="calcular-tempo" class="botao principal">
+                CALCULAR NOSSO TEMPO ♥
+            </button>
+
+            <div id="resultado-tempo" class="resultado" aria-live="polite">
+                <span class="resultado-coracao">♥</span>
+                <p>Nosso amor merece ser contado.</p>
+            </div>
+
+            <button class="botao" data-ir="aniversarios">
+                NOSSOS ANIVERSÁRIOS
+            </button>
+
+            <button class="botao" data-ir="mensagem">
+                LER MINHA DECLARAÇÃO
+            </button>
+        </section>
+
+        <!-- ANIVERSÁRIOS -->
+        <section id="aniversarios" class="tela">
+            <button class="voltar" data-ir="menu-principal">
+                ← Voltar ao menu
+            </button>
+
+            <h2>Nossos Aniversários</h2>
+
+            <p class="introducao">
+                Quem chegou primeiro ao mundo?
+            </p>
+
+            <label for="nascimento-marco">Nascimento do Marco</label>
+            <input id="nascimento-marco" type="date">
+
+            <label for="nascimento-alicia">Seu nascimento, Alicia</label>
+            <input id="nascimento-alicia" type="date">
+
+            <button id="calcular-idades" class="botao principal">
+                DESCOBRIR ♥
+            </button>
+
+            <div
+                id="resultado-idades"
+                class="resultado"
+                aria-live="polite"
+            >
+                <p>Preencha as duas datas para descobrir.</p>
+            </div>
+        </section>
+
+        <!-- NOSSAS FOTOS -->
+        <section id="fotos" class="tela">
+            <button class="voltar" data-ir="menu-principal">
+                ← Voltar ao menu
+            </button>
+
+            <h2>Nossas Fotos ♥</h2>
+
+            <p class="introducao">
+                Nossos momentos favoritos, guardados aqui.
+            </p>
+
+            <label
+                for="selecionar-fotos"
+                class="botao principal adicionar-foto"
+            >
+                + ADICIONAR FOTOS
+            </label>
+
+            <input
+                id="selecionar-fotos"
+                type="file"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <div id="galeria-fotos" class="galeria-fotos">
+                <p class="mensagem-fotos">
+                    Nossas memórias aparecerão aqui. ♥
+                </p>
+            </div>
+        </section>
+
+        <!-- NOSSAS MÚSICAS -->
+        <section id="musicas" class="tela">
+            <button class="voltar" data-ir="menu-principal">
+                ← Voltar ao menu
+            </button>
+
+            <h2>♫ Nossa trilha sonora</h2>
+
+            <p class="subtitulo-musicas">
+                Três músicas, mil lembranças e uma história: a nossa. ♥
+            </p>
+
+            <div class="carta carta-musicas">
+                <div class="carta-coracao">♫ ♥ ♫</div>
+
+                <h3 style="text-align: center;">
+                    A trilha sonora do nosso amor
+                </h3>
+
+                <p>
+                    Acho que essas três músicas têm um pouquinho
+                    daquilo que faz o nosso amor ser tão especial.
+                    A intensidade de um sentimento verdadeiro,
+                    a beleza dos pequenos momentos do dia a dia
+                    e aquela conexão que faz uma pessoa se tornar
+                    diferente de todas as outras.
+                </p>
+
+                <p>
+                    Amar você também é sobre nossas conversas bobas,
+                    nossas brincadeiras, a saudade e a vontade de
+                    estar perto. É encontrar felicidade nas coisas
+                    simples e perceber que, com você, até os dias
+                    mais comuns ficam especiais.
+                </p>
+
+                <p>
+                    Cada música tem seu jeito de falar sobre
+                    sentimentos, mas todas me fazem lembrar
+                    um pouquinho de nós. Se uma música me faz
+                    pensar em você, ela já se tornou especial
+                    para mim.
+                </p>
+
+                <p style="text-align: center;">
+                    <strong>
+                        Alicia. Nossa história também
+                        tem uma trilha sonora. ♥
+                    </strong>
+                </p>
+            </div>
+
+            <div class="lista-musicas">
+                <div class="musica-card">
+                    <span class="nota-musical">♫</span>
+
+                    <h3>Te Amo Desgraça</h3>
+                    <p>Baco Exu do Blues</p>
+
+                    <audio controls preload="none">
+                        <source
+                            src="musicas/Baco Exu do Blues - Te Amo Disgraça (Faixa 09).mp3"
+                            type="audio/mpeg"
+                        >
+                        Seu navegador não suporta áudio.
+                    </audio>
+
+                    <p class="texto-musica">
+                        Igual o Baco disse: "Te amo desgraça".
+                        Eu também te amo. ♥
+                    </p>
+                </div>
+
+                <div class="musica-card">
+                    <span class="nota-musical">♫</span>
+
+                    <h3>Cotidiano</h3>
+                    <p>Chico Buarque</p>
+
+                    <audio controls preload="none">
+                        <source
+                            src="musicas/Cotidiano.mp3"
+                            type="audio/mpeg"
+                        >
+                        Seu navegador não suporta áudio.
+                    </audio>
+
+                    <p class="texto-musica">
+                        Chico mostra a rotina de um casal,
+                        a rotina que eu adoraria ter com você. ♥
+                    </p>
+                </div>
+
+                <div class="musica-card">
+                    <span class="nota-musical">♫</span>
+
+                    <h3>Pouca Pausa</h3>
+                    <p>Clau, Cortesia da Casa e Haikaiss</p>
+
+                    <audio controls preload="none">
+                        <source
+                            src="musicas/Clau,%20Cortesia%20Da%20Casa,%20Haikaiss%20-%20Pouca%20Pausa.mp3"
+                            type="audio/mpeg"
+                        >
+                        Seu navegador não suporta áudio.
+                    </audio>
+
+                    <p class="texto-musica">
+                        Essa nós deixamos só para sentir,
+                        porque às vezes faltam palavras para
+                        explicar o que eu sinto por você. ♥
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERSÍCULO BÍBLICO E DECLARAÇÃO -->
+        <section id="versiculo" class="tela">
+            <button class="voltar" data-ir="menu-principal">
+                ← Voltar ao menu
+            </button>
+
+            <div class="painel-versiculo">
+                <p class="subtitulo-versiculo">
+                    UMA PROMESSA DE AMOR
+                </p>
+
+                <h2>Nosso amor nas mãos de Deus</h2>
+
+                <div class="decoracao-versiculo" aria-hidden="true">
+                    ♥
+                </div>
+
+                <blockquote class="frase-biblica">
+                    “As muitas águas não podem apagar o amor.”
+                </blockquote>
+
+                <p class="referencia-biblica">
+                    Cânticos 8:7
+                </p>
+
+                <div class="linha-romantica"></div>
+
+                <article class="texto-romantico">
+                    <h3>Meu amor ♥</h3>
+
+                    <p>
+                        Se eu pudesse escolher um versículo para
+                        representar o que sinto por você, seria esse.
+                        Porque amar você não significa apenas viver
+                        momentos felizes, mas também escolher ficar,
+                        cuidar e continuar tentando mesmo quando
+                        as coisas não forem tão fáceis.
+                    </p>
+
+                    <p>
+                        Você se tornou uma parte muito especial
+                        da minha vida. Seu sorriso, seu carinho
+                        e até as pequenas coisas que talvez você
+                        nem perceba fazem meus dias melhores.
+                        Quanto mais penso em nós, mais desejo
+                        construir uma história bonita ao seu lado.
+                    </p>
+
+                    <p>
+                        Não posso prometer que nunca teremos
+                        dificuldades, mas quero que saiba que
+                        meu sentimento não depende de todos
+                        os dias serem perfeitos. Quero aprender
+                        com você, crescer com você e ser alguém
+                        com quem você sempre possa contar.
+                    </p>
+
+                    <p>
+                        Que Deus cuide de nós, guie nossos passos
+                        e nos ensine a amar com paciência, respeito
+                        e verdade. Que, quando olharmos para trás,
+                        possamos perceber quantas coisas bonitas
+                        construímos juntos.
+                    </p>
+
+                    <p>
+                        Se as águas não podem apagar o amor,
+                        quero que o nosso seja cuidado todos os
+                        dias, para que continue crescendo e se
+                        tornando mais forte.
+                    </p>
+
+                    <p class="assinatura-romantica">
+                        Com amor,<br>
+                        <strong>Marco ♥</strong>
+                    </p>
+                </article>
+            </div>
+
+            <button class="botao principal" data-ir="menu-principal">
+                VOLTAR AO NOSSO CANTINHO ♥
+            </button>
+        </section>
+
+        <!-- DECLARAÇÃO DE AMOR -->
+        <section id="mensagem" class="tela">
+            <button class="voltar" data-ir="menu-principal">
+                ← Voltar ao menu
+            </button>
+
+            <h2>Para a Alicia ♥</h2>
+
+            <article class="carta">
+                <div class="carta-coracao">♥</div>
+
+                <p class="saudacao">Meu amor,</p>
+
+                <p>
+                    Às vezes eu fico pensando em como minha vida
+                    mudou depois que você chegou. É incrível como
+                    uma pessoa consegue transformar tantas coisas
+                    sem nem perceber. Você chegou e, aos poucos,
+                    foi tornando meus dias melhores, meus sorrisos
+                    mais sinceros e meu coração mais tranquilo.
+                    Você me curou de feridas que talvez nem soubesse
+                    que existiam e me mostrou que eu também mereço
+                    ser amado de verdade.
+                </p>
+
+                <p>
+                    Antes de você, algumas coisas pareciam muito
+                    mais difíceis, mas ter você comigo fez tudo
+                    ficar mais leve. Seu carinho, suas palavras,
+                    suas brincadeiras e até as pequenas coisas
+                    que você faz significam muito mais do que
+                    imagina. Você me trouxe uma felicidade que
+                    eu não consigo explicar direito, só sentir.
+                </p>
+
+                <p>
+                    Quero te agradecer por ser exatamente quem
+                    você é. Pela sua existência, pelo seu jeitinho,
+                    pela sua paciência e por cada momento que
+                    compartilhamos. Você não precisa ser perfeita
+                    para ser incrível, porque eu amo você de verdade,
+                    com suas qualidades, seus defeitos, suas manias
+                    e tudo aquilo que faz de você essa pessoa única.
+                </p>
+
+                <p>
+                    Quero que você saiba que também quero estar
+                    aqui por você. Quero te apoiar nos dias difíceis,
+                    comemorar suas conquistas, ouvir seus desabafos
+                    e te lembrar do quanto você é especial quando
+                    você mesma esquecer. Não prometo que tudo será
+                    perfeito, mas prometo me esforçar para te amar
+                    cada vez melhor e construir algo bonito ao seu lado.
+                </p>
+
+                <p>
+                    Obrigado por ter aparecido na minha vida e por
+                    ter mudado tanta coisa para melhor. Você me fez
+                    voltar a acreditar em sentimentos bonitos e me
+                    mostrou que amar alguém pode ser uma das coisas
+                    mais especiais do mundo. Eu espero conseguir
+                    te fazer tão feliz quanto você me faz e demonstrar,
+                    todos os dias, o quanto sou grato por ter você comigo.
+                </p>
+
+                <p>
+                    Eu te amo, Alicia. Entre tantas pessoas no mundo,
+                    sou muito feliz por ter encontrado você. E, se
+                    pudesse escolher novamente, escolheria você mais
+                    uma vez. Quero continuar construindo nossa história,
+                    colecionando lembranças e vivendo muitos momentos
+                    ao seu lado.
+                </p>
+
+                <p class="assinatura">
+                    Com amor,<br>
+                    <strong>Marco ♥</strong>
+                </p>
+            </article>
+
+            <button class="botao principal" data-ir="menu-principal">
+                VOLTAR AO NOSSO CANTINHO ♥
+            </button>
+        </section>
+    </main>
+</body>
+</html>
