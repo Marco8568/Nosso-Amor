@@ -838,3 +838,8 @@ form .botao,
         animation: none;
     }
 }
+
+/* Esconder o botão de adicionar fotos */
+#fotos .adicionar-foto {
+    display: none !important;
+}
