@@ -1,8 +1,7 @@
 "use strict";
 
 // DATA E HORÁRIO DE LIBERAÇÃO DO APLICATIVO
-const DATA_LIBERACAO = new Date("2026-12-31T00:00:00-03:00");
-
+const DATA_LIBERACAO = new Date(Date.now() + 60000);
 // =====================================
 // CONFIGURAÇÕES
 // =====================================
