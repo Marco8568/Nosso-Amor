@@ -843,3 +843,31 @@ form .botao,
 #fotos .adicionar-foto {
     display: none !important;
 }
+
+/* Data fixa da nossa história */
+
+#data-relacionamento {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff8fba;
+    background: linear-gradient(145deg, #29101e, #190a13);
+    border: 1px solid #59233c;
+    border-radius: 15px;
+    padding: 18px;
+    pointer-events: none;
+}
+
+#data-relacionamento::-webkit-calendar-picker-indicator {
+    display: none;
+}
+
+#tempo label {
+    text-align: center;
+    color: #ffd3e3;
+}
+
+#resultado-tempo > strong {
+    font-size: 23px;
+    color: #ff8fba;
+}

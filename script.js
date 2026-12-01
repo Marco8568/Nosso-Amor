@@ -5,9 +5,18 @@
 // CONFIGURAÇÕES
 // =====================================
 
-const NOME_DELE = "Marco";
-const NOME_USUARIA = "Alicia";
-const DATA_INICIAL = "2024-02-14";
+const NOMES_DELE = [
+    "Marco",
+    "Marco Antonio",
+    "Branquinho"
+];
+
+const NOMES_DELA = [
+    "Alicia",
+    "Alicia Emanuelly",
+    "Neguinha"
+];
+const DATA_INICIAL = "2026-09-07";
 const CHAVE_DADOS = "nossoAmorAliciaMarco";
 
 const $ = (id) => document.getElementById(id);
@@ -65,9 +74,7 @@ function restaurarDados() {
         }
     });
 
-    if (!$("data-relacionamento").value) {
-        $("data-relacionamento").value = DATA_INICIAL;
-    }
+ $("data-relacionamento").value = DATA_INICIAL;
 }
 
 campos.forEach((id) => {
@@ -88,6 +95,11 @@ function abrirTela(nome) {
 
     tela.classList.add("ativa");
 
+    if (nome === "tempo") {
+    calcularTempo();
+}
+
+
     window.scrollTo({
         top: 0,
         behavior: "smooth"
@@ -104,19 +116,32 @@ document.querySelectorAll("[data-ir]").forEach((botao) => {
 // CONFIRMAR OS NOMES
 // =====================================
 
+
+function normalizarNome(nome) {
+    return nome
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+}
+
 $("form-nomes").addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    const nomeDele = $("nome-dele").value.trim();
-    const nomeDela = $("nome-dela").value.trim();
+    const nomeDele = normalizarNome($("nome-dele").value);
+    const nomeDela = normalizarNome($("nome-dela").value);
     const aviso = $("aviso-nomes");
 
-    if (
-        nomeDele.toLocaleLowerCase("pt-BR") ===
-            NOME_DELE.toLocaleLowerCase("pt-BR") &&
-        nomeDela.toLocaleLowerCase("pt-BR") ===
-            NOME_USUARIA.toLocaleLowerCase("pt-BR")
-    ) {
+    const deleCorreto = NOMES_DELE.some(
+        nome => normalizarNome(nome) === nomeDele
+    );
+
+    const delaCorreto = NOMES_DELA.some(
+        nome => normalizarNome(nome) === nomeDela
+    );
+
+    if (deleCorreto && delaCorreto) {
         salvarDados();
 
         aviso.textContent = "Nomes confirmados! Nosso amor é lindo. ♥";
@@ -129,6 +154,7 @@ $("form-nomes").addEventListener("submit", (evento) => {
         aviso.textContent = "Nome errado. Tente novamente.";
     }
 });
+
 
 // =====================================
 // FUNÇÕES PARA TRABALHAR COM DATAS
@@ -238,34 +264,31 @@ function textoDiferenca(diferenca) {
 // CALCULAR TEMPO JUNTOS
 // =====================================
 
-$("calcular-tempo").addEventListener("click", () => {
-    const inicio = lerData($("data-relacionamento").value);
+function calcularTempo() {
+    const inicio = lerData(DATA_INICIAL);
     const hoje = hojeLocal();
     const resultado = $("resultado-tempo");
 
-    if (!inicio) {
-        resultado.textContent = "Informe uma data válida.";
+    if (!inicio || inicio > hoje) {
+        resultado.textContent = "Confira a data inicial.";
         return;
     }
-
-    if (inicio > hoje) {
-        resultado.textContent = "A data do namoro ainda não chegou.";
-        return;
-    }
-
-    salvarDados();
 
     const diferenca = diferencaDatas(inicio, hoje);
 
     resultado.innerHTML = `
         <span class="resultado-coracao">♥</span>
-        <p>Estamos juntos há:</p>
+
+        <p>Desde o dia em que nos conhecemos, já se passaram:</p>
+
         <strong>${textoDiferenca(diferenca)}</strong>
-        <p>Isso representa <strong>${diferenca.totalDias}</strong>
-        dias de história!</p>
-        <p>Que venham muitos outros momentos juntos. ♥</p>
+
+        <p>São <strong>${diferenca.totalDias}</strong>
+        dias da nossa história!</p>
+
+        <p>E eu escolheria você em cada um deles. ♥</p>
     `;
-});
+}
 
 // =====================================
 // COMPARAR OS ANIVERSÁRIOS
