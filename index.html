@@ -69,9 +69,33 @@
                     ♡ NOSSAS FOTOS
                 </button>
 
-                <button class="botao" data-ir="versiculo">
-                    ♥ NOSSO AMOR E A PALAVRA DE DEUS
-                </button>
+            <button class="botao" data-ir="quiz">
+    ♡ NOSSO QUIZ DE CASAL
+</button>
+
+                <button class="botao" data-ir="universo">
+    ✧ NOSSO UNIVERSO
+</button>
+
+                <button class="botao" data-ir="cupons">
+    ♡ CUPONS DO AMOR
+</button>
+
+                <button class="botao" data-ir="sonhos">
+    ♡ NOSSOS SONHOS
+</button>
+
+                <button class="botao" data-ir="motivos">
+    ♡ 100 MOTIVOS PELOS QUAIS EU TE AMO
+</button>
+
+<button class="botao" data-ir="cartinhas">
+    ♡ ABRA QUANDO PRECISAR DE MIM
+</button>
+
+<button class="botao" data-ir="versiculo">
+    ♥ NOSSO AMOR E A PALAVRA DE DEUS
+</button>
             </div>
 
             <button class="voltar" data-ir="inicio">
@@ -110,6 +134,628 @@
 
             <p id="aviso-nomes" class="aviso" aria-live="polite"></p>
         </section>
+
+
+<!-- NOSSO QUIZ DE CASAL -->
+
+<section id="quiz" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar ao menu
+    </button>
+
+    <div class="hero-quiz">
+
+        <p class="subtitulo-quiz">
+            O QUANTO VOCÊ CONHECE NOSSA HISTÓRIA?
+        </p>
+
+        <div class="icone-quiz">♡</div>
+
+        <h2>Nosso Quiz de Casal</h2>
+
+        <p>
+            Será que você lembra de todos os
+            pequenos detalhes da nossa história?
+        </p>
+
+    </div>
+
+    <div id="inicio-quiz">
+
+        <div class="card-inicio-quiz">
+
+            <h3>Preparada, meu amor?</h3>
+
+            <p>
+                Separei 15 perguntas especiais sobre nós.
+                Quero descobrir o quanto você lembra
+                dos nossos momentos juntos.
+            </p>
+
+            <p id="recorde-quiz">
+                Seu recorde: 0/15
+            </p>
+
+            <button class="botao principal" id="iniciar-quiz">
+                COMEÇAR O DESAFIO ♥
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="jogo-quiz" hidden>
+
+        <div class="status-quiz">
+
+            <span id="contador-quiz">
+                Pergunta 1 de 15
+            </span>
+
+            <span id="pontuacao-quiz">
+                0 acertos
+            </span>
+
+        </div>
+
+        <div class="barra-quiz">
+            <div id="progresso-quiz"></div>
+        </div>
+
+        <div class="card-pergunta-quiz">
+
+            <h3 id="pergunta-quiz"></h3>
+
+            <div id="alternativas-quiz"></div>
+
+            <p id="feedback-quiz" aria-live="polite"></p>
+
+            <button class="botao principal"
+                    id="proxima-pergunta" hidden>
+                PRÓXIMA PERGUNTA →
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="resultado-quiz" hidden>
+
+        <div class="card-resultado-quiz">
+
+            <div id="icone-resultado-quiz">♥</div>
+
+            <h3 id="titulo-resultado-quiz"></h3>
+
+            <strong id="total-acertos-quiz"></strong>
+
+            <p id="mensagem-resultado-quiz"></p>
+
+            <button class="botao principal" id="reiniciar-quiz">
+                JOGAR NOVAMENTE ♡
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="celebracao-quiz" aria-hidden="true"></div>
+
+    <p class="rodape-quiz">
+        Independentemente de quantas perguntas você acertar,
+        você sempre será a resposta certa para o meu coração. ♥
+    </p>
+
+    <button class="botao principal" data-ir="menu-principal">
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- NOSSO UNIVERSO -->
+<section id="universo" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar ao menu
+    </button>
+
+    <div class="hero-universo">
+
+        <p class="subtitulo-universo">
+            ENTRE INFINITAS ESTRELAS, ESCOLHI VOCÊ
+        </p>
+
+        <h2>Nosso Universo</h2>
+
+        <p>
+            Em meio a um universo tão imenso,
+            Deus fez nossos caminhos se encontrarem.
+        </p>
+
+    </div>
+
+    <div class="progresso-universo">
+
+        <span>Estrelas descobertas</span>
+
+        <strong id="contador-estrelas">0/12</strong>
+
+        <div class="barra-universo">
+            <div id="progresso-estrelas"></div>
+        </div>
+
+    </div>
+
+    <div class="ceu-universo" id="ceu-universo">
+
+        <div class="lua-universo"></div>
+
+        <div id="estrelas-fundo"></div>
+
+        <div id="estrelas-cadentes"></div>
+
+        <div id="estrelas-interativas"></div>
+
+        <p class="instrucao-universo">
+            Toque nas estrelas e descubra nosso amor...
+        </p>
+
+    </div>
+
+    <dialog id="modal-estrela">
+
+        <div class="brilho-modal-estrela">✦</div>
+
+        <h3 id="titulo-estrela"></h3>
+
+        <img id="foto-estrela" alt="Nossa lembrança" hidden>
+
+        <p id="mensagem-estrela"></p>
+
+        <button class="botao principal" id="fechar-estrela">
+            GUARDAR NO CORAÇÃO ♥
+        </button>
+
+    </dialog>
+
+    <div id="surpresa-universo" hidden>
+
+        <div class="coracao-universo">♥</div>
+
+        <h3>Você iluminou todo o nosso universo!</h3>
+
+        <p>
+            Entre bilhões de estrelas, milhões de pessoas
+            e infinitas possibilidades, Deus permitiu
+            que eu encontrasse você.
+        </p>
+
+        <p>
+            E mesmo que existissem infinitos universos,
+            em cada um deles eu escolheria amar você.
+        </p>
+
+        <strong>Você é meu universo inteiro. ♥</strong>
+
+    </div>
+
+    <p class="rodape-universo">
+        O céu pode ter infinitas estrelas,
+        mas nenhuma brilha mais que você.
+    </p>
+
+    <button class="botao principal" data-ir="menu-principal">
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- CUPONS DO AMOR -->
+<section id="cupons" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar ao menu
+    </button>
+
+    <div class="hero-cupons">
+
+        <p class="subtitulo-cupons">
+            PEQUENOS PRESENTES, INFINITO AMOR
+        </p>
+
+        <div class="icone-cupons">🎟️</div>
+
+        <h2>Cupons do Amor</h2>
+
+        <p>
+            Presentinhos especiais para minha princesa,
+            para usar quando quiser.
+        </p>
+
+    </div>
+
+    <div class="painel-cupons">
+
+        <div class="contador-cupom">
+            <strong id="cupons-disponiveis">20</strong>
+            <span>Disponíveis</span>
+        </div>
+
+        <div class="contador-cupom">
+            <strong id="cupons-resgatados">0</strong>
+            <span>Resgatados</span>
+        </div>
+
+    </div>
+
+    <div class="aviso-cupons">
+        <p>
+            Cada cupom pode ser resgatado uma única vez.
+            Escolha com carinho, meu amor! ♥
+        </p>
+    </div>
+
+    <h3 class="titulo-cupons">
+        ♡ Cupons românticos
+    </h3>
+
+    <div id="lista-cupons-romanticos"></div>
+
+    <h3 class="titulo-cupons">
+        ♡ Cupons divertidos
+    </h3>
+
+    <div id="lista-cupons-divertidos"></div>
+
+    <h3 class="titulo-cupons">
+        ♡ Cupons secretos
+    </h3>
+
+    <p class="descricao-secretos">
+        Algumas surpresas precisam esperar
+        pelo momento certo...
+    </p>
+
+    <div id="lista-cupons-secretos"></div>
+
+    <h3 class="titulo-cupons">
+        Histórico de resgates
+    </h3>
+
+    <div id="historico-cupons">
+        <p>Nenhum cupom resgatado ainda.</p>
+    </div>
+
+    <dialog id="modal-cupom">
+
+        <div class="coracao-modal-cupom">♥</div>
+
+        <h3 id="titulo-modal-cupom">
+            Resgatar cupom?
+        </h3>
+
+        <p id="mensagem-modal-cupom">
+            Tem certeza que deseja resgatar este cupom?
+        </p>
+
+        <button class="botao principal"
+                id="confirmar-cupom">
+            CONFIRMAR RESGATE ♥
+        </button>
+
+        <button class="botao"
+                id="cancelar-cupom">
+            CANCELAR
+        </button>
+
+    </dialog>
+
+    <div id="celebracao-cupom" aria-hidden="true"></div>
+
+    <p class="rodape-cupons">
+        Sem prazo de validade, assim como
+        meu amor por você. ♥
+    </p>
+
+    <button class="botao principal" data-ir="menu-principal">
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- NOSSOS SONHOS -->
+<section id="sonhos" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar ao menu
+    </button>
+
+    <div class="hero-sonhos">
+
+        <p class="subtitulo-sonhos">
+            UM FUTURO AO SEU LADO
+        </p>
+
+        <div class="icone-sonhos">✨</div>
+
+        <h2>Nossos Sonhos</h2>
+
+        <p>
+            Que Deus abençoe cada sonho nosso
+            e nos permita realizar cada um deles juntinhos.
+        </p>
+
+    </div>
+
+    <div class="painel-sonhos">
+
+        <h3 id="contador-sonhos">0 de 10</h3>
+
+        <p>Sonhos realizados ♥</p>
+
+        <div class="barra-sonhos">
+            <div id="preenchimento-sonhos"></div>
+        </div>
+
+    </div>
+
+    <div id="lista-sonhos"></div>
+
+    <div id="final-sonhos" hidden>
+
+        <h3>Realizamos todos os nossos sonhos! ♥</h3>
+
+        <p>
+            Olha só o quanto nossa história cresceu,
+            meu amor. Cada sonho realizado representa
+            um capítulo lindo da nossa caminhada.
+        </p>
+
+        <p>
+            Que Deus continue guiando nossos passos
+            e nos permitindo sonhar ainda mais alto.
+        </p>
+
+        <strong>
+            Que venham muitos outros sonhos ao seu lado!
+        </strong>
+
+    </div>
+
+    <div class="versiculo-sonhos">
+
+        <p>
+            "Consagre ao Senhor tudo o que você faz,
+            e os seus planos serão bem-sucedidos."
+        </p>
+
+        <strong>Provérbios 16:3</strong>
+
+    </div>
+
+    <p class="rodape-sonhos">
+        Meu maior sonho é construir uma vida
+        ao seu lado, com Deus sempre à nossa frente. ♥
+    </p>
+
+    <button class="botao principal" data-ir="menu-principal">
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- 100 MOTIVOS PELOS QUAIS EU TE AMO -->
+<section id="motivos" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar ao menu
+    </button>
+
+    <div class="hero-motivos">
+        <p class="subtitulo-motivos">
+            INFINITOS MOTIVOS, UM SÓ AMOR
+        </p>
+
+        <div class="coracao-motivos">♥</div>
+
+        <h2>100 motivos pelos quais eu te amo</h2>
+
+        <p>
+            Se eu pudesse listar tudo que amo em você,
+            nem mil motivos seriam suficientes.
+        </p>
+    </div>
+
+    <div class="painel-motivo">
+
+        <p id="numero-motivo">
+            UMA SURPRESA PARA VOCÊ
+        </p>
+
+        <h3 id="texto-motivo">
+            Toque no botão e descubra um
+            pedacinho do meu amor.
+        </h3>
+
+        <div class="mini-coracao">♥</div>
+
+    </div>
+
+    <button class="botao principal" id="sortear-motivo">
+        ♥ DESCOBRIR UM MOTIVO
+    </button>
+
+    <div class="progresso-motivos">
+
+        <div class="contador-motivos">
+            <span>Motivos descobertos</span>
+            <strong id="contador-motivos">0/100</strong>
+        </div>
+
+        <div class="barra-motivos">
+            <div id="preenchimento-motivos"></div>
+        </div>
+
+    </div>
+
+    <div id="final-motivos" hidden>
+        <h3>Você descobriu os 100 motivos! ♥</h3>
+
+        <p>
+            Mas meu amor por você não termina aqui.
+            Esses são apenas 100 entre infinitos motivos
+            que me fazem escolher você todos os dias.
+        </p>
+
+        <p>
+            Que Deus continue abençoando nosso amor
+            e todos os capítulos da nossa história.
+        </p>
+
+        <strong>Eu te amo infinitamente, Alicia. ♥</strong>
+    </div>
+
+    <h3 class="titulo-historico-motivos">
+        Motivos que você já descobriu
+    </h3>
+
+    <div id="historico-motivos"></div>
+
+    <p class="rodape-motivos">
+        E a cada dia encontro mais um motivo para te amar. ♥
+    </p>
+
+    <button class="botao principal" data-ir="menu-principal">
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- ABA DAS CARTINHAS -->
+<section id="cartinhas" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar ao menu
+    </button>
+
+    <div class="hero-cartinhas">
+        <div class="envelope-grande">💌</div>
+        <h2>Abra quando precisar de mim</h2>
+        <p>Mesmo quando eu não estiver pertinho,
+            quero que você sinta meu amor.</p>
+    </div>
+
+    <div class="lista-cartinhas">
+
+        <details class="cartinha">
+            <summary>💌 Abra quando estiver com saudade de mim</summary>
+            <div class="conteudo-cartinha">
+                <h3>Meu amor ♥</h3>
+                <p>Queria estar pertinho de você agora,
+                    te abraçando e enchendo seu rosto de beijinhos.
+                    A distância pode impedir nossos abraços,
+                    mas nunca vai impedir meu coração de amar você.</p>
+                <p>Feche os olhos e imagine que estou aí,
+                    segurando sua mão e dizendo o quanto te amo.</p>
+                <p class="assinatura-cartinha">Com saudade, seu namorado. ♥</p>
+            </div>
+        </details>
+
+        <details class="cartinha">
+            <summary>💌 Abra quando estiver triste</summary>
+            <div class="conteudo-cartinha">
+                <h3>Minha princesa ♥</h3>
+                <p>Queria poder te abraçar bem forte agora.
+                    Você não precisa esconder seus sentimentos de mim.
+                    Quero estar ao seu lado nos dias bons e ruins.</p>
+                <p>Que Deus conforte seu coração.
+                    Lembre-se de que pode contar comigo.</p>
+                <p class="assinatura-cartinha">Eu te amo em todos os seus dias. ♥</p>
+            </div>
+        </details>
+
+        <details class="cartinha">
+            <summary>💌 Abra quando estiver insegura</summary>
+            <div class="conteudo-cartinha">
+                <h3>Minha menina linda ♥</h3>
+                <p>Queria que você pudesse se enxergar
+                    através dos meus olhos.
+                    Assim entenderia o quanto é especial
+                    e o quanto seu jeitinho me encanta.</p>
+                <p>Você não precisa ser perfeita para ser amada.
+                    Amo você exatamente do jeitinho que é.</p>
+                <p class="assinatura-cartinha">Nunca se esqueça do seu valor. ♥</p>
+            </div>
+        </details>
+
+        <details class="cartinha">
+            <summary>💌 Abra quando não conseguir dormir</summary>
+            <div class="conteudo-cartinha">
+                <h3>Boa noite, meu amor ♥</h3>
+                <p>Queria estar ao seu lado,
+                    fazendo carinho no seu cabelo
+                    até você pegar no sono.</p>
+                <p>Que Deus proteja seu descanso,
+                    acalme seus pensamentos
+                    e cuide de você durante toda a noite.</p>
+                <p class="assinatura-cartinha">Durma bem, minha princesa. ♥</p>
+            </div>
+        </details>
+
+        <details class="cartinha">
+            <summary>💌 Abra quando tiver um dia difícil</summary>
+            <div class="conteudo-cartinha">
+                <h3>Meu orgulho ♥</h3>
+                <p>Sei que nem todos os dias são fáceis,
+                    mas quero que saiba que tenho muito orgulho de você.</p>
+                <p>Descanse quando precisar.
+                    Um dia difícil não diminui quem você é.
+                    Estarei torcendo por você.</p>
+                <p class="assinatura-cartinha">Conte comigo, meu amor. ♥</p>
+            </div>
+        </details>
+
+        <details class="cartinha">
+            <summary>💌 Abra quando estiver muito feliz</summary>
+            <div class="conteudo-cartinha">
+                <h3>Minha felicidade ♥</h3>
+                <p>Que alegria saber que você está feliz!
+                    Espero que esteja com aquele sorriso lindo
+                    que consegue melhorar qualquer dia meu.</p>
+                <p>Que Deus continue abençoando sua vida
+                    e enchendo seus dias de motivos para sorrir.</p>
+                <p class="assinatura-cartinha">Sua felicidade também me faz feliz. ♥</p>
+            </div>
+        </details>
+
+        <details class="cartinha">
+            <summary>💌 Abra quando quiser lembrar o quanto eu te amo</summary>
+            <div class="conteudo-cartinha">
+                <h3>O amor da minha vida ♥</h3>
+                <p>Entre tantas pessoas neste mundo,
+                    foi você quem conquistou meu coração.</p>
+                <p>Quero construir memórias ao seu lado,
+                    realizar nossos sonhos e viver uma história
+                    bonita, com Deus sempre à nossa frente.</p>
+                <p>Fiz este aplicativo para que você tivesse
+                    um pedacinho do meu coração sempre pertinho.</p>
+                <p class="assinatura-cartinha">Eu te amo, Alicia. Hoje, amanhã e sempre. ♥</p>
+            </div>
+        </details>
+
+    </div>
+
+    <p class="rodape-cartinhas">
+        Sete cartinhas, um coração e um amor enorme por você. ♥
+    </p>
+
+    <button class="botao principal" data-ir="menu-principal">
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
 
         <!-- TEMPO JUNTOS -->
         <section id="tempo" class="tela">
@@ -164,7 +810,11 @@
             <input id="nascimento-marco" type="date">
 
             <label for="nascimento-alicia">Seu nascimento, Alicia</label>
-            <input id="nascimento-alicia" type="date">
+            <input
+    id="nascimento-alicia"
+    type="date"
+    readonly
+>
 
             <button id="calcular-idades" class="botao principal">
                 DESCOBRIR ♥

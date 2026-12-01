@@ -871,3 +871,1678 @@ form .botao,
     font-size: 23px;
     color: #ff8fba;
 }
+
+#nascimento-alicia {
+    pointer-events: none;
+    color: #ff8fba;
+    font-weight: bold;
+}
+
+#nascimento-alicia::-webkit-calendar-picker-indicator {
+    display: none;
+}
+
+
+/* Cartinhas abertas permanentemente */
+
+.cartinha.carta-aberta {
+    border-color: #ff8fba;
+    box-shadow: 0 0 18px #ff8fba20;
+}
+
+.cartinha.carta-aberta summary {
+    cursor: default;
+    flex-wrap: wrap;
+}
+
+.cartinha.carta-aberta summary::after {
+    content: "✓ Carta aberta ♥";
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #ff8fba;
+    font-style: italic;
+    margin: 5px 0 0;
+}
+
+
+
+/* ABA DAS CARTINHAS */
+
+.hero-cartinhas {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.envelope-grande {
+    font-size: 65px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #ff8fba55);
+    animation: flutuar-envelope 3s ease-in-out infinite;
+}
+
+.hero-cartinhas h2 {
+    color: #ff8fba;
+    margin-bottom: 15px;
+}
+
+.hero-cartinhas p {
+    color: #d8b5c5;
+    line-height: 1.7;
+}
+
+.lista-cartinhas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cartinha {
+    background: linear-gradient(145deg, #351324, #1c0b15);
+    border: 1px solid #59233c;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.cartinha summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 16px;
+    color: #ffd3e3;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+    cursor: pointer;
+    list-style: none;
+}
+
+.cartinha summary::-webkit-details-marker {
+    display: none;
+}
+
+.cartinha summary::after {
+    content: "＋";
+    color: #ff8fba;
+    margin-left: auto;
+    font-size: 21px;
+}
+
+.conteudo-cartinha {
+    padding: 20px;
+    margin: 0 12px 12px;
+    border-top: 1px solid #59233c;
+    background: #190a13;
+    border-radius: 12px;
+    color: #f9dce8;
+    line-height: 1.9;
+    font-size: 15px;
+    animation: revelar-cartinha 0.5s ease;
+}
+
+.conteudo-cartinha h3 {
+    text-align: center;
+    color: #ff8fba;
+    margin-bottom: 18px;
+}
+
+.conteudo-cartinha p {
+    margin-bottom: 16px;
+}
+
+.assinatura-cartinha {
+    color: #ff8fba;
+    text-align: center;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.rodape-cartinhas {
+    text-align: center;
+    color: #d8b5c5;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 28px 0;
+}
+
+/* CARTAS ABERTAS PERMANENTEMENTE */
+
+.cartinha.carta-aberta {
+    border-color: #ff8fba;
+    box-shadow: 0 0 18px #ff8fba20;
+}
+
+.cartinha.carta-aberta summary {
+    cursor: default;
+    flex-wrap: wrap;
+}
+
+.cartinha.carta-aberta summary::after {
+    content: "✓ Carta aberta ♥";
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #ff8fba;
+    font-style: italic;
+    margin: 5px 0 0;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes flutuar-envelope {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes revelar-cartinha {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .envelope-grande,
+    .conteudo-cartinha {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   100 MOTIVOS PELOS QUAIS EU TE AMO
+===================================== */
+
+.hero-motivos {
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.subtitulo-motivos {
+    color: #ff8fba;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.coracao-motivos {
+    color: #ff8fba;
+    font-size: 95px;
+    text-shadow: 0 0 30px #ff408166;
+    animation: pulsarMotivos 1.8s infinite ease-in-out;
+}
+
+.hero-motivos h2 {
+    color: #ff8fba;
+    font-size: 28px;
+}
+
+.hero-motivos p {
+    color: #d8b5c5;
+    line-height: 1.7;
+}
+
+.painel-motivo {
+    background: linear-gradient(145deg, #351324, #190a13);
+    border: 1px solid #843653;
+    border-radius: 22px;
+    padding: 30px 20px;
+    margin: 20px 0;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 0 25px #ff408115;
+}
+
+#numero-motivo {
+    color: #ff8fba;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#texto-motivo {
+    color: #ffd3e3;
+    font-size: 23px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.painel-motivo.revelando {
+    animation: revelarMotivo 0.6s ease;
+}
+
+#sortear-motivo {
+    min-height: 58px;
+    box-shadow: 0 0 18px #ff408125;
+}
+
+#sortear-motivo:disabled {
+    opacity: 0.65;
+    cursor: default;
+    transform: none;
+}
+
+.progresso-motivos {
+    margin: 25px 0;
+}
+
+.contador-motivos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #d8b5c5;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#contador-motivos {
+    color: #ff8fba;
+}
+
+.barra-motivos {
+    height: 10px;
+    background: #401020;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#preenchimento-motivos {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b82e68, #ff8fba);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.titulo-historico-motivos {
+    text-align: center;
+    color: #ff8fba;
+    font-size: 17px;
+    margin-top: 30px;
+}
+
+#historico-motivos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.motivo-descoberto {
+    background: linear-gradient(145deg, #29101e, #190a13);
+    border: 1px solid #59233c;
+    border-radius: 14px;
+    padding: 16px;
+    color: #ffd3e3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.motivo-descoberto strong {
+    display: block;
+    color: #ff8fba;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+#final-motivos {
+    background: linear-gradient(145deg, #451329, #190a13);
+    border: 1px solid #ff8fba;
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    line-height: 1.8;
+    color: #ffd3e3;
+    box-shadow: 0 0 30px #ff408133;
+}
+
+#final-motivos h3,
+#final-motivos strong {
+    color: #ff8fba;
+}
+
+.rodape-motivos {
+    color: #d8b5c5;
+    font-size: 13px;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.7;
+    margin: 30px 0;
+}
+
+@keyframes pulsarMotivos {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes revelarMotivo {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coracao-motivos,
+    .painel-motivo.revelando {
+        animation: none;
+    }
+}
+
+
+
+/* =====================================
+   NOSSOS SONHOS
+===================================== */
+
+.hero-sonhos {
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.subtitulo-sonhos {
+    color: #ff8fba;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.icone-sonhos {
+    font-size: 75px;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 20px #ff8fba66);
+    animation: brilharSonhos 3s infinite ease-in-out;
+}
+
+.hero-sonhos h2 {
+    color: #ff8fba;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.hero-sonhos p {
+    color: #d8b5c5;
+    line-height: 1.7;
+}
+
+.painel-sonhos {
+    background: linear-gradient(145deg, #351324, #190a13);
+    border: 1px solid #843653;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 0 25px #ff408115;
+}
+
+#contador-sonhos {
+    color: #ff8fba;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.painel-sonhos p {
+    color: #d8b5c5;
+    font-size: 14px;
+}
+
+.barra-sonhos {
+    height: 10px;
+    background: #401020;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#preenchimento-sonhos {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b82e68, #ff8fba);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#lista-sonhos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.sonho-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 16px;
+    background: linear-gradient(145deg, #351324, #190a13);
+    border: 1px solid #59233c;
+    border-radius: 17px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.sonho-card input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    margin: 0;
+    border: 2px solid #ff8fba;
+    border-radius: 50%;
+    background: transparent;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.sonho-card input:checked {
+    background: #ff8fba;
+}
+
+.sonho-card input:checked::after {
+    content: "✓";
+    color: #351324;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.sonho-texto {
+    color: #ffd3e3;
+    font-size: 15px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.sonho-status {
+    display: none;
+    color: #ff8fba;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.sonho-card.realizado {
+    border-color: #ff8fba;
+    box-shadow: 0 0 18px #ff8fba20;
+}
+
+.sonho-card.realizado .sonho-nome {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.sonho-card.realizado .sonho-status {
+    display: block;
+}
+
+#final-sonhos {
+    background: linear-gradient(145deg, #451329, #190a13);
+    border: 1px solid #ff8fba;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    color: #ffd3e3;
+    line-height: 1.8;
+    box-shadow: 0 0 30px #ff408133;
+    margin: 25px 0;
+}
+
+#final-sonhos[hidden] {
+    display: none;
+}
+
+#final-sonhos h3,
+#final-sonhos strong {
+    color: #ff8fba;
+}
+
+.versiculo-sonhos {
+    background: #29101e;
+    border: 1px solid #59233c;
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.versiculo-sonhos p {
+    color: #ffd3e3;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.versiculo-sonhos strong {
+    color: #ff8fba;
+    font-size: 13px;
+}
+
+.rodape-sonhos {
+    color: #d8b5c5;
+    text-align: center;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 30px 0;
+}
+
+@keyframes brilharSonhos {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-7px) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icone-sonhos {
+        animation: none;
+    }
+}
+
+
+
+/* =====================================
+   CUPONS DO AMOR
+===================================== */
+
+.hero-cupons {
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.subtitulo-cupons {
+    color: #ff8fba;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.icone-cupons {
+    font-size: 75px;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 20px #ff8fba66);
+    animation: flutuarCupom 3s infinite ease-in-out;
+}
+
+.hero-cupons h2 {
+    color: #ff8fba;
+    font-size: 30px;
+}
+
+.hero-cupons p {
+    color: #d8b5c5;
+    line-height: 1.7;
+}
+
+.painel-cupons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.contador-cupom {
+    background: linear-gradient(145deg, #351324, #190a13);
+    border: 1px solid #843653;
+    border-radius: 18px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.contador-cupom strong {
+    display: block;
+    color: #ff8fba;
+    font-size: 32px;
+}
+
+.contador-cupom span {
+    color: #d8b5c5;
+    font-size: 13px;
+}
+
+.aviso-cupons {
+    background: #29101e;
+    border: 1px solid #59233c;
+    border-radius: 14px;
+    padding: 15px;
+    color: #d8b5c5;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.titulo-cupons {
+    color: #ff8fba;
+    font-size: 20px;
+    text-align: center;
+    margin: 35px 0 20px;
+}
+
+#lista-cupons-romanticos,
+#lista-cupons-divertidos,
+#lista-cupons-secretos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cupom-card {
+    position: relative;
+    background: linear-gradient(135deg, #451629, #210d19);
+    border: 1px solid #a14c70;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 20px #00000033;
+    overflow: hidden;
+}
+
+.cupom-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cupom-icone {
+    font-size: 38px;
+    flex-shrink: 0;
+}
+
+.cupom-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cupom-info h4 {
+    color: #ffd3e3;
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.cupom-info p {
+    color: #d8b5c5;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cupom-divisoria {
+    position: relative;
+    border-top: 2px dashed #a14c70;
+    margin: 22px -20px;
+}
+
+.cupom-divisoria::before,
+.cupom-divisoria::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #190a13;
+    border-radius: 50%;
+    top: -11px;
+}
+
+.cupom-divisoria::before {
+    left: -10px;
+}
+
+.cupom-divisoria::after {
+    right: -10px;
+}
+
+.cupom-resgatar {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ff8fba55;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #b82e68, #792747);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.cupom-resgatar:active {
+    transform: scale(0.96);
+}
+
+.cupom-card.resgatado {
+    background: #21121b;
+    border-color: #593645;
+}
+
+.cupom-card.resgatado .cupom-topo {
+    opacity: 0.65;
+}
+
+.cupom-status {
+    color: #ff8fba;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.cupom-data {
+    color: #d8b5c5;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.cupom-whatsapp {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-top: 15px;
+    border: 1px solid #25d36655;
+    border-radius: 12px;
+    background: #123d2b;
+    color: #a6f4c5;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cupom-card.bloqueado {
+    background: linear-gradient(145deg, #24131f, #160c13);
+    border: 1px dashed #843653;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.cupom-card.bloqueado .cupom-icone {
+    font-size: 45px;
+}
+
+.cupom-card.bloqueado h4 {
+    color: #ff8fba;
+    margin: 15px 0;
+}
+
+.cupom-card.bloqueado p {
+    color: #d8b5c5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.descricao-secretos {
+    text-align: center;
+    color: #d8b5c5;
+    font-size: 13px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+#historico-cupons {
+    background: #29101e;
+    border: 1px solid #59233c;
+    border-radius: 16px;
+    padding: 20px;
+    color: #d8b5c5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.historico-cupom-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #59233c;
+}
+
+.historico-cupom-item:last-child {
+    border-bottom: none;
+}
+
+.historico-cupom-item strong {
+    display: block;
+    color: #ff8fba;
+}
+
+#modal-cupom {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(85%, 380px);
+    max-height: 85vh;
+    box-sizing: border-box;
+    padding: 25px;
+    background: linear-gradient(145deg, #451629, #190a13);
+    border: 1px solid #ff8fba;
+    border-radius: 25px;
+    color: #ffd3e3;
+    text-align: center;
+    box-shadow: 0 0 40px #ff408144;
+}
+
+#modal-cupom::backdrop {
+    background: #000000bb;
+    backdrop-filter: blur(5px);
+}
+
+#modal-cupom h3 {
+    color: #ff8fba;
+    font-size: 22px;
+}
+
+#modal-cupom p {
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+#modal-cupom .botao {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.coracao-modal-cupom {
+    color: #ff8fba;
+    font-size: 65px;
+    animation: flutuarCupom 2s infinite ease-in-out;
+}
+
+#celebracao-cupom {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.coracao-celebracao {
+    position: absolute;
+    bottom: -40px;
+    color: #ff8fba;
+    font-size: 30px;
+    animation: subirCoracaoCupom 2.5s ease-out forwards;
+}
+
+.rodape-cupons {
+    color: #d8b5c5;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.8;
+    margin: 30px 0;
+}
+
+@keyframes flutuarCupom {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+@keyframes subirCoracaoCupom {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icone-cupons,
+    .coracao-modal-cupom,
+    .coracao-celebracao {
+        animation: none;
+    }
+
+    .coracao-celebracao {
+        display: none;
+    }
+}
+
+
+
+/* =====================================
+   NOSSO UNIVERSO
+===================================== */
+
+.hero-universo {
+    text-align: center;
+    padding: 25px 5px;
+}
+
+.subtitulo-universo {
+    color: #c9a5ed;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.hero-universo h2 {
+    color: #f4c4e5;
+    font-size: 32px;
+    margin: 20px 0;
+    text-shadow: 0 0 20px #c77dff66;
+}
+
+.hero-universo p {
+    color: #c5b9db;
+    line-height: 1.8;
+}
+
+.progresso-universo {
+    background: linear-gradient(135deg, #21152f, #101327);
+    border: 1px solid #79529c;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.progresso-universo span {
+    color: #c5b9db;
+    font-size: 13px;
+}
+
+.progresso-universo strong {
+    display: block;
+    color: #ffe0a1;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.barra-universo {
+    height: 8px;
+    background: #382a4d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progresso-estrelas {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #c77dff, #ff8fba, #ffe0a1);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+/* CÉU ESTRELADO */
+
+.ceu-universo {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 25px;
+    border: 1px solid #79529c;
+    background:
+        radial-gradient(ellipse at 20% 30%, #66339944, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, #a8327944, transparent 45%),
+        linear-gradient(160deg, #080b21, #17102e, #050817);
+    box-shadow: 0 0 30px #79529c33;
+}
+
+#estrelas-fundo,
+#estrelas-cadentes,
+#estrelas-interativas {
+    position: absolute;
+    inset: 0;
+}
+
+#estrelas-fundo,
+#estrelas-cadentes {
+    pointer-events: none;
+}
+
+.estrela-fundo {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #ffffff88;
+    animation: cintilarUniverso 3s infinite alternate;
+}
+
+/* LUA ILUMINADA */
+
+.lua-universo {
+    position: absolute;
+    top: 5%;
+    right: 8%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 30%, #d7c4a9 8%, transparent 10%),
+        radial-gradient(circle at 65% 65%, #d7c4a9 10%, transparent 12%),
+        radial-gradient(circle at 35% 75%, #e0cdb1 6%, transparent 8%),
+        linear-gradient(135deg, #fffbe6, #e2cba5);
+    box-shadow:
+        0 0 20px #fff0bb88,
+        0 0 50px #ffe0a144,
+        0 0 90px #ffe0a122;
+    animation: flutuarLua 6s infinite ease-in-out;
+}
+
+/* ESTRELAS INTERATIVAS */
+
+.estrela-interativa {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #ffe0a1;
+    font-size: 34px;
+    text-shadow:
+        0 0 10px #ffe0a1,
+        0 0 25px #ffcc66,
+        0 0 40px #ffcc6688;
+    animation: pulsarEstrela 2.5s infinite ease-in-out;
+    z-index: 5;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.estrela-interativa:active {
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+.estrela-interativa.descoberta {
+    color: #ff8fba;
+    text-shadow:
+        0 0 10px #ff8fba,
+        0 0 25px #ff4081,
+        0 0 40px #ff408188;
+}
+
+/* ESTRELAS CADENTES */
+
+.estrela-cadente {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d9c5ff88,
+        white
+    );
+    box-shadow: 0 0 10px #ffffff88;
+    opacity: 0;
+    animation: estrelaCadenteUniverso 7s infinite linear;
+}
+
+.instrucao-universo {
+    position: absolute;
+    bottom: 15px;
+    left: 10px;
+    right: 10px;
+    color: #c5b9db;
+    text-align: center;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+/* JANELA DAS LEMBRANÇAS */
+
+#modal-estrela {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(88%, 420px);
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 25px;
+    border: 1px solid #c77dff;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #28183d, #0d1026);
+    color: #f4c4e5;
+    text-align: center;
+    box-shadow: 0 0 40px #c77dff55;
+}
+
+#modal-estrela::backdrop {
+    background: #030510cc;
+    backdrop-filter: blur(6px);
+}
+
+.brilho-modal-estrela {
+    font-size: 65px;
+    color: #ffe0a1;
+    text-shadow: 0 0 25px #ffe0a1;
+    animation: brilharModalEstrela 2s infinite alternate;
+}
+
+#titulo-estrela {
+    color: #f4c4e5;
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+#foto-estrela {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1px solid #c77dff;
+    margin: 15px 0;
+}
+
+#foto-estrela[hidden],
+#surpresa-universo[hidden] {
+    display: none !important;
+}
+
+#mensagem-estrela {
+    color: #e1cce9;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+#modal-estrela .botao {
+    width: 100%;
+}
+
+/* SURPRESA FINAL */
+
+#surpresa-universo {
+    background:
+        radial-gradient(circle at top, #793b7155, transparent),
+        linear-gradient(145deg, #251535, #0d1026);
+    border: 1px solid #ff8fba;
+    border-radius: 25px;
+    padding: 30px 20px;
+    margin-top: 30px;
+    text-align: center;
+    box-shadow: 0 0 35px #ff8fba33;
+    animation: revelarUniverso 1s ease;
+}
+
+.coracao-universo {
+    color: #ff8fba;
+    font-size: 70px;
+    text-shadow: 0 0 30px #ff4081;
+    animation: brilharModalEstrela 2s infinite alternate;
+}
+
+#surpresa-universo h3 {
+    color: #ffb9d8;
+    font-size: 24px;
+}
+
+#surpresa-universo p {
+    color: #e1cce9;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+#surpresa-universo strong {
+    color: #ffe0a1;
+    font-size: 19px;
+}
+
+.rodape-universo {
+    color: #c5b9db;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.8;
+    margin: 30px 0;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes cintilarUniverso {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes flutuarLua {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes pulsarEstrela {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+@keyframes estrelaCadenteUniverso {
+    0%, 70% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    73% {
+        opacity: 1;
+    }
+
+    90%, 100% {
+        opacity: 0;
+        transform: translate(280px, -196px) rotate(-35deg);
+    }
+}
+
+@keyframes brilharModalEstrela {
+    from {
+        transform: scale(0.9);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes revelarUniverso {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .ceu-universo {
+        height: 460px;
+    }
+
+    .lua-universo {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .estrela-fundo,
+    .estrela-interativa,
+    .lua-universo,
+    .brilho-modal-estrela,
+    .coracao-universo,
+    #surpresa-universo {
+        animation: none;
+    }
+
+    .estrela-cadente {
+        display: none;
+    }
+}
+
+
+/* =====================================
+   NOSSO QUIZ DE CASAL
+===================================== */
+
+#quiz [hidden] {
+    display: none !important;
+}
+
+.hero-quiz {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.subtitulo-quiz {
+    color: #ed9abb;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.icone-quiz {
+    font-size: 75px;
+    color: #ff8fba;
+    text-shadow: 0 0 30px #ff408188;
+    animation: pulsarQuiz 2s infinite;
+}
+
+.hero-quiz h2 {
+    color: #ff96bf;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.hero-quiz p {
+    color: #d8b5c5;
+    line-height: 1.8;
+}
+
+/* CARTÕES DO QUIZ */
+
+.card-inicio-quiz,
+.card-pergunta-quiz,
+.card-resultado-quiz {
+    background:
+        radial-gradient(circle at top, #793b7133, transparent),
+        linear-gradient(145deg, #391525, #21101c);
+    border: 1px solid #85405e;
+    border-radius: 25px;
+    padding: 25px 20px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 0 25px #ff8fba15;
+}
+
+.card-inicio-quiz h3,
+.card-pergunta-quiz h3,
+.card-resultado-quiz h3 {
+    color: #ffc4df;
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 10px 0 20px;
+}
+
+.card-inicio-quiz p,
+.card-resultado-quiz p {
+    color: #e1bfd0;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+#recorde-quiz {
+    color: #ffe0a1;
+    background: #ffffff08;
+    border: 1px solid #ffe0a133;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+/* PROGRESSO */
+
+.status-quiz {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #edb5cd;
+    font-size: 13px;
+    margin: 20px 0 12px;
+}
+
+#pontuacao-quiz {
+    color: #ff96bf;
+    font-weight: bold;
+}
+
+.barra-quiz {
+    height: 9px;
+    background: #492035;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progresso-quiz {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #c77dff,
+        #ff8fba,
+        #ffe0a1
+    );
+    transition: width 0.5s ease;
+}
+
+/* ALTERNATIVAS */
+
+#alternativas-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.alternativa-quiz {
+    width: 100%;
+    padding: 18px 15px;
+    border: 1px solid #71344e;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #492035, #351624);
+    color: #ffdbeb;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .alternativa-quiz:hover:not(:disabled) {
+        border-color: #ff8fba;
+        background: #633049;
+        transform: translateY(-2px);
+    }
+}
+
+.alternativa-quiz:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.alternativa-quiz:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.alternativa-quiz.correta {
+    background: linear-gradient(135deg, #24533b, #193b2a);
+    border-color: #70c999;
+    color: #baffd0;
+    opacity: 1;
+    box-shadow: 0 0 20px #70c99933;
+    animation: acertouQuiz 0.5s ease;
+}
+
+.alternativa-quiz.errada {
+    background: linear-gradient(135deg, #752b40, #491b2b);
+    border-color: #ff788e;
+    color: #ffd0d8;
+    opacity: 1;
+    animation: errouQuiz 0.4s ease;
+}
+
+/* MENSAGENS */
+
+#feedback-quiz {
+    color: #ffb9d8;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+#feedback-quiz.acerto {
+    color: #a5e9b9;
+}
+
+#feedback-quiz.erro {
+    color: #ffb0b0;
+}
+
+#iniciar-quiz,
+#proxima-pergunta,
+#reiniciar-quiz {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* RESULTADO FINAL */
+
+#icone-resultado-quiz {
+    color: #ff8fba;
+    font-size: 85px;
+    text-shadow: 0 0 35px #ff4081;
+    animation: pulsarQuiz 2s infinite;
+}
+
+#total-acertos-quiz {
+    display: block;
+    color: #ffe0a1;
+    font-size: 48px;
+    margin: 20px 0;
+    text-shadow: 0 0 20px #ffe0a144;
+}
+
+.card-resultado-quiz {
+    animation: revelarQuiz 0.7s ease;
+}
+
+.rodape-quiz {
+    color: #d8b5c5;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.8;
+    margin: 30px 0;
+}
+
+/* CHUVA DE CORAÇÕES */
+
+#celebracao-quiz {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.coracao-celebracao-quiz {
+    position: absolute;
+    bottom: -40px;
+    color: #ff8fba;
+    text-shadow: 0 0 15px #ff4081;
+    animation: subirCoracaoQuiz 2.5s ease-out forwards;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes pulsarQuiz {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes acertouQuiz {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+@keyframes errouQuiz {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes revelarQuiz {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes subirCoracaoQuiz {
+    from {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #quiz *,
+    #quiz *::before,
+    #quiz *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .coracao-celebracao-quiz {
+        display: none;
+    }
+}
+
