@@ -1,5 +1,7 @@
-
 "use strict";
+
+// DATA E HORÁRIO DE LIBERAÇÃO DO APLICATIVO
+const DATA_LIBERACAO = new Date("2026-12-31T00:00:00-03:00");
 
 // =====================================
 // CONFIGURAÇÕES
@@ -1956,6 +1958,147 @@ if (document.readyState === "loading") {
 
     document.getElementById("reiniciar-quiz")
         .addEventListener("click", comecarQuiz);
+
+})();
+
+// ===== CONTAGEM REGRESSIVA E BLOQUEIO DO APP =====
+
+(function () {
+
+    function iniciarBloqueio() {
+
+        const telaBloqueio = document.getElementById("bloqueio-app");
+
+        if (!telaBloqueio) return;
+
+        let intervaloContador;
+        let intervaloCoracoes;
+        let bloqueado = false;
+
+        function criarCoracao() {
+            const coracao = document.createElement("span");
+
+            coracao.className = "coracao-flutuante-bloqueio";
+            coracao.textContent = "♥";
+            coracao.style.left = Math.random() * 95 + "%";
+            coracao.style.fontSize = 12 + Math.random() * 25 + "px";
+
+            telaBloqueio.appendChild(coracao);
+
+            setTimeout(() => coracao.remove(), 7500);
+        }
+
+        function comemorarLiberacao() {
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                return;
+            }
+
+            for (let i = 0; i < 60; i++) {
+
+                const coracao = document.createElement("span");
+
+                coracao.className = "coracao-flutuante-bloqueio";
+                coracao.textContent = "♥";
+
+                coracao.style.position = "fixed";
+                coracao.style.zIndex = "999999";
+                coracao.style.left = Math.random() * 100 + "%";
+                coracao.style.fontSize = 15 + Math.random() * 35 + "px";
+                coracao.style.animationDelay = Math.random() * 2 + "s";
+
+                document.body.appendChild(coracao);
+
+                setTimeout(() => coracao.remove(), 9500);
+            }
+        }
+
+        function liberarApp() {
+
+            clearInterval(intervaloContador);
+            clearInterval(intervaloCoracoes);
+
+            telaBloqueio.hidden = true;
+
+            document.body.classList.remove("app-bloqueado");
+
+            if (bloqueado) {
+                bloqueado = false;
+                comemorarLiberacao();
+            }
+        }
+
+        function atualizarContador() {
+
+            const agora = Date.now();
+
+            const diferenca = DATA_LIBERACAO.getTime() - agora;
+
+            if (diferenca <= 0) {
+                liberarApp();
+                return;
+            }
+
+            const totalSegundos = Math.ceil(diferenca / 1000);
+
+            const dias = Math.floor(totalSegundos / 86400);
+
+            const horas = Math.floor(
+                (totalSegundos % 86400) / 3600
+            );
+
+            const minutos = Math.floor(
+                (totalSegundos % 3600) / 60
+            );
+
+            const segundos = totalSegundos % 60;
+
+            document.getElementById("bloqueio-dias").textContent =
+                String(dias).padStart(2, "0");
+
+            document.getElementById("bloqueio-horas").textContent =
+                String(horas).padStart(2, "0");
+
+            document.getElementById("bloqueio-minutos").textContent =
+                String(minutos).padStart(2, "0");
+
+            document.getElementById("bloqueio-segundos").textContent =
+                String(segundos).padStart(2, "0");
+        }
+
+        if (Date.now() < DATA_LIBERACAO.getTime()) {
+
+            bloqueado = true;
+
+            document.body.classList.add("app-bloqueado");
+
+            telaBloqueio.hidden = false;
+
+            intervaloContador = setInterval(atualizarContador, 1000);
+
+            intervaloCoracoes = setInterval(criarCoracao, 600);
+
+            atualizarContador();
+
+        } else {
+            liberarApp();
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && bloqueado) {
+                atualizarContador();
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener("DOMContentLoaded", iniciarBloqueio);
+
+    } else {
+
+        iniciarBloqueio();
+    }
 
 })();
 
