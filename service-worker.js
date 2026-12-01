@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "nosso-amor-v1";
+const CACHE_NAME = "nosso-amor-v2";
 
 const ARQUIVOS = [
   "./",

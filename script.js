@@ -384,6 +384,24 @@ setInterval(criarCoracao, 900);
 const selecionarFotos = $("selecionar-fotos");
 const galeriaFotos = $("galeria-fotos");
 
+
+if (galeriaFotos) {
+    for (let i = 1; i <= 36; i++) {
+        const card = document.createElement("div");
+        card.className = "foto-card";
+
+        const imagem = document.createElement("img");
+        imagem.className = "foto-casal";
+        imagem.src = `./fotos/foto${i}.jpeg`;
+        imagem.alt = `Nossa memória ${i}`;
+        imagem.loading = "lazy";
+
+        card.appendChild(imagem);
+        galeriaFotos.appendChild(card);
+    }
+}
+
+
 if (selecionarFotos && galeriaFotos) {
     selecionarFotos.addEventListener("change", () => {
         const arquivos = Array.from(selecionarFotos.files);
