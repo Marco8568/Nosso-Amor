@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "nosso-amor-v18";
+const CACHE_NAME = "nosso-amor-v19";
 
 const ARQUIVOS = [
     "./",
