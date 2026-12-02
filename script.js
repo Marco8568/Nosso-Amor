@@ -3,6 +3,10 @@
 // DATA E HORÁRIO DE LIBERAÇÃO DO APLICATIVO
 const DATA_LIBERACAO = new Date("2026-12-31T00:00:00-03:00");
 
+// ACESSO SECRETO DO ADMINISTRADOR
+const SENHA_SECRETA = "Aliciaesm2";
+const CHAVE_ACESSO_SECRETO = "nosso-amor-acesso-secreto";
+
 // =====================================
 // CONFIGURAÇÕES
 // =====================================
@@ -1975,6 +1979,49 @@ if (document.readyState === "loading") {
         let intervaloCoracoes;
         let bloqueado = false;
 
+        // ===== CINCO TOQUES SECRETOS =====
+
+let toquesSecretos = 0;
+let ultimoToque = 0;
+
+const coracaoSecreto = telaBloqueio.querySelector(
+    ".coracao-bloqueio"
+);
+
+coracaoSecreto.addEventListener("click", () => {
+
+    const agora = Date.now();
+
+    if (agora - ultimoToque > 1500) {
+        toquesSecretos = 0;
+    }
+
+    ultimoToque = agora;
+    toquesSecretos++;
+
+    if (toquesSecretos === 5) {
+
+        toquesSecretos = 0;
+
+        const senha = prompt("Digite a senha secreta:");
+
+        if (senha === SENHA_SECRETA) {
+
+            localStorage.setItem(
+                CHAVE_ACESSO_SECRETO,
+                "liberado"
+            );
+
+            liberarApp();
+
+        } else if (senha !== null) {
+
+            alert("Senha incorreta!");
+
+        }
+    }
+});
+
         function criarCoracao() {
             const coracao = document.createElement("span");
 
@@ -2066,7 +2113,10 @@ if (document.readyState === "loading") {
                 String(segundos).padStart(2, "0");
         }
 
-        if (Date.now() < DATA_LIBERACAO.getTime()) {
+        const acessoAutorizado =
+    localStorage.getItem(CHAVE_ACESSO_SECRETO) === "liberado";
+
+if (Date.now() < DATA_LIBERACAO.getTime() && !acessoAutorizado) {
 
             bloqueado = true;
 
@@ -2102,3 +2152,58 @@ if (document.readyState === "loading") {
 
 })();
 
+// ===== BLOQUEAR NOVAMENTE O DISPOSITIVO =====
+
+(function () {
+
+    function criarBotaoBloquear() {
+
+        const autorizado =
+            localStorage.getItem(CHAVE_ACESSO_SECRETO) === "liberado";
+
+        if (!autorizado) return;
+
+        if (Date.now() >= DATA_LIBERACAO.getTime()) return;
+
+        const botao = document.createElement("button");
+
+        botao.id = "botao-bloquear-novamente";
+        botao.textContent = "🔒";
+
+        botao.title = "Bloquear novamente este dispositivo";
+        botao.setAttribute("aria-label", botao.title);
+
+        botao.addEventListener("click", () => {
+
+            const confirmar = confirm(
+                "Deseja bloquear novamente este dispositivo?"
+            );
+
+            if (confirmar) {
+
+                localStorage.removeItem(CHAVE_ACESSO_SECRETO);
+
+                window.location.reload();
+
+            }
+
+        });
+
+        document.body.appendChild(botao);
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            criarBotaoBloquear
+        );
+
+    } else {
+
+        criarBotaoBloquear();
+
+    }
+
+})();
