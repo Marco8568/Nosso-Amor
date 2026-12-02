@@ -7558,3 +7558,146 @@ capsulas.forEach(capsula => {
  document.querySelectorAll('[data-jogo]').forEach(b=>b.onclick=()=>start(b.dataset.jogo));el('mg-parar').onclick=()=>{stop();status.textContent='Escolha um jogo!'};
  for(const id of ['mini-games','boa-noite','calendario-amor','livro-amor'])new MutationObserver(()=>{const active=el(id).classList.contains('ativa');if(id==='mini-games'&&!active)stop();if(id==='boa-noite'){if(!active)el('noite-audio').pause();else noite()}if(id==='calendario-amor'&&active)calendario();if(id==='livro-amor'&&active)livro()}).observe(el(id),{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();status.textContent='Jogo pausado. Escolha novamente.'}else if(!document.hidden&&el('calendario-amor').classList.contains('ativa'))calendario()});setInterval(()=>{if(el('calendario-amor').classList.contains('ativa'))calendario()},60000);
 })();
+
+/* =====================================
+   ATUALIZAÇÃO AUTOMÁTICA DO NOSSO AMOR
+===================================== */
+
+(function iniciarAtualizacaoAutomatica() {
+
+    if (!("serviceWorker" in navigator)) return;
+
+    let atualizando = false;
+
+    let tinhaControlador = Boolean(
+        navigator.serviceWorker.controller
+    );
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+
+            if (!tinhaControlador) {
+                tinhaControlador = true;
+                return;
+            }
+
+            if (atualizando) return;
+
+            atualizando = true;
+
+            const aviso = document.createElement("div");
+
+            aviso.style.cssText = `
+                position: fixed;
+                inset: 0;
+                z-index: 999999;
+                background: #170c17f5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 25px;
+                text-align: center;
+                color: #ffd3e3;
+                font-family: Arial, sans-serif;
+            `;
+
+            aviso.innerHTML = `
+                <div style="
+                    width: 100%;
+                    max-width: 350px;
+                    padding: 35px 20px;
+                    border: 1px solid #b48a78;
+                    border-radius: 25px;
+                    background: #392237;
+                ">
+                    <div style="font-size: 65px;">💗</div>
+
+                    <p style="
+                        color: #e7c095;
+                        font-size: 11px;
+                        letter-spacing: 3px;
+                    ">
+                        UMA NOVIDADE PARA VOCÊ
+                    </p>
+
+                    <h2>Nosso amor cresceu!</h2>
+
+                    <p style="line-height: 1.8;">
+                        Seu cantinho está recebendo
+                        novas lembranças e surpresas.
+                    </p>
+
+                    <p style="color: #e7c095;">
+                        Atualizando automaticamente...
+                    </p>
+
+                    <small>
+                        Seu progresso será preservado. ♥
+                    </small>
+                </div>
+            `;
+
+            document.body.appendChild(aviso);
+
+            setTimeout(() => {
+                window.location.reload();
+            }, 1800);
+
+        }
+    );
+
+    async function verificarAtualizacao() {
+
+        if (!navigator.onLine || atualizando) return;
+
+        try {
+
+            const registro =
+                await navigator.serviceWorker.getRegistration();
+
+            if (registro) {
+                await registro.update();
+            }
+
+        } catch (erro) {
+
+            console.log(
+                "Atualização será verificada novamente.",
+                erro
+            );
+
+        }
+
+    }
+
+    window.addEventListener(
+        "load",
+        verificarAtualizacao
+    );
+
+    window.addEventListener(
+        "online",
+        verificarAtualizacao
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (document.visibilityState === "visible") {
+                verificarAtualizacao();
+            }
+
+        }
+    );
+
+    setInterval(() => {
+
+        if (document.visibilityState === "visible") {
+            verificarAtualizacao();
+        }
+
+    }, 60000);
+
+})();

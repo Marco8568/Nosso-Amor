@@ -1,72 +1,111 @@
+"use strict";
 
-const CACHE_NAME = "nosso-amor-v17";
+const CACHE_NAME = "nosso-amor-v18";
 
 const ARQUIVOS = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./script.js",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+    "./",
+    "./index.html",
+    "./style.css",
+    "./script.js",
+    "./manifest.json",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png"
 ];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ARQUIVOS);
-    })
-  );
+// INSTALAR A NOVA VERSÃO
 
-  self.skipWaiting();
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        (async () => {
+            const cache = await caches.open(CACHE_NAME);
+
+            await cache.addAll(
+                ARQUIVOS.map(
+                    arquivo => new Request(arquivo, {
+                        cache: "reload"
+                    })
+                )
+            );
+
+            await self.skipWaiting();
+        })()
+    );
 });
+
+// REMOVER CACHES ANTIGOS
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((nomes) =>
-      Promise.all(
-        nomes
-          .filter((nome) => nome !== CACHE_NAME)
-          .map((nome) => caches.delete(nome))
-      )
-    )
-  );
+    event.waitUntil(
+        (async () => {
+            const nomes = await caches.keys();
 
-  self.clients.claim();
+            await Promise.all(
+                nomes
+                    .filter(nome =>
+                        nome.startsWith("nosso-amor-") &&
+                        nome !== CACHE_NAME
+                    )
+                    .map(nome => caches.delete(nome))
+            );
+
+            await self.clients.claim();
+        })()
+    );
 });
 
+// CARREGAR ARQUIVOS ATUALIZADOS
+
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
 
-  const url = new URL(event.request.url);
+    const pedido = event.request;
 
-  if (url.origin !== self.location.origin) return;
+    if (pedido.method !== "GET") return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then((resposta) => {
-        if (resposta.ok) {
-          const copia = resposta.clone();
+    const url = new URL(pedido.url);
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, copia);
-          });
-        }
+    if (url.origin !== self.location.origin) return;
 
-        return resposta;
-      })
-      .catch(async () => {
-        const guardado = await caches.match(event.request);
+    if (!url.href.startsWith(self.registration.scope)) return;
 
-        if (guardado) return guardado;
+    if (pedido.headers.has("range")) return;
 
-        if (event.request.mode === "navigate") {
-          return (
-            await caches.match("./index.html")
-          ) || Response.error();
-        }
+    event.respondWith(
+        (async () => {
 
-        return Response.error();
-      })
-  );
+            const cache = await caches.open(CACHE_NAME);
+
+            try {
+
+                const resposta = await fetch(pedido, {
+                    cache: "no-cache"
+                });
+
+                if (resposta.ok && resposta.status === 200) {
+                    try {
+                        await cache.put(
+                            pedido,
+                            resposta.clone()
+                        );
+                    } catch {}
+                }
+
+                return resposta;
+
+            } catch {
+
+                const guardado = await cache.match(pedido);
+
+                if (guardado) return guardado;
+
+                if (pedido.mode === "navigate") {
+                    return (
+                        await cache.match("./index.html")
+                    ) || Response.error();
+                }
+
+                return Response.error();
+            }
+
+        })()
+    );
 });
