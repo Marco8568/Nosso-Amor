@@ -3,6 +3,12 @@ name: Notificacoes Nosso Amor
 on:
   workflow_dispatch:
 
+  schedule:
+    - cron: '0 8 * * *'
+    - cron: '0 17 * * *'
+    - cron: '30 20 * * *'
+    - cron: '0 1 * * *'
+
 permissions:
   contents: read
 
@@ -13,18 +19,22 @@ jobs:
 
     steps:
       - name: Instalar Firebase Admin
-        run: python3 -m pip install firebase-admin
+        run: python3 -m pip install firebase-admin==7.8.0
 
-      - name: Enviar notificacao
+      - name: Enviar mensagem de amor
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FCM_TOKEN: ${{ secrets.FCM_TOKEN }}
+          HORARIO: ${{ github.event.schedule }}
 
         run: |
           python3 - <<'PY'
           import os
           import json
+          import random
           import firebase_admin
+
+          from datetime import datetime, timezone
           from firebase_admin import credentials, messaging
 
           cred = credentials.Certificate(
@@ -33,16 +43,187 @@ jobs:
 
           firebase_admin.initialize_app(cred)
 
+          mensagens = {
+
+              "bom_dia": [
+                  "Bom dia, minha princesa! Que Deus abencoe cada segundo do seu dia.",
+                  "Acordei pensando em voce, como sempre.",
+                  "Que seu dia seja tao lindo quanto seu sorriso.",
+                  "Mais um dia para agradecer a Deus por ter voce.",
+                  "Bom dia para a menina que faz meu mundo mais bonito.",
+                  "Espero que hoje voce encontre mil motivos para sorrir.",
+                  "Queria estar ai para te dar um abraco de bom dia.",
+                  "Nunca se esqueca do quanto voce e especial para mim.",
+                  "Que hoje seja cheio de paz, amor e felicidade.",
+                  "Voce e meu primeiro pensamento todas as manhas.",
+                  "Bom dia, meu pequeno infinito.",
+                  "Que Deus cuide de voce em cada passo de hoje.",
+                  "Acordar sabendo que tenho voce ja melhora meu dia.",
+                  "Hoje e mais uma oportunidade de te amar.",
+                  "Que seu dia seja leve e seu coracao fique tranquilo.",
+                  "Bom dia, dona do meu coracao.",
+                  "Mesmo longe, meu carinho esta pertinho de voce.",
+                  "Espero que voce tenha dormido bem, meu amor.",
+                  "Que nada apague esse sorriso lindo hoje.",
+                  "Voce e uma das minhas maiores bencaos.",
+                  "Comece o dia lembrando que eu te amo muito.",
+                  "Mais uma manha, mais um motivo para amar voce.",
+                  "Que seu dia seja cheio de pequenas alegrias.",
+                  "Meu amor por voce acorda comigo todos os dias.",
+                  "Bom dia, minha companheira de sonhos.",
+                  "Deus, voce e eu. Hoje e sempre.",
+                  "Estou torcendo para que seu dia seja maravilhoso.",
+                  "Se cuide hoje, minha princesa.",
+                  "Receba um abraco apertado atraves desta mensagem.",
+                  "Bom dia, amor da minha vida. Te amo!"
+              ],
+
+              "boa_tarde": [
+                  "Boa tarde, meu amor! Como esta seu dia?",
+                  "Passando para lembrar que eu te amo.",
+                  "Espero que sua tarde seja cheia de coisas boas.",
+                  "Queria poder estar ao seu lado agora.",
+                  "Voce continua sendo meu pensamento favorito.",
+                  "Nao se esqueca de beber agua e se cuidar.",
+                  "Que Deus ilumine o restante do seu dia.",
+                  "Estou com saudade do seu abraco.",
+                  "Uma tarde linda para a menina mais especial.",
+                  "Espero que essa mensagem consiga te fazer sorrir.",
+                  "Mesmo na correria, sempre penso em voce.",
+                  "Voce deixa qualquer dia comum mais especial.",
+                  "Boa tarde, minha princesa linda.",
+                  "Que sua tarde seja tranquila e cheia de paz.",
+                  "Meu lugar favorito continua sendo ao seu lado.",
+                  "Estou torcendo por voce em tudo.",
+                  "Nunca duvide do carinho que sinto por voce.",
+                  "Voce merece todas as coisas bonitas da vida.",
+                  "Que hoje voce se sinta muito amada.",
+                  "Um beijinho virtual para melhorar sua tarde.",
+                  "A melhor parte do meu dia e falar com voce.",
+                  "Estou contando os minutos para te ver.",
+                  "Espero que esteja tudo bem com voce.",
+                  "Se a tarde estiver dificil, lembre-se que estou aqui.",
+                  "Voce e meu cantinho de paz.",
+                  "Meu coracao sempre encontra o caminho ate voce.",
+                  "Boa tarde, minha futura companheira de aventuras.",
+                  "Que Deus proteja seu sorriso.",
+                  "Mais um pedacinho do meu amor chegando ate voce.",
+                  "Te amo mais do que consigo explicar."
+              ],
+
+              "carinho": [
+                  "Uma notificacao so para dizer que eu te amo.",
+                  "Se pudesse escolher novamente, escolheria voce.",
+                  "Obrigado por fazer parte da minha vida.",
+                  "Voce e meu sorriso favorito.",
+                  "Quero construir muitas lembrancas ao seu lado.",
+                  "Meu coracao fica feliz quando penso em voce.",
+                  "Amo nossos pequenos momentos juntos.",
+                  "Voce e uma resposta bonita das minhas oracoes.",
+                  "Quero realizar nossos sonhos ao seu lado.",
+                  "Amo o jeito que voce transforma meus dias.",
+                  "Estou com saudade, minha princesa.",
+                  "Seu abraco e um dos meus lugares favoritos.",
+                  "Que sorte a minha poder amar voce.",
+                  "Quero cuidar do nosso amor todos os dias.",
+                  "Voce faz meu mundo ter mais cor.",
+                  "Amo ate os pequenos detalhes sobre voce.",
+                  "Nosso amor e um presente que quero cuidar.",
+                  "Que Deus continue guiando nossa historia.",
+                  "Quero estar presente nos seus dias bons e ruins.",
+                  "Voce merece amor, carinho e respeito.",
+                  "Cada lembranca nossa tem um lugar no meu coracao.",
+                  "Espero viver muitas aventuras com voce.",
+                  "Um dia vamos olhar para tras e sorrir por tudo.",
+                  "Voce e minha companhia favorita.",
+                  "Amo imaginar nosso futuro juntos.",
+                  "Nunca quero deixar de demonstrar meu amor.",
+                  "O Arrozvaldo tambem mandou um abraco!",
+                  "Meu pequeno infinito tem voce.",
+                  "Te amo, disgraca!",
+                  "Deus, voce e eu. Hoje e sempre."
+              ],
+
+              "boa_noite": [
+                  "Boa noite, minha princesa! Durma com Deus.",
+                  "Que seus sonhos sejam lindos e tranquilos.",
+                  "Queria estar ai para te abracar antes de dormir.",
+                  "Obrigado por mais um dia fazendo parte da minha vida.",
+                  "Descanse, meu amor. Voce merece.",
+                  "Que Deus proteja seu sono nesta noite.",
+                  "Voce e meu ultimo pensamento antes de dormir.",
+                  "Boa noite, dona do meu coracao.",
+                  "Espero que amanha seja um dia maravilhoso.",
+                  "Durma sabendo que voce e muito amada.",
+                  "Receba meu beijo de boa noite.",
+                  "Que todas as preocupacoes deem lugar a paz.",
+                  "A lua esta bonita, mas seu sorriso ainda ganha.",
+                  "Boa noite, meu pequeno infinito.",
+                  "Que os anjos cuidem de voce enquanto dorme.",
+                  "Estou mandando um abraco bem apertado.",
+                  "Que seu coracao descanse tranquilo.",
+                  "Amanha teremos mais um dia para criar lembrancas.",
+                  "Espero encontrar voce nos meus sonhos.",
+                  "Meu amor por voce nao dorme.",
+                  "Obrigado por existir, minha princesa.",
+                  "Que Deus renove suas forcas nesta noite.",
+                  "Feche os olhos e lembre-se do meu carinho.",
+                  "Se hoje foi dificil, amanha sera uma nova oportunidade.",
+                  "Voce nao precisa enfrentar tudo sozinha.",
+                  "Boa noite, minha companheira de sonhos.",
+                  "Descanse esse coracao lindo.",
+                  "Mais uma noite agradecendo a Deus por voce.",
+                  "Deus, voce e eu. Hoje e sempre.",
+                  "Boa noite, amor da minha vida. Te amo!"
+              ]
+          }
+
+          titulos = {
+              "bom_dia": "Bom dia, minha princesa! ☀️",
+              "boa_tarde": "Boa tarde, meu amor! 🌷",
+              "carinho": "Um carinho especial para voce 💌",
+              "boa_noite": "Boa noite, minha princesa! 🌙"
+          }
+
+          icones = {
+              "bom_dia": "☀️",
+              "boa_tarde": "🌷",
+              "carinho": "💌",
+              "boa_noite": "🌙"
+          }
+
+          horarios = {
+              "0 8 * * *": "bom_dia",
+              "0 17 * * *": "boa_tarde",
+              "30 20 * * *": "carinho",
+              "0 1 * * *": "boa_noite"
+          }
+
+          horario = os.environ.get("HORARIO", "")
+
+          categoria = horarios.get(horario, "carinho")
+
+          texto = random.choice(mensagens[categoria])
+
+          identificador = (
+              categoria + "-" +
+              datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+          )
+
           mensagem = messaging.Message(
               data={
-                  "titulo": "Nosso Amor ❤️",
-                  "mensagem": "Uma mensagem especial enviada pelo nosso cantinho!",
-                  "icone": "💌",
-                  "tipo": "teste"
+                  "id": identificador,
+                  "titulo": titulos[categoria],
+                  "mensagem": texto,
+                  "icone": icones[categoria],
+                  "tipo": categoria
               },
               token=os.environ["FCM_TOKEN"]
           )
 
           resposta = messaging.send(mensagem)
+
+          print("Categoria:", categoria)
           print("Notificacao aceita pelo Firebase:", resposta)
+
           PY
