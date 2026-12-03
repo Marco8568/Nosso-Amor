@@ -1,0 +1,48 @@
+name: Notificacoes Nosso Amor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enviar-notificacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Instalar Firebase Admin
+        run: python3 -m pip install firebase-admin
+
+      - name: Enviar notificacao
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FCM_TOKEN: ${{ secrets.FCM_TOKEN }}
+
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import firebase_admin
+          from firebase_admin import credentials, messaging
+
+          cred = credentials.Certificate(
+              json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"])
+          )
+
+          firebase_admin.initialize_app(cred)
+
+          mensagem = messaging.Message(
+              data={
+                  "titulo": "Nosso Amor ❤️",
+                  "mensagem": "Uma mensagem especial enviada pelo nosso cantinho!",
+                  "icone": "💌",
+                  "tipo": "teste"
+              },
+              token=os.environ["FCM_TOKEN"]
+          )
+
+          resposta = messaging.send(mensagem)
+          print("Notificacao aceita pelo Firebase:", resposta)
+          PY
