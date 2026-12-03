@@ -225,7 +225,7 @@ jobs:
 
           resposta = messaging.send(mensagem)
 
-            verificar-arrozvaldo:
+  verificar-arrozvaldo:
     if: github.event.schedule == '15,45 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
