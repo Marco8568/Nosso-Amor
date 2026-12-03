@@ -8,12 +8,14 @@ on:
     - cron: '0 17 * * *'
     - cron: '30 20 * * *'
     - cron: '0 1 * * *'
-
+    - cron: '15,45 * * * *'
+    
 permissions:
   contents: read
 
 jobs:
   enviar-notificacao:
+    if: github.event.schedule != '15,45 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
