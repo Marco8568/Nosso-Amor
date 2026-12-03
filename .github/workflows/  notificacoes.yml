@@ -8,14 +8,13 @@ on:
     - cron: '0 17 * * *'
     - cron: '30 20 * * *'
     - cron: '0 1 * * *'
-    - cron: '15,45 * * * *'
-    
+    - cron: '0 11 * * *'
+
 permissions:
   contents: read
 
 jobs:
   enviar-notificacao:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule != '15,45 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -23,7 +22,7 @@ jobs:
       - name: Instalar Firebase Admin
         run: python3 -m pip install firebase-admin==7.8.0
 
-      - name: Enviar mensagem de amor
+      - name: Enviar notificacao
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FCM_TOKEN: ${{ secrets.FCM_TOKEN }}
@@ -36,7 +35,7 @@ jobs:
           import random
           import firebase_admin
 
-          from datetime import datetime, timezone
+          from datetime import datetime, timezone, timedelta
           from firebase_admin import credentials, messaging
 
           cred = credentials.Certificate(
@@ -44,6 +43,13 @@ jobs:
           )
 
           firebase_admin.initialize_app(cred)
+
+          agora = datetime.now(
+              timezone(timedelta(hours=-3))
+          )
+
+          hoje = agora.strftime("%Y-%m-%d")
+          horario = os.environ.get("HORARIO", "")
 
           mensagens = {
 
@@ -183,7 +189,7 @@ jobs:
           titulos = {
               "bom_dia": "Bom dia, minha princesa! ☀️",
               "boa_tarde": "Boa tarde, meu amor! 🌷",
-              "carinho": "Um carinho especial para voce 💌",
+              "carinho": "Um carinho especial para você 💌",
               "boa_noite": "Boa noite, minha princesa! 🌙"
           }
 
@@ -201,7 +207,64 @@ jobs:
               "0 1 * * *": "boa_noite"
           }
 
-          horario = os.environ.get("HORARIO", "")
+          capsulas = {
+              "2026-12-25": "Nosso Natal",
+              "2027-01-01": "Um novo ano ao seu lado",
+              "2027-02-07": "Meu lugar favorito",
+              "2027-03-07": "Seis meses da nossa história",
+              "2027-04-07": "Para nunca esquecer",
+              "2027-05-07": "Nossos pequenos sonhos",
+              "2027-06-12": "Dia dos Namorados",
+              "2027-07-07": "Uma carta de saudade",
+              "2027-08-30": "Meu aniversário, meu presente",
+              "2027-09-07": "Um ano da nossa história",
+              "2027-10-07": "Nosso pequeno Arrozvaldo",
+              "2027-11-07": "Quando tudo parecer difícil",
+              "2027-12-07": "Deus no centro de tudo",
+              "2028-01-01": "Mais um ano de amor",
+              "2028-09-07": "Dois anos de lembranças"
+          }
+
+          def enviar(identificador, titulo, texto, icone, tipo):
+
+              mensagem = messaging.Message(
+                  data={
+                      "id": identificador,
+                      "titulo": titulo,
+                      "mensagem": texto,
+                      "icone": icone,
+                      "tipo": tipo
+                  },
+                  token=os.environ["FCM_TOKEN"]
+              )
+
+              resposta = messaging.send(mensagem)
+
+              print("Categoria:", tipo)
+              print("Notificacao aceita pelo Firebase:", resposta)
+
+          # NOTIFICACOES DAS CAPSULAS
+
+          if horario == "0 11 * * *":
+
+              if hoje not in capsulas:
+                  print("Nenhuma capsula liberada hoje.")
+                  exit(0)
+
+              nome = capsulas[hoje]
+
+              enviar(
+                  "capsula-" + hoje,
+                  "Uma cápsula foi liberada! ⏳",
+                  "Minha princesa, a cápsula " + nome +
+                  " está esperando por você!",
+                  "⏳",
+                  "capsula"
+              )
+
+              exit(0)
+
+          # NOTIFICACOES ROMANTICAS
 
           categoria = horarios.get(horario, "carinho")
 
@@ -209,189 +272,15 @@ jobs:
 
           identificador = (
               categoria + "-" +
-              datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+              agora.strftime("%Y%m%d%H%M%S")
           )
 
-          mensagem = messaging.Message(
-              data={
-                  "id": identificador,
-                  "titulo": titulos[categoria],
-                  "mensagem": texto,
-                  "icone": icones[categoria],
-                  "tipo": categoria
-              },
-              token=os.environ["FCM_TOKEN"]
+          enviar(
+              identificador,
+              titulos[categoria],
+              texto,
+              icones[categoria],
+              categoria
           )
 
-          resposta = messaging.send(mensagem)
-          print("Categoria:",categoria )
-          print("Notificacao aceita pelo Firebase:", resposta)
-          PY
-
-  verificar-arrozvaldo:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15,45 * * * *'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-      - name: Instalar Firebase Admin
-        run: python3 -m pip install firebase-admin==7.8.0
-
-      - name: Verificar Arrozvaldo
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          FIREBASE_UID: ${{ secrets.FIREBASE_UID }}
-          FCM_TOKEN: ${{ secrets.FCM_TOKEN }}
-
-        run: |
-          python3 - <<'PY'
-          import os
-          import json
-          import firebase_admin
-
-          from datetime import datetime, timezone, timedelta
-          from firebase_admin import credentials, firestore, messaging
-
-          cred = credentials.Certificate(
-              json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"])
-          )
-
-          firebase_admin.initialize_app(cred)
-
-          db = firestore.client()
-          uid = os.environ["FIREBASE_UID"]
-
-          if not db.collection("autorizados").document(uid).get().exists:
-              print("Dispositivo nao autorizado.")
-              exit()
-
-          referencia = db.collection("dispositivos").document(uid)
-          documento = referencia.get()
-
-          if not documento.exists:
-              print("Arrozvaldo ainda nao sincronizado.")
-              exit()
-
-          dados = documento.to_dict()
-
-          agora = datetime.now(timezone.utc)
-          agora_ms = int(agora.timestamp() * 1000)
-
-          horario_brasil = agora.astimezone(
-              timezone(timedelta(hours=-3))
-          )
-
-          if horario_brasil.hour < 8 or horario_brasil.hour >= 22:
-              print("Horario de descanso.")
-              exit()
-
-          dormindo_ate = dados.get("dormindoAte", 0)
-
-          if dormindo_ate > agora_ms:
-              print("Arrozvaldo esta dormindo.")
-              exit()
-
-          ultima = dados.get("ultimaAtualizacao")
-
-          if ultima is None:
-              print("Horario de sincronizacao indisponivel.")
-              exit()
-
-          horas = max(
-              0,
-              (agora - ultima).total_seconds() / 3600
-          )
-
-          horas_sono = 0
-
-          if dormindo_ate > 0:
-              fim_sono = datetime.fromtimestamp(
-                  dormindo_ate / 1000,
-                  tz=timezone.utc
-              )
-
-              horas_sono = max(
-                  0,
-                  min(agora, fim_sono).timestamp()
-                  - ultima.timestamp()
-              ) / 3600
-
-              horas_sono = min(horas, horas_sono)
-
-          horas_acordado = horas - horas_sono
-
-          fome = max(0, dados.get("fome", 100) - horas * 2)
-
-          felicidade = max(
-              0,
-              dados.get("felicidade", 100) - horas * 1.5
-          )
-
-          energia = max(
-              0,
-              min(
-                  100,
-                  dados.get("energia", 100) + horas_sono * 300
-              ) - horas_acordado * 2
-          )
-
-          print("Fome:", round(fome, 2))
-          print("Felicidade:", round(felicidade, 2))
-          print("Energia:", round(energia, 2))
-
-          if fome < 40:
-              tipo = "fome"
-              titulo = "Arrozvaldo esta com fome! 🍚"
-              texto = "Nosso pequeno esta esperando voce para comer."
-              icone = "🍚"
-
-          elif felicidade < 40:
-              tipo = "carinho"
-              titulo = "Arrozvaldo esta com saudade! 💗"
-              texto = "Nosso pequeno precisa de um pouquinho de carinho."
-              icone = "💗"
-
-          elif energia < 30:
-              tipo = "sono"
-              titulo = "Arrozvaldo esta sonolento! 🌙"
-              texto = "Que tal colocar nosso pequeno para descansar?"
-              icone = "🌙"
-
-          else:
-              print("Arrozvaldo esta bem!")
-              exit()
-
-          identificador = (
-              "arrozvaldo-" + tipo + "-" +
-              horario_brasil.strftime("%Y-%m-%d")
-          )
-
-          controle = (
-              db.collection("controle_notificacoes")
-              .document(uid + "-" + identificador)
-          )
-
-          if controle.get().exists:
-              print("Notificacao ja enviada hoje.")
-              exit()
-
-          mensagem = messaging.Message(
-              data={
-                  "id": identificador,
-                  "titulo": titulo,
-                  "mensagem": texto,
-                  "icone": icone,
-                  "tipo": "arrozvaldo"
-              },
-              token=os.environ["FCM_TOKEN"]
-          )
-
-          resposta = messaging.send(mensagem)
-
-          controle.set({
-              "tipo": tipo,
-              "enviadaEm": firestore.SERVER_TIMESTAMP
-          })
-
-          print("Notificacao aceita:", resposta)
           PY
