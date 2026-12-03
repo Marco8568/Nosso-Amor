@@ -14,8 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  enviar-notificacao:
-    if: github.event.schedule != '15,45 * * * *'
+    enviar-notificacao:if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15,45 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -226,7 +225,7 @@ jobs:
           resposta = messaging.send(mensagem)
 
   verificar-arrozvaldo:
-    if: github.event.schedule == '15,45 * * * *'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15,45 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
