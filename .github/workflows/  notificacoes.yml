@@ -226,7 +226,7 @@ jobs:
 
           def enviar(identificador, titulo, texto, icone, tipo):
               banco = firestore.client()
-              tokens = {doc.to_dict().get("token") for doc in banco.collection("convitesPush").stream()}
+              tokens = {doc.to_dict().get("token") for doc in banco.collection("convitesPush").where(filter=firestore.FieldFilter("ativo", "==", True)).stream()}
               tokens = {t for t in tokens if isinstance(t, str) and t}
               if not tokens:
                   print("Nenhum dispositivo cadastrado.")
