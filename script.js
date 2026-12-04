@@ -1,7 +1,7 @@
 "use strict";
 
 // DATA E HORÁRIO DE LIBERAÇÃO DO APLICATIVO
-const DATA_LIBERACAO = new Date("2026-12-05T08:00:00-03:00");
+const DATA_LIBERACAO = new Date(0);
 const DATA_LIBERACAO_SURPRESA = null;
 
 // ACESSO SECRETO DO ADMINISTRADOR
@@ -15,13 +15,17 @@ const CHAVE_ACESSO_SECRETO = "nosso-amor-acesso-secreto";
 const NOMES_DELE = [
     "Marco",
     "Marco Antonio",
-    "Branquinho"
+    "Branquinho",
+    "Marco Antonio Inacio",
+    "Marco Antonio Inacio de Lima"
 ];
 
 const NOMES_DELA = [
     "Alicia",
     "Alicia Emanuelly",
-    "Neguinha"
+    "Neguinha",
+    "Alicia Emanuelly Soares",
+    "Alicia Emanuelly Soares de Morais"
 ];
 const DATA_INICIAL = "2026-09-07";
 const CHAVE_DADOS = "nossoAmorAliciaMarco";
@@ -3175,6 +3179,7 @@ if (Date.now() < DATA_LIBERACAO.getTime() && !acessoAutorizado) {
                     CHAVE_MASCOTE,
                     JSON.stringify(mascote)
                 );
+
 
             } catch (erro) {
                 console.warn("Não foi possível salvar o mascote.");
@@ -6878,6 +6883,22 @@ capsulas.forEach(capsula => {
 
     }
 
+    window.capsulasDisponiveisNossoAmor = function () {
+
+    return capsulas.filter(
+        capsula =>
+            capsula.data &&
+            estadoCapsula(capsula) === "disponivel"
+    ).map(capsula => ({
+
+        id: capsula.id,
+
+        titulo: capsula.titulo
+
+    }));
+
+};
+
     /* TEMPO RESTANTE */
 
     function tempoRestante(capsula) {
@@ -7701,3 +7722,5231 @@ capsulas.forEach(capsula => {
     }, 60000);
 
 })();
+
+/* =========================================
+   LIBERAÇÃO CINEMATOGRÁFICA
+========================================= */
+
+(function iniciarLiberacaoCinematografica() {
+
+    const CHAVE_CINEMA =
+        "nosso-amor-liberacao-cinematografica";
+
+    const tela = document.getElementById(
+        "liberacao-cinematografica"
+    );
+
+    const particulas = document.getElementById(
+        "particulas-liberacao"
+    );
+
+    const botao = document.getElementById(
+        "entrar-liberacao"
+    );
+
+    if (!tela || !particulas || !botao) return;
+
+    let apresentacaoAtiva = false;
+    let concluida = false;
+
+    function jaAssistiu() {
+        try {
+            return localStorage.getItem(
+                CHAVE_CINEMA
+            ) === "true";
+        } catch {
+            return false;
+        }
+    }
+
+    function criarParticulas() {
+
+        particulas.innerHTML = "";
+
+        const simbolos = [
+            "♥", "♡", "✦", "✧", "★", "✿"
+        ];
+
+        const cores = [
+            "#ff82b0",
+            "#ffd3e3",
+            "#e7c095",
+            "#fff0c9",
+            "#dca6ef"
+        ];
+
+        for (let i = 0; i < 65; i++) {
+
+            const elemento =
+                document.createElement("span");
+
+            elemento.className = "cinema-particula";
+
+            elemento.textContent =
+                simbolos[
+                    Math.floor(
+                        Math.random() * simbolos.length
+                    )
+                ];
+
+            elemento.style.setProperty(
+                "--posicao",
+                Math.random() * 100 + "%"
+            );
+
+            elemento.style.setProperty(
+                "--tamanho",
+                10 + Math.random() * 22 + "px"
+            );
+
+            elemento.style.setProperty(
+                "--duracao",
+                5 + Math.random() * 8 + "s"
+            );
+
+            elemento.style.setProperty(
+                "--atraso",
+                -Math.random() * 10 + "s"
+            );
+
+            elemento.style.setProperty(
+                "--desvio",
+                Math.random() * 160 - 80 + "px"
+            );
+
+            elemento.style.setProperty(
+                "--cor",
+                cores[
+                    Math.floor(
+                        Math.random() * cores.length
+                    )
+                ]
+            );
+
+            particulas.appendChild(elemento);
+        }
+    }
+
+    function mostrarApresentacao() {
+
+        if (
+            apresentacaoAtiva ||
+            concluida ||
+            jaAssistiu()
+        ) return;
+
+        apresentacaoAtiva = true;
+
+        criarParticulas();
+
+        tela.hidden = false;
+
+        tela.scrollTop = 0;
+    }
+
+    function verificarLiberacao() {
+
+        if (
+            apresentacaoAtiva ||
+            concluida ||
+            jaAssistiu()
+        ) return;
+
+        if (
+            Date.now() >= DATA_LIBERACAO.getTime()
+        ) {
+            mostrarApresentacao();
+        }
+    }
+
+    botao.addEventListener("click", () => {
+
+        if (!apresentacaoAtiva || concluida) return;
+
+        concluida = true;
+
+        botao.disabled = true;
+
+        try {
+            localStorage.setItem(
+                CHAVE_CINEMA,
+                "true"
+            );
+        } catch {}
+
+        tela.classList.add("encerrando");
+
+        setTimeout(() => {
+
+            tela.hidden = true;
+
+            tela.classList.remove("encerrando");
+
+            particulas.innerHTML = "";
+
+            apresentacaoAtiva = false;
+
+        }, 900);
+
+    });
+
+    verificarLiberacao();
+
+    setInterval(verificarLiberacao, 1000);
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (
+                document.visibilityState === "visible"
+            ) {
+                verificarLiberacao();
+            }
+        }
+    );
+
+})();
+
+/* FIM DA LIBERAÇÃO CINEMATOGRÁFICA */
+
+
+/* =========================================
+   TELA DE ABERTURA PERSONALIZADA
+========================================= */
+
+(function iniciarTelaAbertura() {
+
+    const abertura = document.getElementById(
+        "abertura-app"
+    );
+
+    const particulas = document.getElementById(
+        "particulas-abertura"
+    );
+
+    const cinema = document.getElementById(
+        "liberacao-cinematografica"
+    );
+
+    if (!abertura || !particulas) return;
+
+    const DURACAO_ABERTURA = 2500;
+
+    function criarParticulasAbertura() {
+
+        particulas.innerHTML = "";
+
+        const simbolos = [
+            "✦", "✧", "★", "♡", "♥", "·"
+        ];
+
+        const cores = [
+            "#e7c095",
+            "#ffe2b4",
+            "#ffb6d3",
+            "#dca6ef",
+            "#fff0d4"
+        ];
+
+        for (let i = 0; i < 45; i++) {
+
+            const estrela =
+                document.createElement("span");
+
+            estrela.className = "abertura-particula";
+
+            estrela.textContent = simbolos[
+                Math.floor(
+                    Math.random() * simbolos.length
+                )
+            ];
+
+            estrela.style.setProperty(
+                "--x",
+                Math.random() * 100 + "%"
+            );
+
+            estrela.style.setProperty(
+                "--y",
+                Math.random() * 100 + "%"
+            );
+
+            estrela.style.setProperty(
+                "--tamanho",
+                6 + Math.random() * 14 + "px"
+            );
+
+            estrela.style.setProperty(
+                "--duracao",
+                2 + Math.random() * 3 + "s"
+            );
+
+            estrela.style.setProperty(
+                "--atraso",
+                -Math.random() * 4 + "s"
+            );
+
+            estrela.style.setProperty(
+                "--cor",
+                cores[
+                    Math.floor(
+                        Math.random() * cores.length
+                    )
+                ]
+            );
+
+            particulas.appendChild(estrela);
+        }
+    }
+
+    function encerrarAbertura() {
+
+        abertura.classList.add("encerrando");
+
+        setTimeout(() => {
+
+            abertura.hidden = true;
+
+            abertura.classList.remove("encerrando");
+
+            particulas.innerHTML = "";
+
+        }, 600);
+    }
+
+   function mostrarAbertura() {
+
+    // Verificar a preferência da tela de abertura.
+
+    try {
+
+        const config = JSON.parse(
+            localStorage.getItem(
+                "nosso-amor-configuracoes"
+            )
+        );
+
+        if (config && config.abertura === false) {
+            return;
+        }
+
+    } catch {}
+
+    // A apresentação cinematográfica tem prioridade.
+
+    if (cinema && !cinema.hidden) return;
+
+    criarParticulasAbertura();
+
+    abertura.hidden = false;
+
+    setTimeout(
+        encerrarAbertura,
+        DURACAO_ABERTURA
+    );
+}
+
+    mostrarAbertura();
+
+})();
+
+/* FIM DA TELA DE ABERTURA PERSONALIZADA */
+
+
+/* =========================================
+   CENTRAL DE CONFIGURAÇÕES
+========================================= */
+
+(function iniciarConfiguracoes() {
+
+    const CHAVE_CONFIG =
+        "nosso-amor-configuracoes";
+
+    const PADRAO = {
+        tema: "vinho",
+        animacoes: true,
+        abertura: true,
+        sons: false,
+        notificacoes: true
+    };
+
+    const tela = document.getElementById(
+        "configuracoes"
+    );
+
+    if (!tela) return;
+
+    let preferencias = { ...PADRAO };
+
+    /* CARREGAR PREFERÊNCIAS */
+
+    try {
+
+        const salvo = JSON.parse(
+            localStorage.getItem(CHAVE_CONFIG)
+        );
+
+        if (salvo && typeof salvo === "object") {
+
+            preferencias = {
+                ...PADRAO,
+                ...salvo
+            };
+
+        }
+
+    } catch {}
+
+    const temasPermitidos = [
+        "vinho",
+        "rosa",
+        "lilas",
+        "noturno"
+    ];
+
+    if (!temasPermitidos.includes(preferencias.tema)) {
+        preferencias.tema = "vinho";
+    }
+
+    const controles = {
+
+        animacoes: document.getElementById(
+            "config-animacoes"
+        ),
+
+        abertura: document.getElementById(
+            "config-abertura"
+        ),
+
+        sons: document.getElementById(
+            "config-sons"
+        ),
+
+        notificacoes: document.getElementById(
+            "config-notificacoes"
+        )
+
+    };
+
+    const botoesTema = tela.querySelectorAll(
+        "[data-tema]"
+    );
+
+    const botaoAtualizar = document.getElementById(
+        "config-verificar-atualizacao"
+    );
+
+    const statusAtualizacao = document.getElementById(
+        "config-status-atualizacao"
+    );
+
+    const botaoRestaurar = document.getElementById(
+        "config-restaurar"
+    );
+
+    /* SALVAR PREFERÊNCIAS */
+
+    function salvarConfiguracoes() {
+
+        try {
+
+            localStorage.setItem(
+                CHAVE_CONFIG,
+                JSON.stringify(preferencias)
+            );
+
+        } catch {}
+
+    }
+
+    /* APLICAR PREFERÊNCIAS */
+
+    function aplicarConfiguracoes() {
+
+        document.body.dataset.temaApp =
+            preferencias.tema;
+
+        document.body.classList.toggle(
+            "config-sem-animacoes",
+            !preferencias.animacoes
+        );
+
+        botoesTema.forEach(botao => {
+
+            const selecionado =
+                botao.dataset.tema === preferencias.tema;
+
+            botao.classList.toggle(
+                "selecionado",
+                selecionado
+            );
+
+            botao.setAttribute(
+                "aria-pressed",
+                String(selecionado)
+            );
+
+        });
+
+        Object.entries(controles).forEach(
+            ([nome, controle]) => {
+
+                if (controle) {
+
+                    controle.checked =
+                        Boolean(preferencias[nome]);
+
+                }
+
+            }
+        );
+
+        document.dispatchEvent(
+            new CustomEvent(
+                "nosso-amor-config-alterada",
+                {
+                    detail: { ...preferencias }
+                }
+            )
+        );
+
+    }
+
+    /* CONSULTAR PREFERÊNCIAS */
+
+    window.configNossoAmor = function () {
+
+        return { ...preferencias };
+
+    };
+
+    /* SELECIONAR TEMA */
+
+    botoesTema.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            const tema = botao.dataset.tema;
+
+            if (!temasPermitidos.includes(tema)) {
+                return;
+            }
+
+            preferencias.tema = tema;
+
+            salvarConfiguracoes();
+
+            aplicarConfiguracoes();
+
+        });
+
+    });
+
+    /* INTERRUPTORES */
+
+    Object.entries(controles).forEach(
+        ([nome, controle]) => {
+
+            if (!controle) return;
+
+            controle.addEventListener(
+                "change",
+                () => {
+
+                    preferencias[nome] =
+                        controle.checked;
+
+                    salvarConfiguracoes();
+
+                    aplicarConfiguracoes();
+
+                }
+            );
+
+        }
+    );
+
+    /* VERIFICAR ATUALIZAÇÕES */
+
+    function mostrarStatus(mensagem) {
+
+        if (!statusAtualizacao) return;
+
+        statusAtualizacao.hidden = false;
+
+        statusAtualizacao.textContent = mensagem;
+
+    }
+
+    if (botaoAtualizar) {
+
+        botaoAtualizar.addEventListener(
+            "click",
+            async () => {
+
+                if (!navigator.onLine) {
+
+                    mostrarStatus(
+                        "Você está sem internet. " +
+                        "Tente novamente quando estiver conectada. ♡"
+                    );
+
+                    return;
+
+                }
+
+                if (!("serviceWorker" in navigator)) {
+
+                    mostrarStatus(
+                        "A verificação de atualizações " +
+                        "não está disponível neste navegador."
+                    );
+
+                    return;
+
+                }
+
+                botaoAtualizar.disabled = true;
+
+                mostrarStatus(
+                    "Procurando novidades para nosso cantinho... ♡"
+                );
+
+                try {
+
+                    const registro =
+                        await navigator.serviceWorker
+                            .getRegistration();
+
+                    if (!registro) {
+
+                        mostrarStatus(
+                            "O sistema de atualização " +
+                            "ainda não está disponível."
+                        );
+
+                        return;
+
+                    }
+
+                    await registro.update();
+
+                    if (
+                        registro.installing ||
+                        registro.waiting
+                    ) {
+
+                        mostrarStatus(
+                            "Encontramos uma novidade! " +
+                            "Preparando a atualização... ♥"
+                        );
+
+                    } else {
+
+                        mostrarStatus(
+                            "Verificação concluída. " +
+                            "Nenhuma atualização pendente. ♡"
+                        );
+
+                    }
+
+                } catch {
+
+                    mostrarStatus(
+                        "Não foi possível verificar agora. " +
+                        "Tente novamente mais tarde."
+                    );
+
+                } finally {
+
+                    botaoAtualizar.disabled = false;
+
+                }
+
+            }
+        );
+
+    }
+
+    /* RESTAURAR CONFIGURAÇÕES */
+
+    if (botaoRestaurar) {
+
+        botaoRestaurar.addEventListener(
+            "click",
+            () => {
+
+                const confirmar = window.confirm(
+                    "Deseja restaurar as configurações padrão?\n\n" +
+                    "Suas lembranças e seu progresso " +
+                    "não serão apagados."
+                );
+
+                if (!confirmar) return;
+
+                preferencias = { ...PADRAO };
+
+                salvarConfiguracoes();
+
+                aplicarConfiguracoes();
+
+                if (statusAtualizacao) {
+
+                    statusAtualizacao.hidden = true;
+
+                }
+
+            }
+        );
+
+    }
+
+    aplicarConfiguracoes();
+
+})();
+
+/* FIM DA CENTRAL DE CONFIGURAÇÕES */
+
+
+/* =========================================
+   EFEITOS SONOROS DO NOSSO AMOR
+========================================= */
+
+(function iniciarEfeitosSonoros() {
+
+    let contextoAudio = null;
+
+    function sonsAtivados() {
+
+        if (
+            typeof window.configNossoAmor === "function"
+        ) {
+            return window.configNossoAmor().sons === true;
+        }
+
+        return false;
+    }
+
+    function tocarSom(tipo = "toque") {
+
+        if (!sonsAtivados()) return;
+
+        try {
+
+            const AudioContext =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!AudioContext) return;
+
+            if (!contextoAudio) {
+
+                contextoAudio = new AudioContext();
+
+            }
+
+            if (contextoAudio.state === "suspended") {
+
+                contextoAudio.resume().catch(() => {});
+
+            }
+
+            const melodias = {
+
+                toque: [660],
+
+                selecao: [523.25, 659.25],
+
+                sucesso: [
+                    523.25,
+                    659.25,
+                    783.99,
+                    1046.50
+                ],
+
+                carinho: [
+                    659.25,
+                    783.99,
+                    987.77
+                ]
+
+            };
+
+            const notas =
+                melodias[tipo] || melodias.toque;
+
+            const agora = contextoAudio.currentTime;
+
+            notas.forEach((frequencia, indice) => {
+
+                const oscilador =
+                    contextoAudio.createOscillator();
+
+                const volume =
+                    contextoAudio.createGain();
+
+                const inicio =
+                    agora + indice * .10;
+
+                oscilador.type = "sine";
+
+                oscilador.frequency.setValueAtTime(
+                    frequencia,
+                    inicio
+                );
+
+                volume.gain.setValueAtTime(
+                    .001,
+                    inicio
+                );
+
+                volume.gain.exponentialRampToValueAtTime(
+                    .045,
+                    inicio + .015
+                );
+
+                volume.gain.exponentialRampToValueAtTime(
+                    .001,
+                    inicio + .15
+                );
+
+                oscilador.connect(volume);
+
+                volume.connect(
+                    contextoAudio.destination
+                );
+
+                oscilador.start(inicio);
+
+                oscilador.stop(inicio + .16);
+
+                oscilador.onended = () => {
+
+                    oscilador.disconnect();
+
+                    volume.disconnect();
+
+                };
+
+            });
+
+        } catch {}
+
+    }
+
+    /* DISPONIBILIZAR SONS PARA OUTRAS FUNCIONALIDADES */
+
+    window.tocarSomNossoAmor = tocarSom;
+
+    /* SOM DOS BOTÕES */
+
+    document.addEventListener("click", evento => {
+
+        const botao = evento.target.closest(
+            "button"
+        );
+
+        if (!botao || botao.disabled) return;
+
+        // A liberação cinematográfica permanece silenciosa.
+
+        if (
+            botao.closest(
+                "#liberacao-cinematografica"
+            )
+        ) return;
+
+        if (botao.matches(".config-tema")) {
+
+            tocarSom("selecao");
+
+        } else {
+
+            tocarSom("toque");
+
+        }
+
+    });
+
+    /* SOM AO ATIVAR OS EFEITOS SONOROS */
+
+    const controle = document.getElementById(
+        "config-sons"
+    );
+
+    if (controle) {
+
+        controle.addEventListener("change", () => {
+
+            if (controle.checked) {
+
+                tocarSom("sucesso");
+
+            }
+
+        });
+
+    }
+
+})();
+
+/* FIM DOS EFEITOS SONOROS */
+
+
+/* =========================================
+   PREFERÊNCIAS DE NOTIFICAÇÕES
+========================================= */
+
+window.notificacoesNossoAmorAtivas = function () {
+
+    if (
+        typeof window.configNossoAmor === "function"
+    ) {
+
+        return window.configNossoAmor()
+            .notificacoes === true;
+
+    }
+
+    return true;
+
+};
+
+/* FIM DAS PREFERÊNCIAS DE NOTIFICAÇÕES */
+
+/* =========================================
+   SISTEMA DE NOTIFICAÇÕES DE AMOR
+========================================= */
+
+(function iniciarNotificacoesAmor() {
+
+    const CHAVE_NOTIFICACOES =
+        "nosso-amor-notificacoes";
+
+    const tela = document.getElementById(
+        "notificacoes"
+    );
+
+    if (!tela) return;
+
+    const lista = document.getElementById(
+        "lista-notificacoes"
+    );
+
+    const contador = document.getElementById(
+        "contador-notificacoes"
+    );
+
+    const total = document.getElementById(
+        "total-notificacoes"
+    );
+
+    const naoLidas = document.getElementById(
+        "nao-lidas-notificacoes"
+    );
+
+    const lidas = document.getElementById(
+        "lidas-notificacoes"
+    );
+
+    const vazio = document.getElementById(
+        "notificacoes-vazias"
+    );
+
+    const avisoDesativadas = document.getElementById(
+        "aviso-notificacoes-desativadas"
+    );
+
+    const marcarTodas = document.getElementById(
+        "marcar-todas-notificacoes"
+    );
+
+    const avisoFlutuante = document.getElementById(
+        "aviso-flutuante-notificacao"
+    );
+
+    const iconeAviso = document.getElementById(
+        "icone-aviso-notificacao"
+    );
+
+    const tituloAviso = document.getElementById(
+        "titulo-aviso-notificacao"
+    );
+
+    const textoAviso = document.getElementById(
+        "texto-aviso-notificacao"
+    );
+
+    const fecharAviso = document.getElementById(
+        "fechar-aviso-notificacao"
+    );
+
+    const filtros = tela.querySelectorAll(
+        "[data-filtro-notificacao]"
+    );
+
+    let notificacoes = [];
+
+    let filtroAtual = "todas";
+
+    let temporizadorAviso = null;
+
+    /* CARREGAR HISTÓRICO */
+
+    try {
+
+        const salvo = JSON.parse(
+            localStorage.getItem(
+                CHAVE_NOTIFICACOES
+            )
+        );
+
+        if (Array.isArray(salvo)) {
+
+            notificacoes = salvo.filter(
+                item => item && item.id && item.data
+            );
+
+        }
+
+    } catch {}
+
+    /* VERIFICAR PREFERÊNCIAS */
+
+    function notificacoesAtivas() {
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function"
+        ) {
+
+            return window
+                .notificacoesNossoAmorAtivas();
+
+        }
+
+        return true;
+
+    }
+
+    /* VERIFICAR BLOQUEIO DO APLICATIVO */
+
+    function aplicativoBloqueado() {
+
+        return (
+            document.body.classList.contains(
+                "app-bloqueado"
+            ) ||
+            Date.now() < DATA_LIBERACAO.getTime()
+        );
+
+    }
+
+    /* SALVAR HISTÓRICO */
+
+    function salvarNotificacoes() {
+
+        try {
+
+            localStorage.setItem(
+                CHAVE_NOTIFICACOES,
+                JSON.stringify(notificacoes)
+            );
+
+        } catch {}
+
+    }
+
+    /* FORMATAR DATA */
+
+    function formatarData(data) {
+
+        const momento = new Date(data);
+
+        const agora = new Date();
+
+        const horario = momento.toLocaleTimeString(
+            "pt-BR",
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
+
+        if (
+            momento.toDateString() ===
+            agora.toDateString()
+        ) {
+
+            return "Hoje, " + horario;
+
+        }
+
+        const ontem = new Date();
+
+        ontem.setDate(ontem.getDate() - 1);
+
+        if (
+            momento.toDateString() ===
+            ontem.toDateString()
+        ) {
+
+            return "Ontem, " + horario;
+
+        }
+
+        return momento.toLocaleDateString(
+            "pt-BR"
+        ) + " às " + horario;
+
+    }
+
+    /* ATUALIZAR ESTATÍSTICAS */
+
+    function atualizarEstatisticas() {
+
+        const quantidadeNaoLidas =
+            notificacoes.filter(
+                item => !item.lida
+            ).length;
+
+        const quantidadeLidas =
+            notificacoes.length -
+            quantidadeNaoLidas;
+
+        total.textContent =
+            notificacoes.length;
+
+        naoLidas.textContent =
+            quantidadeNaoLidas;
+
+        lidas.textContent =
+            quantidadeLidas;
+
+        contador.textContent =
+            quantidadeNaoLidas > 99
+                ? "99+"
+                : quantidadeNaoLidas;
+
+        contador.hidden =
+            quantidadeNaoLidas === 0;
+
+        marcarTodas.disabled =
+            quantidadeNaoLidas === 0;
+
+        avisoDesativadas.hidden =
+            notificacoesAtivas();
+
+    }
+
+    /* FECHAR AVISO FLUTUANTE */
+
+    function fecharAvisoFlutuante() {
+
+        clearTimeout(temporizadorAviso);
+
+        avisoFlutuante.hidden = true;
+
+    }
+
+    /* MOSTRAR AVISO FLUTUANTE */
+
+    function mostrarAvisoFlutuante(notificacao) {
+
+        if (!notificacoesAtivas()) return;
+
+        if (aplicativoBloqueado()) return;
+
+        if (document.hidden) return;
+
+        const abertura = document.getElementById(
+            "abertura-app"
+        );
+
+        const cinema = document.getElementById(
+            "liberacao-cinematografica"
+        );
+
+        if (abertura && !abertura.hidden) return;
+
+        if (cinema && !cinema.hidden) return;
+
+        clearTimeout(temporizadorAviso);
+
+        iconeAviso.textContent =
+            notificacao.icone;
+
+        tituloAviso.textContent =
+            notificacao.titulo;
+
+        textoAviso.textContent =
+            notificacao.mensagem;
+
+        avisoFlutuante.hidden = false;
+
+        temporizadorAviso = setTimeout(
+            fecharAvisoFlutuante,
+            6500
+        );
+
+    }
+
+    fecharAviso.addEventListener(
+        "click",
+        fecharAvisoFlutuante
+    );
+
+    /* MARCAR NOTIFICAÇÃO COMO LIDA */
+
+    function marcarComoLida(id) {
+
+        const notificacao =
+            notificacoes.find(
+                item => item.id === id
+            );
+
+        if (!notificacao) return;
+
+        if (notificacao.lida) return;
+
+        notificacao.lida = true;
+
+        salvarNotificacoes();
+
+        renderizarNotificacoes();
+
+    }
+
+    /* CRIAR CARTÃO */
+
+    function criarCard(notificacao) {
+
+        const card =
+            document.createElement("button");
+
+        card.type = "button";
+
+        card.className =
+            "card-notificacao " +
+            (
+                notificacao.lida
+                    ? "lida"
+                    : "nao-lida"
+            );
+
+        card.setAttribute(
+            "aria-label",
+            notificacao.titulo +
+            (
+                notificacao.lida
+                    ? ", lida"
+                    : ", não lida"
+            )
+        );
+
+        const icone =
+            document.createElement("span");
+
+        icone.className =
+            "icone-notificacao";
+
+        icone.textContent =
+            notificacao.icone;
+
+        const conteudo =
+            document.createElement("span");
+
+        conteudo.className =
+            "conteudo-notificacao";
+
+        const titulo =
+            document.createElement("span");
+
+        titulo.style.display = "block";
+
+        titulo.style.fontWeight = "bold";
+
+        titulo.style.fontSize = "14px";
+
+        titulo.style.marginBottom = "7px";
+
+        titulo.style.paddingRight = "12px";
+
+        titulo.textContent =
+            notificacao.titulo;
+
+        const mensagem =
+            document.createElement("span");
+
+        mensagem.style.display = "block";
+
+        mensagem.style.fontSize = "12px";
+
+        mensagem.style.lineHeight = "1.8";
+
+        mensagem.style.marginBottom = "10px";
+
+        mensagem.style.color =
+            "var(--notif-texto)";
+
+        mensagem.style.overflowWrap = "anywhere";
+
+        mensagem.textContent =
+            notificacao.mensagem;
+
+        const data =
+            document.createElement("time");
+
+        data.dateTime =
+            notificacao.data;
+
+        data.textContent =
+            formatarData(notificacao.data);
+
+        const ponto =
+            document.createElement("span");
+
+        ponto.className =
+            "ponto-notificacao";
+
+        ponto.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        conteudo.append(
+            titulo,
+            mensagem,
+            data
+        );
+
+        card.append(
+            icone,
+            conteudo,
+            ponto
+        );
+
+        card.addEventListener("click", () => {
+
+            marcarComoLida(notificacao.id);
+
+        });
+
+        return card;
+
+    }
+
+    /* RENDERIZAR LISTA */
+
+    function renderizarNotificacoes() {
+
+        let resultado = [...notificacoes];
+
+        if (filtroAtual === "nao-lidas") {
+
+            resultado = resultado.filter(
+                item => !item.lida
+            );
+
+        }
+
+        if (filtroAtual === "lidas") {
+
+            resultado = resultado.filter(
+                item => item.lida
+            );
+
+        }
+
+        resultado.sort(
+            (a, b) =>
+                new Date(b.data) -
+                new Date(a.data)
+        );
+
+        lista.innerHTML = "";
+
+        resultado.forEach(notificacao => {
+
+            lista.appendChild(
+                criarCard(notificacao)
+            );
+
+        });
+
+        vazio.hidden =
+            resultado.length > 0;
+
+        atualizarEstatisticas();
+
+    }
+
+    /* ADICIONAR NOVA NOTIFICAÇÃO */
+
+    function adicionarNotificacao(dados) {
+
+        if (!notificacoesAtivas()) return false;
+
+        if (aplicativoBloqueado()) return false;
+
+        if (
+            !dados ||
+            !dados.id ||
+            !dados.titulo ||
+            !dados.mensagem
+        ) {
+
+            return false;
+
+        }
+
+        const jaExiste = notificacoes.some(
+            item => item.id === dados.id
+        );
+
+        if (jaExiste) return false;
+
+        const notificacao = {
+
+            id: dados.id,
+
+            titulo: dados.titulo,
+
+            mensagem: dados.mensagem,
+
+            icone: dados.icone || "💌",
+
+            tipo: dados.tipo || "amor",
+
+            data: new Date().toISOString(),
+
+            lida: false
+
+        };
+
+        notificacoes.unshift(notificacao);
+
+        salvarNotificacoes();
+
+        renderizarNotificacoes();
+
+        if (dados.aviso !== false) {
+
+            mostrarAvisoFlutuante(
+                notificacao
+            );
+
+        }
+
+        return true;
+
+    }
+
+    /* DISPONIBILIZAR PARA OUTRAS FUNCIONALIDADES */
+
+    window.adicionarNotificacaoAmor =
+        adicionarNotificacao;
+
+    window.notificacaoAmorExiste = function (id) {
+
+        return notificacoes.some(
+            item => item.id === id
+        );
+
+    };
+
+    /* FILTROS */
+
+    filtros.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            filtroAtual =
+                botao.dataset.filtroNotificacao;
+
+            filtros.forEach(item => {
+
+                const selecionado =
+                    item === botao;
+
+                item.classList.toggle(
+                    "selecionado",
+                    selecionado
+                );
+
+                item.setAttribute(
+                    "aria-pressed",
+                    String(selecionado)
+                );
+
+            });
+
+            renderizarNotificacoes();
+
+        });
+
+    });
+
+    /* MARCAR TODAS COMO LIDAS */
+
+    marcarTodas.addEventListener("click", () => {
+
+        notificacoes.forEach(notificacao => {
+
+            notificacao.lida = true;
+
+        });
+
+        salvarNotificacoes();
+
+        renderizarNotificacoes();
+
+    });
+
+    /* INTEGRAÇÃO COM CONFIGURAÇÕES */
+
+    document.addEventListener(
+        "nosso-amor-config-alterada",
+        () => {
+
+            if (!notificacoesAtivas()) {
+
+                fecharAvisoFlutuante();
+
+            }
+
+            atualizarEstatisticas();
+
+        }
+    );
+
+    /* ATUALIZAR AO ABRIR A CENTRAL */
+
+    const observador = new MutationObserver(
+        () => {
+
+            if (
+                tela.classList.contains("ativa")
+            ) {
+
+                renderizarNotificacoes();
+
+            }
+
+        }
+    );
+
+    observador.observe(tela, {
+
+        attributes: true,
+
+        attributeFilter: ["class"]
+
+    });
+
+    /* ATUALIZAR AO RETORNAR AO APLICATIVO */
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                renderizarNotificacoes();
+
+            }
+
+        }
+    );
+
+    renderizarNotificacoes();
+
+})();
+
+/* FIM DO SISTEMA DE NOTIFICAÇÕES DE AMOR */
+
+/* =========================================
+   MENSAGENS ROMÂNTICAS AUTOMÁTICAS
+========================================= */
+
+(function iniciarMensagensAutomaticas() {
+
+    const mensagens = {
+
+        bomDia: [
+
+            "Bom dia, minha princesa! Que Deus abençoe cada segundo do seu dia.",
+
+            "Acordei pensando em você, como acontece todos os dias. Te amo!",
+
+            "Que seu dia seja tão lindo quanto o seu sorriso.",
+
+            "Mais um dia para agradecer a Deus por ter colocado você na minha vida.",
+
+            "Bom dia, mor! Nunca esqueça o quanto você é especial para mim.",
+
+            "Se eu pudesse, começaria todas as manhãs abraçadinho com você.",
+
+            "Que hoje você encontre mil motivos para sorrir.",
+
+            "Meu primeiro pensamento do dia sempre encontra você.",
+
+            "Que Deus cuide de você em cada pequeno detalhe de hoje.",
+
+            "Bom dia para a dona do meu coração e dos meus melhores sonhos.",
+
+            "Hoje é mais uma oportunidade de construir nosso futuro juntos.",
+
+            "Espero que seu dia seja leve, tranquilo e cheio de coisas boas.",
+
+            "Você é a parte mais bonita dos meus pensamentos.",
+
+            "Acorda, minha princesa! Tem alguém aqui que te ama infinitamente.",
+
+            "Que nosso amor seja seu primeiro sorriso de hoje."
+
+        ],
+
+        boaTarde: [
+
+            "Boa tarde, meu amor! Já te lembrei hoje que você é maravilhosa?",
+
+            "No meio da correria do dia, meu pensamento sempre volta para você.",
+
+            "Passando para deixar um beijinho e dizer que estou com saudade.",
+
+            "Espero que sua tarde esteja sendo linda, minha princesa.",
+
+            "Se o dia estiver difícil, lembre-se de que estamos juntos.",
+
+            "Queria poder aparecer aí agora e te dar um abraço apertado.",
+
+            "Você transforma até os meus dias mais comuns em dias especiais.",
+
+            "Boa tarde, mor! Beba água e cuide direitinho de você.",
+
+            "Que Deus continue iluminando cada passo seu nesta tarde.",
+
+            "Meu lugar favorito continua sendo pertinho de você.",
+
+            "Não importa o quanto meu dia esteja ocupado, sempre tenho tempo para te amar.",
+
+            "Só queria dizer que tenho muito orgulho de você.",
+
+            "Que sua tarde seja cheia de paz, carinho e sorrisos.",
+
+            "Estou contando os minutos para poder ficar pertinho de você.",
+
+            "Um pedacinho do meu coração veio aqui fazer companhia para você."
+
+        ],
+
+        boaNoite: [
+
+            "Boa noite, minha princesa! Que Deus proteja seu sono e seus sonhos.",
+
+            "Durma bem, meu amor. Amanhã vou continuar te amando ainda mais.",
+
+            "Queria estar aí para te abraçar até você pegar no sono.",
+
+            "Que todos os seus sonhos sejam tão lindos quanto nosso futuro.",
+
+            "Descanse, mor. Você merece uma noite tranquila e cheia de paz.",
+
+            "Meu último pensamento antes de dormir sempre será você.",
+
+            "Agradeço a Deus por mais um dia tendo você na minha vida.",
+
+            "Boa noite para a menina com quem quero dividir todas as minhas manhãs.",
+
+            "Feche os olhinhos e imagine meu abraço envolvendo você.",
+
+            "Que os anjos cuidem de você enquanto estiver dormindo.",
+
+            "Um dia ainda vamos desejar boa noite um ao outro na nossa própria casa.",
+
+            "Durma sabendo que existe alguém que ama cada detalhe seu.",
+
+            "Que nossa história continue sendo abençoada por Deus.",
+
+            "Boa noite, meu pequeno infinito. Sonhe com a gente.",
+
+            "Até amanhã, amor da minha vida. Deus, você e eu. Hoje e sempre."
+
+        ],
+
+        carinho: [
+
+            "Notificação importante: você é o amor da minha vida!",
+
+            "Alerta de saudade! Estou precisando urgentemente de um abraço seu.",
+
+            "Entre tantas pessoas no mundo, meu coração escolheu você.",
+
+            "Te amo disgraça! ❤️",
+
+            "Você é uma das respostas mais bonitas das minhas orações.",
+
+            "Nunca vou me cansar de admirar seus olhos.",
+
+            "Ainda quero realizar cada um dos nossos sonhos ao seu lado.",
+
+            "Se pudesse escolher novamente, escolheria você todas as vezes.",
+
+            "Meu sonho favorito é construir uma família com você.",
+
+            "Você merece todo o carinho e amor que existe neste mundo.",
+
+            "Seu sorriso é capaz de melhorar qualquer dia meu.",
+
+            "Um lembrete: você nunca precisa enfrentar tudo sozinha.",
+
+            "Até o Arrozvaldo sabe que somos feitos um para o outro.",
+
+            "Quero viver os dias simples e os dias extraordinários com você.",
+
+            "Não existe futuro que eu queira mais do que aquele que construiremos juntos."
+
+        ]
+
+    };
+
+    /* DATA LOCAL */
+
+    function obterDataHoje() {
+
+        const agora = new Date();
+
+        const ano = agora.getFullYear();
+
+        const mes = String(
+            agora.getMonth() + 1
+        ).padStart(2, "0");
+
+        const dia = String(
+            agora.getDate()
+        ).padStart(2, "0");
+
+        return `${ano}-${mes}-${dia}`;
+
+    }
+
+    /* ESCOLHER MENSAGEM */
+
+    function escolherMensagem(lista) {
+
+        const indice = Math.floor(
+            Math.random() * lista.length
+        );
+
+        return lista[indice];
+
+    }
+
+    /* VERIFICAR SE PODE ENVIAR */
+
+ function podeEnviar() {
+
+    if (document.hidden) return false;
+
+    const menu = document.getElementById("menu-principal");
+
+    if (!menu || !menu.classList.contains("ativa")) {
+        return false;
+    }
+
+        if (
+            typeof window.adicionarNotificacaoAmor
+            !== "function"
+        ) {
+
+            return false;
+
+        }
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function" &&
+            !window.notificacoesNossoAmorAtivas()
+        ) {
+
+            return false;
+
+        }
+
+        if (
+            Date.now() < DATA_LIBERACAO.getTime()
+        ) {
+
+            return false;
+
+        }
+
+        if (
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) {
+
+            return false;
+
+        }
+
+        const abertura = document.getElementById(
+            "abertura-app"
+        );
+
+        const cinema = document.getElementById(
+            "liberacao-cinematografica"
+        );
+
+        if (abertura && !abertura.hidden) {
+
+            return false;
+
+        }
+
+        if (cinema && !cinema.hidden) {
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    /* ENVIAR MENSAGEM */
+
+    function enviarMensagem(
+        categoria,
+        titulo,
+        icone
+    ) {
+
+        const id =
+            categoria + "-" + obterDataHoje();
+
+        if (
+            typeof window.notificacaoAmorExiste
+            === "function" &&
+            window.notificacaoAmorExiste(id)
+        ) {
+
+            return false;
+
+        }
+
+        return window.adicionarNotificacaoAmor({
+
+            id: id,
+
+            titulo: titulo,
+
+            mensagem: escolherMensagem(
+                mensagens[categoria]
+            ),
+
+            icone: icone,
+
+            tipo: categoria
+
+        });
+
+    }
+
+    /* VERIFICAR HORÁRIO */
+
+    function verificarMensagens() {
+
+        if (!podeEnviar()) return;
+
+        const agora = new Date();
+
+        const hora = agora.getHours();
+
+        /* BOM DIA */
+
+        if (hora >= 6 && hora < 12) {
+
+            if (enviarMensagem(
+                "bomDia",
+                "Bom dia, minha princesa!",
+                "☀️"
+            )) return;
+
+        }
+
+        /* BOA TARDE */
+
+        if (hora >= 12 && hora < 18) {
+
+            if (enviarMensagem(
+                "boaTarde",
+                "Boa tarde, meu amor!",
+                "🌷"
+            )) return;
+
+        }
+
+        /* BOA NOITE */
+
+        if (hora >= 18 && hora < 24) {
+
+            if (enviarMensagem(
+                "boaNoite",
+                "Boa noite, minha princesa!",
+                "🌙"
+            )) return;
+
+        }
+
+        /* CARINHO SURPRESA */
+
+        if (hora >= 10 && hora < 23) {
+
+            enviarMensagem(
+                "carinho",
+                "Um carinho especial para você",
+                "💌"
+            );
+
+        }
+
+    }
+
+    /* VERIFICAR AO INICIAR */
+
+   window.verificarMensagensAmor = verificarMensagens;
+
+setTimeout(
+    verificarMensagens,
+    3000
+);
+    /* VERIFICAR A CADA MINUTO */
+
+    setInterval(
+        verificarMensagens,
+        60000
+    );
+
+    /* VERIFICAR AO VOLTAR PARA O APP */
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                verificarMensagens();
+
+            }
+
+        }
+    );
+
+    /* VERIFICAR AO ATIVAR NOTIFICAÇÕES */
+
+    document.addEventListener(
+        "nosso-amor-config-alterada",
+        verificarMensagens
+    );
+
+})();
+
+/* FIM DAS MENSAGENS ROMÂNTICAS AUTOMÁTICAS */
+
+
+/* =========================================
+   NOTIFICAÇÕES DO POTE DE AMOR DIÁRIO
+========================================= */
+
+(function iniciarNotificacoesPote() {
+
+    const CHAVE_POTE =
+        "nosso-amor-pote-diario";
+
+    function obterDataHoje() {
+
+        const agora = new Date();
+
+        const ano = agora.getFullYear();
+
+        const mes = String(
+            agora.getMonth() + 1
+        ).padStart(2, "0");
+
+        const dia = String(
+            agora.getDate()
+        ).padStart(2, "0");
+
+        return `${ano}-${mes}-${dia}`;
+
+    }
+
+    function verificarPote() {
+
+        if (document.hidden) return;
+
+        const menu = document.getElementById(
+            "menu-principal"
+        );
+
+        if (
+            !menu ||
+            !menu.classList.contains("ativa")
+        ) return;
+
+        if (
+            typeof window.adicionarNotificacaoAmor
+            !== "function"
+        ) return;
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function" &&
+            !window.notificacoesNossoAmorAtivas()
+        ) return;
+
+        if (
+            Date.now() < DATA_LIBERACAO.getTime()
+        ) return;
+
+        if (
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) return;
+
+        const hora = new Date().getHours();
+
+        if (hora < 9 || hora >= 22) return;
+
+        let descobertas;
+
+        try {
+
+            descobertas = JSON.parse(
+                localStorage.getItem(
+                    CHAVE_POTE
+                ) || "[]"
+            );
+
+        } catch {
+
+            return;
+
+        }
+
+        if (!Array.isArray(descobertas)) return;
+
+        if (descobertas.length >= 365) return;
+
+        const hoje = obterDataHoje();
+
+        const jaAbriuHoje = descobertas.some(
+            item => item && item.data === hoje
+        );
+
+        if (jaAbriuHoje) return;
+
+        const mensagens = [
+
+            "Minha princesa, tem um papelzinho cheio de amor esperando por você hoje! ♡",
+
+            "Já descobriu o carinho que guardei para você hoje?",
+
+            "Seu pote de amor tem mais um pedacinho do meu coração esperando por você.",
+
+            "Que tal deixar seu dia mais bonito com uma mensagem especial minha?",
+
+            "Mor, não esquece de buscar sua dose diária de amor!",
+
+            "Um novo papelzinho, um novo sorriso e o mesmo amor de sempre.",
+
+            "Tem uma surpresa pequenininha, mas cheia de sentimentos, esperando por você.",
+
+            "Seu papelzinho de hoje está esperando para te lembrar do quanto eu te amo."
+
+        ];
+
+        const mensagem = mensagens[
+            Math.floor(
+                Math.random() * mensagens.length
+            )
+        ];
+
+        window.adicionarNotificacaoAmor({
+
+            id: "pote-diario-" + hoje,
+
+            titulo: "Seu papelzinho de hoje!",
+
+            mensagem: mensagem,
+
+            icone: "💌",
+
+            tipo: "pote"
+
+        });
+
+    }
+
+    /* VERIFICAR AO INICIAR */
+
+    setTimeout(
+        verificarPote,
+        20000
+    );
+
+    /* VERIFICAR A CADA MINUTO */
+
+    setInterval(
+        verificarPote,
+        60000
+    );
+
+    /* VERIFICAR AO RETORNAR */
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                verificarPote();
+
+            }
+
+        }
+    );
+
+})();
+
+/* FIM DAS NOTIFICAÇÕES DO POTE DE AMOR */
+
+/* =========================================
+   NOTIFICAÇÕES DAS CÁPSULAS DO TEMPO
+========================================= */
+
+(function iniciarNotificacoesCapsulas() {
+
+    function verificarCapsulas() {
+
+        if (document.hidden) return;
+
+        const menu = document.getElementById(
+            "menu-principal"
+        );
+
+        if (
+            !menu ||
+            !menu.classList.contains("ativa")
+        ) return;
+
+        if (
+            Date.now() < DATA_LIBERACAO.getTime()
+        ) return;
+
+        if (
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) return;
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function" &&
+            !window.notificacoesNossoAmorAtivas()
+        ) return;
+
+        if (
+            typeof window.adicionarNotificacaoAmor
+            !== "function"
+        ) return;
+
+        if (
+            typeof window.capsulasDisponiveisNossoAmor
+            !== "function"
+        ) return;
+
+        const disponiveis =
+            window.capsulasDisponiveisNossoAmor();
+
+        for (const capsula of disponiveis) {
+
+            const enviada =
+                window.adicionarNotificacaoAmor({
+
+                    id: "capsula-liberada-" + capsula.id,
+
+                    titulo: "Uma cápsula foi liberada!",
+
+                    mensagem:
+                        "Minha princesa, a cápsula \"" +
+                        capsula.titulo +
+                        "\" está esperando por você. Chegou a hora de descobrir mais um pedacinho do nosso amor! ♡",
+
+                    icone: "⏳",
+
+                    tipo: "capsula"
+
+                });
+
+            if (enviada) break;
+
+        }
+
+    }
+
+    /* VERIFICAR AO INICIAR */
+
+    setTimeout(
+        verificarCapsulas,
+        25000
+    );
+
+    /* VERIFICAR A CADA MINUTO */
+
+    setInterval(
+        verificarCapsulas,
+        60000
+    );
+
+    /* VERIFICAR AO RETORNAR */
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                verificarCapsulas();
+
+            }
+
+        }
+    );
+
+})();
+
+/* FIM DAS NOTIFICAÇÕES DAS CÁPSULAS */
+
+
+/* =========================================
+   NOTIFICAÇÕES DAS CONQUISTAS
+========================================= */
+
+(function iniciarNotificacoesConquistas() {
+
+    const CHAVE_CONQUISTAS =
+        "nosso-amor-conquistas";
+
+    const titulos = {
+
+        "primeira-cartinha": "Primeira cartinha",
+        "todas-cartinhas": "Todas as cartinhas",
+        "primeiro-motivo": "Primeiro motivo",
+        "dez-motivos": "10 motivos descobertos",
+        "cinquenta-motivos": "50 motivos descobertos",
+        "cem-motivos": "100 motivos descobertos",
+        "primeira-estrela": "Primeira estrela",
+        "todas-estrelas": "Universo completo",
+        "primeiro-cupom": "Primeiro cupom",
+        "dez-cupons": "10 cupons resgatados",
+        "quiz-dez": "10 acertos no quiz",
+        "quiz-perfeito": "Quiz perfeito",
+        "primeiro-sonho": "Primeiro sonho realizado",
+        "todos-sonhos": "Todos os sonhos realizados",
+        "primeiro-papel": "Primeiro papelzinho",
+        "sete-papeis": "7 papelzinhos de amor",
+        "primeiro-cuidado": "Primeiro cuidado com Arrozvaldo",
+        "cinquenta-carinhos": "50 carinhos no Arrozvaldo",
+        "mascote-lendario": "Mascote lendário",
+        "amor-lendario": "Amor lendário"
+
+    };
+
+    function verificarConquistas() {
+
+        if (document.hidden) return;
+
+        const menu = document.getElementById(
+            "menu-principal"
+        );
+
+        if (
+            !menu ||
+            !menu.classList.contains("ativa")
+        ) return;
+
+        if (
+            Date.now() < DATA_LIBERACAO.getTime()
+        ) return;
+
+        if (
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) return;
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function" &&
+            !window.notificacoesNossoAmorAtivas()
+        ) return;
+
+        if (
+            typeof window.adicionarNotificacaoAmor
+            !== "function"
+        ) return;
+
+        let conquistas;
+
+        try {
+
+            conquistas = JSON.parse(
+                localStorage.getItem(
+                    CHAVE_CONQUISTAS
+                ) || "{}"
+            );
+
+        } catch {
+
+            return;
+
+        }
+
+        if (
+            !conquistas ||
+            typeof conquistas !== "object" ||
+            Array.isArray(conquistas)
+        ) return;
+
+        for (const id of Object.keys(conquistas)) {
+
+            if (!conquistas[id]) continue;
+
+            if (!Object.hasOwn(titulos, id)) continue;
+
+            const especial =
+                id === "amor-lendario" ||
+                id === "mascote-lendario";
+
+            const enviada =
+                window.adicionarNotificacaoAmor({
+
+                    id: "conquista-desbloqueada-" + id,
+
+                    titulo: especial
+                        ? "Uma conquista lendária!"
+                        : "Nova conquista desbloqueada!",
+
+                    mensagem:
+                        "Parabéns, minha princesa! Você conquistou \"" +
+                        titulos[id] +
+                        "\". Tenho muito orgulho de você! ♥",
+
+                    icone: especial ? "👑" : "🏆",
+
+                    tipo: "conquista"
+
+                });
+
+            if (enviada) break;
+
+        }
+
+    }
+
+    setTimeout(
+        verificarConquistas,
+        30000
+    );
+
+    setInterval(
+        verificarConquistas,
+        15000
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                verificarConquistas();
+
+            }
+
+        }
+    );
+
+})();
+
+/* FIM DAS NOTIFICAÇÕES DAS CONQUISTAS */
+
+/* =========================================
+   FIREBASE - NOTIFICAÇÕES PUSH
+========================================= */
+
+const CONFIG_FIREBASE_PUSH = {
+
+    apiKey: "AIzaSyAMx3BYzRHe0ou3wqqYj3HQAq7R4BBwXwA",
+
+    authDomain: "nosso-amor-d1cd6.firebaseapp.com",
+
+    projectId: "nosso-amor-d1cd6",
+
+    storageBucket: "nosso-amor-d1cd6.firebasestorage.app",
+
+    messagingSenderId: "154722443426",
+
+    appId: "1:154722443426:web:17c3d8be414fab9fe777fb"
+
+};
+
+const CHAVE_VAPID_PUSH =
+    "BIB1TfUh1Zmo0y4xR8nBX0ZklB77qudHYcseTppmkN9LQbSffcMnKrcr4k4fyb1QMK02YgU_O9Kgygvr7HLCjQQ";
+
+let messagingPush = null;
+
+async function inicializarFirebasePush() {
+
+    try {
+
+        if (typeof firebase === "undefined") {
+            return false;
+        }
+
+        if (!window.isSecureContext) {
+            return false;
+        }
+
+        if (!("serviceWorker" in navigator)) {
+            return false;
+        }
+
+        if (!("Notification" in window)) {
+            return false;
+        }
+
+        if (!firebase.messaging.isSupported()) {
+            return false;
+        }
+
+        if (!firebase.apps.length) {
+
+            firebase.initializeApp(
+                CONFIG_FIREBASE_PUSH
+            );
+
+        }
+
+        messagingPush = firebase.messaging();
+
+        return true;
+
+    } catch (erro) {
+
+        console.warn(
+            "Firebase Push indisponível:",
+            erro
+        );
+
+        return false;
+
+    }
+
+}
+
+/* FIM DA CONFIGURAÇÃO DO FIREBASE PUSH */
+
+/* =========================================
+   ATIVAR NOTIFICAÇÕES PUSH
+========================================= */
+
+async function ativarNotificacoesPush() {
+
+    const status = document.getElementById(
+        "config-status-push"
+    );
+
+    const botao = document.getElementById(
+        "config-ativar-push"
+    );
+
+    const desativar = document.getElementById(
+        "config-desativar-push"
+    );
+
+    botao.disabled = true;
+
+    try {
+
+        if (
+            !window.isSecureContext ||
+            !("Notification" in window) ||
+            !("serviceWorker" in navigator)
+        ) {
+
+            status.textContent =
+                "Este navegador não suporta notificações push.";
+
+            return;
+
+        }
+
+        const permissao =
+            await Notification.requestPermission();
+
+        if (permissao !== "granted") {
+
+            status.textContent =
+                "Permissão para notificações não concedida.";
+
+            return;
+
+        }
+
+        status.textContent =
+            "Conectando ao nosso cantinho...";
+
+        const disponivel =
+            await inicializarFirebasePush();
+
+        if (!disponivel) {
+
+            status.textContent =
+                "Não foi possível conectar ao Firebase.";
+
+            return;
+
+        }
+
+        const registro =
+            await navigator.serviceWorker.getRegistration();
+
+        if (!registro || !registro.active) {
+
+            status.textContent =
+                "Service worker ainda não está disponível.";
+
+            return;
+
+        }
+
+        const token = await messagingPush.getToken({
+
+            vapidKey: CHAVE_VAPID_PUSH,
+
+            serviceWorkerRegistration: registro
+
+        });
+
+        if (!token) {
+
+            throw new Error(
+                "Não foi possível registrar o dispositivo."
+            );
+
+        }
+
+        localStorage.setItem(
+            "nosso-amor-push-token",
+            token
+        );
+
+        status.textContent =
+            "Dispositivo registrado com sucesso! ❤️";
+
+        botao.hidden = true;
+
+        desativar.hidden = false;
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao ativar notificações:",
+            erro
+        );
+
+        status.textContent =
+            "Não foi possível ativar. Tente novamente.";
+
+    } finally {
+
+        botao.disabled = false;
+
+    }
+
+}
+
+document.getElementById(
+    "config-ativar-push"
+)?.addEventListener(
+    "click",
+    ativarNotificacoesPush
+);
+
+/* FIM DA ATIVAÇÃO DAS NOTIFICAÇÕES PUSH */
+
+/* =========================================
+   DESATIVAR NOTIFICAÇÕES PUSH
+========================================= */
+
+async function desativarNotificacoesPush() {
+
+    const status = document.getElementById(
+        "config-status-push"
+    );
+
+    const ativar = document.getElementById(
+        "config-ativar-push"
+    );
+
+    const desativar = document.getElementById(
+        "config-desativar-push"
+    );
+
+    desativar.disabled = true;
+
+    try {
+
+        status.textContent =
+            "Desativando notificações...";
+
+        const disponivel =
+            await inicializarFirebasePush();
+
+        if (!disponivel) {
+
+            throw new Error(
+                "Firebase indisponível."
+            );
+
+        }
+
+        const registro = await navigator.serviceWorker.ready;
+
+await messagingPush.getToken({
+    vapidKey: CHAVE_VAPID_PUSH,
+    serviceWorkerRegistration: registro
+});
+
+await messagingPush.deleteToken();
+
+        localStorage.removeItem(
+            "nosso-amor-push-token"
+        );
+
+        status.textContent =
+            "Notificações no celular desativadas.";
+
+        ativar.hidden = false;
+
+        desativar.hidden = true;
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao desativar notificações:",
+            erro
+        );
+
+        status.textContent =
+            "Não foi possível desativar. Tente novamente.";
+
+    } finally {
+
+        desativar.disabled = false;
+
+    }
+
+}
+
+document.getElementById(
+    "config-desativar-push"
+)?.addEventListener(
+    "click",
+    desativarNotificacoesPush
+);
+
+/* FIM DA DESATIVAÇÃO DAS NOTIFICAÇÕES PUSH */
+
+/* =========================================
+   RECUPERAR ESTADO DAS NOTIFICAÇÕES PUSH
+========================================= */
+
+function atualizarEstadoPush() {
+
+    const status = document.getElementById(
+        "config-status-push"
+    );
+
+    const ativar = document.getElementById(
+        "config-ativar-push"
+    );
+
+    const desativar = document.getElementById(
+        "config-desativar-push"
+    );
+
+    if (!status || !ativar || !desativar) return;
+
+    if (
+        !window.isSecureContext ||
+        !("Notification" in window) ||
+        !("serviceWorker" in navigator)
+    ) {
+
+        status.textContent =
+            "Notificações push indisponíveis neste navegador.";
+
+        ativar.hidden = true;
+
+        desativar.hidden = true;
+
+        return;
+
+    }
+
+    const token = localStorage.getItem(
+        "nosso-amor-push-token"
+    );
+
+    const permissao = Notification.permission;
+
+    if (permissao === "denied") {
+
+        status.textContent =
+            "Notificações bloqueadas nas configurações do navegador.";
+
+        ativar.hidden = true;
+
+        desativar.hidden = !token;
+
+        return;
+
+    }
+
+    if (token && permissao === "granted") {
+
+        status.textContent =
+            "Notificações no celular ativadas! ❤️";
+
+        ativar.hidden = true;
+
+        desativar.hidden = false;
+
+    } else {
+
+        status.textContent =
+            "Notificações no celular ainda não ativadas.";
+
+        ativar.hidden = false;
+
+        desativar.hidden = true;
+
+    }
+
+}
+
+atualizarEstadoPush();
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (!document.hidden) {
+
+            atualizarEstadoPush();
+
+        }
+
+    }
+);
+
+/* FIM DA RECUPERAÇÃO DO ESTADO PUSH */
+
+/* =========================================
+   RECEBER NOTIFICAÇÕES PUSH NO APP
+========================================= */
+
+(async function iniciarRecebimentoPush() {
+
+    const disponivel =
+        await inicializarFirebasePush();
+
+    if (!disponivel) return;
+
+    messagingPush.onMessage((payload) => {
+
+        const dados = payload.data || {};
+
+        const notificacao =
+            payload.notification || {};
+
+        const titulo =
+            dados.titulo ||
+            notificacao.title ||
+            "Uma mensagem de amor";
+
+        const mensagem =
+            dados.mensagem ||
+            notificacao.body ||
+            "Você recebeu uma mensagem especial!";
+
+        const id =
+            dados.id ||
+            payload.messageId ||
+            "push-" + Date.now();
+
+        if (
+            typeof window.adicionarNotificacaoAmor
+            !== "function"
+        ) {
+            return;
+        }
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function" &&
+            !window.notificacoesNossoAmorAtivas()
+        ) {
+            return;
+        }
+
+        if (
+            Date.now() < DATA_LIBERACAO.getTime() ||
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) {
+            return;
+        }
+
+        window.adicionarNotificacaoAmor({
+
+            id: id,
+
+            titulo: titulo,
+
+            mensagem: mensagem,
+
+            icone: dados.icone || "💌",
+
+            tipo: dados.tipo || "push"
+
+        });
+
+    });
+
+})();
+
+/* FIM DO RECEBIMENTO PUSH NO APP */
+
+/* =========================================
+   SINCRONIZAR HISTÓRICO DAS NOTIFICAÇÕES PUSH
+========================================= */
+
+(function iniciarHistoricoPush() {
+
+    let sincronizando = false;
+
+    function abrirBancoPush() {
+
+        return new Promise((resolve, reject) => {
+
+            const pedido = indexedDB.open(
+                "nosso-amor-push",
+                1
+            );
+
+            pedido.onupgradeneeded = () => {
+
+                const banco = pedido.result;
+
+                if (
+                    !banco.objectStoreNames.contains(
+                        "notificacoes"
+                    )
+                ) {
+
+                    banco.createObjectStore(
+                        "notificacoes",
+                        { keyPath: "id" }
+                    );
+
+                }
+
+            };
+
+            pedido.onsuccess = () => {
+                resolve(pedido.result);
+            };
+
+            pedido.onerror = () => {
+                reject(pedido.error);
+            };
+
+        });
+
+    }
+
+    function lerMensagens(banco) {
+
+        return new Promise((resolve, reject) => {
+
+            const transacao = banco.transaction(
+                "notificacoes",
+                "readonly"
+            );
+
+            const pedido = transacao
+                .objectStore("notificacoes")
+                .getAll();
+
+            pedido.onsuccess = () => {
+                resolve(pedido.result);
+            };
+
+            pedido.onerror = () => {
+                reject(pedido.error);
+            };
+
+        });
+
+    }
+
+    function removerMensagem(banco, id) {
+
+        return new Promise((resolve, reject) => {
+
+            const transacao = banco.transaction(
+                "notificacoes",
+                "readwrite"
+            );
+
+            transacao
+                .objectStore("notificacoes")
+                .delete(id);
+
+            transacao.oncomplete = () => {
+                resolve();
+            };
+
+            transacao.onerror = () => {
+                reject(transacao.error);
+            };
+
+            transacao.onabort = () => {
+                reject(transacao.error);
+            };
+
+        });
+
+    }
+
+    async function sincronizarHistoricoPush() {
+
+        if (sincronizando) return;
+
+        if (document.hidden) return;
+
+        if (!("indexedDB" in window)) return;
+
+        if (
+            Date.now() < DATA_LIBERACAO.getTime()
+        ) return;
+
+        if (
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) return;
+
+        const menu = document.getElementById(
+            "menu-principal"
+        );
+
+        if (
+            !menu ||
+            !menu.classList.contains("ativa")
+        ) return;
+
+        if (
+            typeof window.adicionarNotificacaoAmor
+            !== "function"
+        ) return;
+
+        if (
+            typeof window.notificacaoAmorExiste
+            !== "function"
+        ) return;
+
+        if (
+            typeof window.notificacoesNossoAmorAtivas
+            === "function" &&
+            !window.notificacoesNossoAmorAtivas()
+        ) return;
+
+        sincronizando = true;
+
+        let banco = null;
+
+        try {
+
+            banco = await abrirBancoPush();
+
+            const mensagens =
+                await lerMensagens(banco);
+
+            mensagens.sort(
+                (a, b) =>
+                    new Date(a.data) -
+                    new Date(b.data)
+            );
+
+            for (const mensagem of mensagens) {
+
+                if (
+                    !window.notificacaoAmorExiste(
+                        mensagem.id
+                    )
+                ) {
+
+                    window.adicionarNotificacaoAmor({
+
+                        id: mensagem.id,
+
+                        titulo: mensagem.titulo,
+
+                        mensagem: mensagem.mensagem,
+
+                        icone: mensagem.icone || "💌",
+
+                        tipo: mensagem.tipo || "push",
+
+                        data: mensagem.data,
+
+                        aviso: false
+
+                    });
+
+                }
+
+                if (
+                    window.notificacaoAmorExiste(
+                        mensagem.id
+                    )
+                ) {
+
+                    await removerMensagem(
+                        banco,
+                        mensagem.id
+                    );
+
+                }
+
+            }
+
+        } catch (erro) {
+
+            console.warn(
+                "Erro ao sincronizar histórico push:",
+                erro
+            );
+
+        } finally {
+
+            if (banco) banco.close();
+
+            sincronizando = false;
+
+        }
+
+    }
+
+    setTimeout(
+        sincronizarHistoricoPush,
+        3000
+    );
+
+    setInterval(
+        sincronizarHistoricoPush,
+        15000
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        sincronizarHistoricoPush
+    );
+
+    document.addEventListener(
+        "nosso-amor-config-alterada",
+        sincronizarHistoricoPush
+    );
+
+})();
+
+/* FIM DA SINCRONIZAÇÃO DO HISTÓRICO PUSH */
+
+/* =========================================
+   AUTENTICAÇÃO PARA SINCRONIZAÇÃO
+========================================= */
+
+window.identificarDispositivoNossoAmor = async function () {
+
+    try {
+
+        if (typeof firebase === "undefined" ||
+            !firebase.apps.length) {
+            throw new Error("Firebase não inicializado.");
+        }
+
+        const auth = firebase.auth();
+
+        await auth.setPersistence(
+            firebase.auth.Auth.Persistence.LOCAL
+        );
+
+        const usuario = await new Promise((resolve, reject) => {
+
+            const cancelar = auth.onAuthStateChanged(
+                usuario => {
+                    cancelar();
+                    resolve(usuario);
+                },
+                reject
+            );
+
+        });
+
+        if (usuario) {
+            console.log("Dispositivo identificado:", usuario.uid);
+            return usuario.uid;
+        }
+
+        const resultado = await auth.signInAnonymously();
+
+        console.log(
+            "Dispositivo identificado:",
+            resultado.user.uid
+        );
+
+        return resultado.user.uid;
+
+    } catch (erro) {
+
+        console.error("Erro na autenticação:", erro);
+
+        return null;
+
+    }
+
+};
+
+/* FIM DA AUTENTICAÇÃO */
+
+/* ========================================
+   COMO VOCÊ ESTÁ HOJE?
+======================================== */
+
+(function iniciarCantinhoHumor() {
+
+    const tela = document.getElementById("humor");
+
+    if (!tela) return;
+
+    const CHAVE = "nosso-amor-humor";
+
+    const sentimentos = {
+
+        apaixonada: {
+            nome: "Apaixonada",
+            icone: "🥰",
+            mensagens: [
+                "Meu coração também bate mais forte por você.",
+                "Amar você é uma das melhores partes da minha vida.",
+                "Que sorte a minha poder chamar você de meu amor.",
+                "Você é meu pensamento favorito.",
+                "Quero viver muitos momentos lindos ao seu lado.",
+                "Seu carinho transforma meus dias.",
+                "Eu escolheria você novamente.",
+                "Meu lugar favorito é pertinho de você.",
+                "Você deixa meu mundo mais bonito.",
+                "Que Deus continue abençoando nosso amor.",
+                "Seu sorriso é meu ponto fraco.",
+                "Cada lembrança nossa tem um lugar no meu coração.",
+                "Amo até os pequenos detalhes de você.",
+                "Meu coração encontrou um cantinho especial em você.",
+                "Quero construir muitas memórias contigo.",
+                "Você é minha companhia favorita.",
+                "Nunca me canso de dizer que te amo.",
+                "Que nosso amor cresça a cada dia.",
+                "Até os dias comuns ficam especiais com você.",
+                "Deus, você e eu. Hoje e sempre."
+            ]
+        },
+
+        feliz: {
+            nome: "Feliz",
+            icone: "😊",
+            mensagens: [
+                "Que alegria saber que você está feliz!",
+                "Seu sorriso deixa meu dia mais bonito.",
+                "Aproveite cada segundo desse momento.",
+                "Que Deus multiplique suas alegrias.",
+                "Você merece viver momentos maravilhosos.",
+                "Guarde essa felicidade no coração.",
+                "Queria estar aí comemorando com você.",
+                "Que seu dia continue cheio de coisas boas.",
+                "Sua felicidade é muito importante para mim.",
+                "Nunca deixe de aproveitar as pequenas alegrias.",
+                "Que hoje seja mais uma lembrança bonita.",
+                "Seu sorriso é um presente.",
+                "Celebre até suas pequenas conquistas.",
+                "Que venham muitos outros dias assim.",
+                "Estou torcendo pela sua felicidade.",
+                "Você merece motivos sinceros para sorrir.",
+                "Aproveite essa energia boa, meu amor.",
+                "Que a alegria encontre sempre espaço no seu coração.",
+                "Fico feliz por saber que seu dia está bom.",
+                "Que Deus conserve esse sorriso lindo."
+            ]
+        },
+
+        tranquila: {
+            nome: "Tranquila",
+            icone: "😌",
+            mensagens: [
+                "Que Deus conserve essa paz no seu coração.",
+                "Aproveite esse momento de tranquilidade.",
+                "Você merece dias leves.",
+                "Não precisa ter pressa para viver.",
+                "Que seu coração continue descansando.",
+                "Aproveite a beleza das coisas simples.",
+                "Que hoje seja um dia de serenidade.",
+                "Permita-se aproveitar o silêncio.",
+                "Que nada roube sua paz.",
+                "Desfrute desse momento, minha princesa.",
+                "Nem todo dia precisa ser cheio de tarefas.",
+                "Que sua alma encontre descanso.",
+                "A vida também acontece nos momentos calmos.",
+                "Aproveite seu próprio tempo.",
+                "Que Deus guie seus pensamentos.",
+                "Espero que essa tranquilidade dure bastante.",
+                "Você merece momentos só seus.",
+                "Que seu dia seja suave e bonito.",
+                "Cuide dessa paz com carinho.",
+                "Que seu coração permaneça leve."
+            ]
+        },
+
+        triste: {
+            nome: "Triste",
+            icone: "😢",
+            mensagens: [
+                "Queria estar aí para te abraçar bem forte.",
+                "Você não precisa esconder sua tristeza de mim.",
+                "Meu carinho por você continua nos dias difíceis.",
+                "Tudo bem não estar sorrindo hoje.",
+                "Estou aqui se você quiser conversar.",
+                "Você merece ser acolhida com carinho.",
+                "Que Deus conforte seu coração.",
+                "Não precisa fingir que está tudo bem.",
+                "Respeite seus sentimentos, meu amor.",
+                "Queria poder segurar sua mão agora.",
+                "Você pode descansar um pouquinho.",
+                "Se quiser desabafar, quero te ouvir.",
+                "Um dia difícil não define sua história.",
+                "Não se cobre tanto hoje.",
+                "Espero que encontre algum conforto neste dia.",
+                "Seu coração merece cuidado.",
+                "Você não precisa enfrentar tudo sozinha.",
+                "Permita-se sentir o que está sentindo.",
+                "Mesmo nos dias cinzentos, meu carinho permanece.",
+                "Receba daqui um abraço cheio de amor."
+            ]
+        },
+
+        ansiosa: {
+            nome: "Ansiosa",
+            icone: "😰",
+            mensagens: [
+                "Você não precisa resolver tudo agora.",
+                "Faça uma coisa de cada vez, meu amor.",
+                "Respeite o seu próprio ritmo.",
+                "Não se cobre por coisas fora do seu controle.",
+                "Que Deus traga conforto ao seu coração.",
+                "Você pode pedir ajuda quando precisar.",
+                "Não precisa ter todas as respostas hoje.",
+                "Permita-se fazer uma pequena pausa.",
+                "Se quiser conversar, estou aqui.",
+                "Seu bem-estar é importante para mim.",
+                "Você merece momentos de descanso.",
+                "Concentre-se no que consegue fazer agora.",
+                "Não precisa carregar todas as preocupações de uma vez.",
+                "Seja gentil consigo mesma.",
+                "Você pode deixar algumas tarefas para depois.",
+                "Espero que encontre um momento de calma.",
+                "Não precisa esconder suas preocupações.",
+                "Queria estar aí segurando sua mão.",
+                "Cada pequeno passo também importa.",
+                "Meu carinho por você não depende de produtividade."
+            ]
+        },
+
+        cansada: {
+            nome: "Cansada",
+            icone: "😴",
+            mensagens: [
+                "Descanse, minha princesa.",
+                "Você merece uma boa noite de sono.",
+                "Não precisa fazer tudo hoje.",
+                "Cuide de você com carinho.",
+                "Queria estar aí fazendo cafuné.",
+                "Permita-se descansar sem culpa.",
+                "Seu descanso também é importante.",
+                "Que Deus renove suas forças.",
+                "Espero que consiga relaxar um pouquinho.",
+                "Você já fez bastante por hoje.",
+                "Não precisa ultrapassar seus limites.",
+                "Reserve um momento para você.",
+                "Que seu descanso seja tranquilo.",
+                "Você merece uma pausa.",
+                "Queria te cobrir e te dar um beijo na testa.",
+                "Deixe o que puder esperar para amanhã.",
+                "Seu valor não depende de quanto você produz.",
+                "Cuide do seu corpo e do seu coração.",
+                "Espero que amanhã você esteja mais descansada.",
+                "Receba um cafuné virtual cheio de carinho."
+            ]
+        },
+
+        irritada: {
+            nome: "Irritada",
+            icone: "😡",
+            mensagens: [
+                "Respeite seu tempo, meu amor.",
+                "Você tem direito aos seus sentimentos.",
+                "Não precisa conversar antes de estar pronta.",
+                "Se precisar de espaço, tudo bem.",
+                "Quero te ouvir quando você quiser falar.",
+                "Não se culpe por estar irritada.",
+                "Espero que seu dia fique mais leve.",
+                "Você pode estabelecer seus limites.",
+                "Seu sentimento merece ser respeitado.",
+                "Que Deus te dê sabedoria neste momento.",
+                "Não precisa fingir tranquilidade.",
+                "Reserve um tempo para cuidar de você.",
+                "Você merece ser ouvida.",
+                "Podemos conversar com calma depois.",
+                "Nem tudo precisa ser resolvido imediatamente.",
+                "Meu carinho não desaparece nos dias difíceis.",
+                "Espero que encontre um momento de conforto.",
+                "Não precisa guardar tudo dentro de você.",
+                "Se quiser desabafar, vou te ouvir.",
+                "Cuide do seu coração, minha princesa."
+            ]
+        },
+
+        saudade: {
+            nome: "Com saudade",
+            icone: "🥺",
+            mensagens: [
+                "Queria estar pertinho de você agora.",
+                "Estou com vontade de te dar um abraço.",
+                "Meu coração sente sua falta.",
+                "Queria poder aparecer aí de surpresa.",
+                "Sinto falta do seu sorriso.",
+                "Estou ansioso pelo nosso próximo encontro.",
+                "Queria estar segurando sua mão.",
+                "Você está sempre nos meus pensamentos.",
+                "Que saudade dos nossos momentos juntos.",
+                "Queria ouvir sua voz agora.",
+                "Receba um beijo virtual bem demorado.",
+                "A distância não diminui meu carinho.",
+                "Queria estar fazendo cafuné em você.",
+                "Guardo nossas lembranças com muito amor.",
+                "Espero te abraçar novamente em breve.",
+                "Você faz falta nos pequenos momentos.",
+                "Queria estar aí rindo de qualquer coisa contigo.",
+                "Que Deus cuide de nós enquanto estamos longe.",
+                "Nosso próximo abraço vai ser especial.",
+                "Te amo, disgraça. Estou morrendo de saudade!"
+            ]
+        }
+    };
+
+    const $ = id => document.getElementById(id);
+
+    const botoes = tela.querySelectorAll(".humor-opcao");
+
+    const anotacao = $("humor-anotacao");
+    const salvar = $("humor-salvar");
+    const aviso = $("humor-aviso");
+
+    let registros = {};
+    let selecionado = null;
+    let mensagemAtual = "";
+    let diaAtual = dataLocal(new Date());
+
+    let mesExibido = new Date(
+        new Date().getFullYear(),
+        new Date().getMonth(),
+        1
+    );
+
+    /* CARREGAR REGISTROS */
+
+    try {
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE) || "{}"
+        );
+
+        if (
+            dados &&
+            typeof dados === "object" &&
+            !Array.isArray(dados)
+        ) {
+            registros = dados;
+        }
+
+    } catch (erro) {
+        console.error("Erro ao carregar sentimentos:", erro);
+    }
+
+    /* DATA LOCAL */
+
+    function dataLocal(data) {
+
+        const ano = data.getFullYear();
+
+        const mes = String(
+            data.getMonth() + 1
+        ).padStart(2, "0");
+
+        const dia = String(
+            data.getDate()
+        ).padStart(2, "0");
+
+        return `${ano}-${mes}-${dia}`;
+    }
+
+    function formatarData(data) {
+
+        const partes = data.split("-");
+
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function registroValido(registro) {
+
+        return registro &&
+            Object.hasOwn(sentimentos, registro.humor);
+    }
+
+    function salvarRegistros(novosRegistros) {
+
+        try {
+
+            localStorage.setItem(
+                CHAVE,
+                JSON.stringify(novosRegistros)
+            );
+
+            registros = novosRegistros;
+
+            return true;
+
+        } catch (erro) {
+
+            aviso.textContent =
+                "Não foi possível salvar neste dispositivo.";
+
+            console.error(erro);
+
+            return false;
+        }
+    }
+
+    /* SELECIONAR SENTIMENTO */
+
+    function selecionarHumor(humor, mensagem = null) {
+
+        if (!Object.hasOwn(sentimentos, humor)) return;
+
+        selecionado = humor;
+
+        botoes.forEach(botao => {
+
+            const ativo = botao.dataset.humor === humor;
+
+            botao.classList.toggle(
+                "selecionada",
+                ativo
+            );
+
+            botao.setAttribute(
+                "aria-pressed",
+                String(ativo)
+            );
+        });
+
+        const sentimento = sentimentos[humor];
+
+        mensagemAtual = mensagem ||
+            sentimento.mensagens[
+                Math.floor(
+                    Math.random() *
+                    sentimento.mensagens.length
+                )
+            ];
+
+        $("humor-mensagem").hidden = false;
+
+        $("humor-mensagem-icone").textContent =
+            sentimento.icone;
+
+        $("humor-mensagem-texto").textContent =
+            mensagemAtual;
+
+        salvar.disabled = false;
+
+        aviso.textContent = "";
+    }
+
+    botoes.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            verificarNovoDia();
+
+            selecionarHumor(
+                botao.dataset.humor
+            );
+        });
+    });
+
+    /* CONTADOR DE CARACTERES */
+
+    function atualizarContador() {
+
+        $("humor-contador").textContent =
+            `${anotacao.value.length}/1000`;
+    }
+
+    anotacao.addEventListener(
+        "input",
+        atualizarContador
+    );
+
+    /* GUARDAR SENTIMENTO */
+
+    salvar.addEventListener("click", () => {
+
+        if (verificarNovoDia()) return;
+
+        if (!selecionado) return;
+
+        const hoje = dataLocal(new Date());
+
+        const novosRegistros = {
+            ...registros,
+
+            [hoje]: {
+                humor: selecionado,
+                anotacao: anotacao.value.trim(),
+                mensagem: mensagemAtual,
+                atualizadoEm: new Date().toISOString()
+            }
+        };
+
+        if (!salvarRegistros(novosRegistros)) return;
+
+        aviso.textContent =
+            "Seu sentimento foi guardado com carinho! 💗";
+
+        mesExibido = new Date(
+            new Date().getFullYear(),
+            new Date().getMonth(),
+            1
+        );
+
+        atualizarTudo();
+    });
+
+    /* ESTATÍSTICAS */
+
+    function atualizarEstatisticas() {
+
+        const hoje = new Date();
+
+        const inicioSemana = new Date(
+            hoje.getFullYear(),
+            hoje.getMonth(),
+            hoje.getDate()
+        );
+
+        inicioSemana.setDate(
+            inicioSemana.getDate() -
+            inicioSemana.getDay()
+        );
+
+        const semana = dataLocal(inicioSemana);
+        const hojeTexto = dataLocal(hoje);
+
+        const mes = hojeTexto.slice(0, 7);
+
+        const datas = Object.keys(registros).filter(
+            data => registroValido(registros[data])
+        );
+
+        $("humor-total").textContent = datas.length;
+
+        $("humor-semana").textContent =
+            datas.filter(
+                data => data >= semana &&
+                        data <= hojeTexto
+            ).length;
+
+        $("humor-mes").textContent =
+            datas.filter(
+                data => data.startsWith(mes)
+            ).length;
+
+        const frequencias = {};
+
+        datas.forEach(data => {
+
+            const humor = registros[data].humor;
+
+            frequencias[humor] =
+                (frequencias[humor] || 0) + 1;
+        });
+
+        const ordem = Object.entries(frequencias)
+            .sort((a, b) => b[1] - a[1]);
+
+        if (ordem.length) {
+
+            const frequente =
+                sentimentos[ordem[0][0]];
+
+            $("humor-frequente").textContent =
+                `${frequente.icone} ${frequente.nome}`;
+
+        } else {
+
+            $("humor-frequente").textContent = "—";
+        }
+    }
+
+    /* CALENDÁRIO */
+
+    function atualizarCalendario() {
+
+        const grade = $("humor-calendario-dias");
+
+        grade.replaceChildren();
+
+        const ano = mesExibido.getFullYear();
+        const mes = mesExibido.getMonth();
+
+        $("humor-calendario-titulo").textContent =
+            mesExibido.toLocaleDateString(
+                "pt-BR",
+                {
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+        const primeiroDia =
+            new Date(ano, mes, 1).getDay();
+
+        const totalDias =
+            new Date(ano, mes + 1, 0).getDate();
+
+        for (let i = 0; i < primeiroDia; i++) {
+
+            const vazio = document.createElement("div");
+
+            vazio.className = "humor-dia vazio";
+
+            grade.appendChild(vazio);
+        }
+
+        for (let dia = 1; dia <= totalDias; dia++) {
+
+            const data = dataLocal(
+                new Date(ano, mes, dia)
+            );
+
+            const registro = registros[data];
+
+            const celula = document.createElement(
+                registroValido(registro) ? "button" : "div"
+            );
+
+            celula.className = "humor-dia";
+
+            celula.textContent = dia;
+
+            if (data === dataLocal(new Date())) {
+
+                celula.classList.add("hoje");
+            }
+
+            if (registroValido(registro)) {
+
+                const sentimento =
+                    sentimentos[registro.humor];
+
+                celula.type = "button";
+
+                celula.classList.add("registrado");
+
+                const icone =
+                    document.createElement("span");
+
+                icone.textContent = sentimento.icone;
+
+                celula.appendChild(icone);
+
+                celula.title = sentimento.nome;
+
+                celula.setAttribute(
+                    "aria-label",
+                    `${formatarData(data)}: ${sentimento.nome}`
+                );
+
+                celula.addEventListener("click", () => {
+
+                    const item = document.getElementById(
+                        `humor-registro-${data}`
+                    );
+
+                    if (item) {
+
+                        item.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                        item.animate(
+                            [
+                                {
+                                    backgroundColor:
+                                        "#ff9fc355"
+                                },
+                                {
+                                    backgroundColor:
+                                        "#ffffff07"
+                                }
+                            ],
+                            { duration: 1200 }
+                        );
+                    }
+                });
+            }
+
+            grade.appendChild(celula);
+        }
+    }
+
+    $("humor-mes-anterior").addEventListener(
+        "click",
+        () => {
+
+            mesExibido.setMonth(
+                mesExibido.getMonth() - 1
+            );
+
+            atualizarCalendario();
+        }
+    );
+
+    $("humor-mes-seguinte").addEventListener(
+        "click",
+        () => {
+
+            mesExibido.setMonth(
+                mesExibido.getMonth() + 1
+            );
+
+            atualizarCalendario();
+        }
+    );
+
+    /* HISTÓRICO */
+
+    function atualizarHistorico() {
+
+        const lista = $("humor-historico-lista");
+
+        lista.replaceChildren();
+
+        const datas = Object.keys(registros)
+            .filter(
+                data => registroValido(registros[data])
+            )
+            .sort()
+            .reverse();
+
+        $("humor-historico-vazio").hidden =
+            datas.length > 0;
+
+        datas.forEach(data => {
+
+            const registro = registros[data];
+
+            const sentimento =
+                sentimentos[registro.humor];
+
+            const card = document.createElement("div");
+
+            card.className = "humor-registro";
+
+            card.id = `humor-registro-${data}`;
+
+            const topo = document.createElement("div");
+
+            topo.className = "humor-registro-topo";
+
+            const icone = document.createElement("span");
+
+            icone.className = "humor-registro-icone";
+
+            icone.textContent = sentimento.icone;
+
+            const info = document.createElement("div");
+
+            const nome = document.createElement("strong");
+
+            nome.textContent = sentimento.nome;
+
+            const dataTexto = document.createElement("small");
+
+            dataTexto.textContent = formatarData(data);
+
+            info.append(nome, dataTexto);
+
+            const excluir = document.createElement("button");
+
+            excluir.className = "humor-excluir";
+
+            excluir.type = "button";
+
+            excluir.textContent = "🗑️";
+
+            excluir.title = "Excluir registro";
+
+            excluir.setAttribute(
+                "aria-label",
+                `Excluir registro de ${formatarData(data)}`
+            );
+
+            excluir.addEventListener("click", () => {
+
+                const confirmar = window.confirm(
+                    "Deseja excluir este sentimento do diário?"
+                );
+
+                if (!confirmar) return;
+
+                const novosRegistros = {
+                    ...registros
+                };
+
+                delete novosRegistros[data];
+
+                if (!salvarRegistros(novosRegistros)) {
+
+                    alert("Não foi possível excluir o registro.");
+
+                    return;
+                }
+
+                if (data === dataLocal(new Date())) {
+
+                    carregarHoje();
+                }
+
+                atualizarTudo();
+            });
+
+            topo.append(
+                icone,
+                info,
+                excluir
+            );
+
+            card.appendChild(topo);
+
+            if (registro.anotacao) {
+
+                const texto = document.createElement("p");
+
+                texto.textContent = registro.anotacao;
+
+                card.appendChild(texto);
+            }
+
+            lista.appendChild(card);
+        });
+    }
+
+    /* CARREGAR SENTIMENTO DE HOJE */
+
+    function carregarHoje() {
+
+        const hoje = dataLocal(new Date());
+
+        const registro = registros[hoje];
+
+        selecionado = null;
+        mensagemAtual = "";
+
+        anotacao.value = "";
+
+        salvar.disabled = true;
+
+        aviso.textContent = "";
+
+        $("humor-mensagem").hidden = true;
+
+        botoes.forEach(botao => {
+
+            botao.classList.remove("selecionada");
+
+            botao.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+        });
+
+        if (registroValido(registro)) {
+
+            selecionarHumor(
+                registro.humor,
+                registro.mensagem
+            );
+
+            anotacao.value =
+                registro.anotacao || "";
+
+            aviso.textContent =
+                "Você já registrou seu sentimento hoje. 💗";
+        }
+
+        atualizarContador();
+    }
+
+    /* VIRADA DO DIA */
+
+    function verificarNovoDia() {
+
+        const hoje = dataLocal(new Date());
+
+        if (hoje === diaAtual) return false;
+
+        diaAtual = hoje;
+
+        mesExibido = new Date(
+            new Date().getFullYear(),
+            new Date().getMonth(),
+            1
+        );
+
+        carregarHoje();
+
+        atualizarTudo();
+
+        return true;
+    }
+
+    /* ATUALIZAR TUDO */
+
+    function atualizarTudo() {
+
+        atualizarEstatisticas();
+
+        atualizarCalendario();
+
+        atualizarHistorico();
+    }
+
+    /* INICIALIZAÇÃO */
+
+    carregarHoje();
+
+    atualizarTudo();
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                verificarNovoDia();
+
+                atualizarTudo();
+            }
+        }
+    );
+
+    setInterval(
+        verificarNovoDia,
+        30000
+    );
+
+})();
+
+/* FIM DO CANTINHO DE SENTIMENTOS */
+
+/* ========================================
+   ECONOMIA DO AMOR
+======================================== */
+
+(function iniciarEconomiaAmor() {
+
+    const tela = document.getElementById("economia");
+
+    if (!tela) return;
+
+    const CHAVE = "nosso-amor-economia";
+
+    const META = 1000;
+
+    const $ = id => document.getElementById(id);
+
+    /* ITENS DA LOJINHA */
+
+    const itens = [
+    {
+        "id": "vale-carta",
+        "nome": "Cartinha exclusiva",
+        "icone": "💌",
+        "preco": 50,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-declaracao",
+        "nome": "Declaração surpresa",
+        "icone": "💗",
+        "preco": 80,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-massagem",
+        "nome": "Cupom de massagem",
+        "icone": "💆",
+        "preco": 100,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-abraco",
+        "nome": "Cupom de abraço demorado",
+        "icone": "🤗",
+        "preco": 100,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-chocolate",
+        "nome": "Vale chocolate",
+        "icone": "🍫",
+        "preco": 150,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-filme",
+        "nome": "Vale filme juntinhos",
+        "icone": "🎬",
+        "preco": 200,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-lanche",
+        "nome": "Vale lanche",
+        "icone": "🍔",
+        "preco": 250,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-flores",
+        "nome": "Vale flores",
+        "icone": "🌹",
+        "preco": 350,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-presente",
+        "nome": "Vale presente surpresa",
+        "icone": "🎁",
+        "preco": 500,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    },
+    {
+        "id": "vale-encontro",
+        "nome": "Vale encontro especial",
+        "icone": "❤️",
+        "preco": 1000,
+        "descricao": "Combine o resgate com seu amor pelo WhatsApp."
+    }
+];
+
+    /* DADOS INICIAIS */
+
+    function dadosIniciais() {
+
+        return {
+            saldo: 0,
+            cofrinho: 0,
+            totalGanho: 0,
+            totalGasto: 0,
+            inventario: [],
+            resgates: {},
+            historico: [],
+            recompensas: {}
+        };
+    }
+
+    function carregar() {
+
+        try {
+
+            const dados = JSON.parse(
+                localStorage.getItem(CHAVE) || "null"
+            );
+
+            if (!dados || typeof dados !== "object") {
+                return dadosIniciais();
+            }
+
+            return {
+                ...dadosIniciais(),
+                ...dados
+            };
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao carregar economia:",
+                erro
+            );
+
+            return dadosIniciais();
+        }
+    }
+
+    let estado = carregar();
+
+    let filtroAtual = "todos";
+
+    function salvar(novoEstado) {
+
+        try {
+
+            localStorage.setItem(
+                CHAVE,
+                JSON.stringify(novoEstado)
+            );
+
+            estado = novoEstado;
+
+            return true;
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao salvar economia:",
+                erro
+            );
+
+            return false;
+        }
+    }
+
+    function copiarEstado() {
+
+        return JSON.parse(
+            JSON.stringify(estado)
+        );
+    }
+
+    /* DATA LOCAL */
+
+    function hoje() {
+
+        const data = new Date();
+
+        const ano = data.getFullYear();
+
+        const mes = String(
+            data.getMonth() + 1
+        ).padStart(2, "0");
+
+        const dia = String(
+            data.getDate()
+        ).padStart(2, "0");
+
+        return `${ano}-${mes}-${dia}`;
+    }
+
+    function formatarNumero(numero) {
+
+        return Number(numero).toLocaleString("pt-BR");
+    }
+
+    /* MOVIMENTAÇÕES */
+
+    function registrarMovimento(
+        dados,
+        tipo,
+        valor,
+        descricao,
+        icone
+    ) {
+
+        dados.historico.unshift({
+
+            tipo,
+            valor,
+            descricao,
+            icone,
+
+            data: new Date().toISOString()
+
+        });
+
+        dados.historico =
+            dados.historico.slice(0, 300);
+    }
+
+    /* RECEBER MOEDAS */
+
+    function receberMoedas(
+        id,
+        quantidade,
+        descricao,
+        icone = "🪙"
+    ) {
+
+        estado = carregar();
+
+        if (
+            typeof id !== "string" ||
+            !id ||
+            !Number.isSafeInteger(quantidade) ||
+            quantidade <= 0
+        ) {
+            return false;
+        }
+
+        if (
+            Object.hasOwn(
+                estado.recompensas,
+                id
+            )
+        ) {
+            return false;
+        }
+
+        const novosDados = copiarEstado();
+
+        novosDados.saldo += quantidade;
+
+        novosDados.totalGanho += quantidade;
+
+        novosDados.recompensas[id] =
+            new Date().toISOString();
+
+        registrarMovimento(
+            novosDados,
+            "ganho",
+            quantidade,
+            descricao,
+            icone
+        );
+
+        if (!salvar(novosDados)) return false;
+
+        atualizarTudo();
+
+        animarSaldo();
+
+        return true;
+    }
+
+    /* INTEGRAÇÃO COM OUTROS RECURSOS */
+
+    window.receberMoedasAmor = receberMoedas;
+
+    window.consultarEconomiaAmor = function () {
+
+        return JSON.parse(
+            JSON.stringify(carregar())
+        );
+    };
+
+    window.consultarItensAmor = function () {
+
+        return itens.map(item => ({
+            ...item
+        }));
+    };
+
+    /* ANIMAÇÃO DO SALDO */
+
+    function animarSaldo() {
+
+        const elemento =
+            tela.querySelector(".economia-saldo");
+
+        if (!elemento) return;
+
+        elemento.classList.remove("animar");
+
+        void elemento.offsetWidth;
+
+        elemento.classList.add("animar");
+    }
+
+    /* PRESENTE DIÁRIO */
+
+    $("economia-resgatar").addEventListener(
+        "click",
+        () => {
+
+            const recebeu = receberMoedas(
+                "diaria-" + hoje(),
+                10,
+                "Presente diário",
+                "🎁"
+            );
+
+            if (!recebeu) {
+
+                atualizarPresenteDiario();
+
+                return;
+            }
+
+            $("economia-tempo-diario").textContent =
+                "Você recebeu 10 moedas! 💗";
+
+        }
+    );
+
+    function atualizarPresenteDiario() {
+
+        const botao = $("economia-resgatar");
+
+        const texto = $("economia-tempo-diario");
+
+        const resgatado = Object.hasOwn(
+            estado.recompensas,
+            "diaria-" + hoje()
+        );
+
+        botao.disabled = resgatado;
+
+        if (!resgatado) {
+
+            botao.textContent =
+                "RESGATAR PRESENTE ♥";
+
+            texto.textContent =
+                "Seu presente está esperando por você!";
+
+            return;
+        }
+
+        botao.textContent =
+            "PRESENTE RESGATADO ✓";
+
+        const agora = new Date();
+
+        const amanha = new Date(
+            agora.getFullYear(),
+            agora.getMonth(),
+            agora.getDate() + 1
+        );
+
+        const segundos = Math.max(
+            0,
+            Math.ceil(
+                (amanha - agora) / 1000
+            )
+        );
+
+        const horas = String(
+            Math.floor(segundos / 3600)
+        ).padStart(2, "0");
+
+        const minutos = String(
+            Math.floor((segundos % 3600) / 60)
+        ).padStart(2, "0");
+
+        const restante = String(
+            segundos % 60
+        ).padStart(2, "0");
+
+        texto.textContent =
+            `Próximo presente em ${horas}:${minutos}:${restante}`;
+    }
+
+    /* COFRINHO */
+
+    function movimentarCofrinho(tipo) {
+
+        estado = carregar();
+
+        const campo = $("economia-quantidade");
+
+        const aviso = $("economia-aviso-cofrinho");
+
+        const quantidade = Number(campo.value);
+
+        if (
+            !Number.isSafeInteger(quantidade) ||
+            quantidade <= 0
+        ) {
+
+            aviso.textContent =
+                "Digite uma quantidade válida de moedas.";
+
+            return;
+        }
+
+        const novosDados = copiarEstado();
+
+        if (tipo === "depositar") {
+
+            if (quantidade > novosDados.saldo) {
+
+                aviso.textContent =
+                    "Você não possui moedas suficientes.";
+
+                return;
+            }
+
+            novosDados.saldo -= quantidade;
+
+            novosDados.cofrinho += quantidade;
+
+            registrarMovimento(
+                novosDados,
+                "deposito",
+                quantidade,
+                "Moedas guardadas no cofrinho",
+                "🐷"
+            );
+
+        } else {
+
+            if (quantidade > novosDados.cofrinho) {
+
+                aviso.textContent =
+                    "Seu cofrinho não possui essa quantidade.";
+
+                return;
+            }
+
+            novosDados.cofrinho -= quantidade;
+
+            novosDados.saldo += quantidade;
+
+            registrarMovimento(
+                novosDados,
+                "retirada",
+                quantidade,
+                "Moedas retiradas do cofrinho",
+                "🪙"
+            );
+        }
+
+        if (!salvar(novosDados)) {
+
+            aviso.textContent =
+                "Não foi possível salvar a movimentação.";
+
+            return;
+        }
+
+        campo.value = "";
+
+        aviso.textContent =
+            tipo === "depositar"
+                ? "Moedas guardadas com carinho! 💗"
+                : "Moedas devolvidas à carteira!";
+
+        atualizarTudo();
+    }
+
+    $("economia-depositar").addEventListener(
+        "click",
+        () => movimentarCofrinho("depositar")
+    );
+
+    $("economia-retirar").addEventListener(
+        "click",
+        () => movimentarCofrinho("retirar")
+    );
+
+    /* COMPRAR ITEM */
+
+    function comprarItem(id) {
+
+        estado = carregar();
+
+        const item = itens.find(
+            produto => produto.id === id
+        );
+
+        const aviso = $("economia-aviso-loja");
+
+        if (!item) return;
+
+        if (estado.inventario.includes(id)) {
+
+            aviso.textContent =
+                "Você já possui esse item.";
+
+            return;
+        }
+
+        if (estado.saldo < item.preco) {
+
+            aviso.textContent =
+                "Você ainda não possui moedas suficientes.";
+
+            return;
+        }
+
+        const confirmar = window.confirm(
+            `Comprar ${item.nome} por ${item.preco} moedas?`
+        );
+
+        if (!confirmar) return;
+
+        estado = carregar();
+
+        if (
+            estado.inventario.includes(id) ||
+            estado.saldo < item.preco
+        ) {
+
+            atualizarTudo();
+
+            return;
+        }
+
+        const novosDados = copiarEstado();
+
+        novosDados.saldo -= item.preco;
+
+        novosDados.totalGasto += item.preco;
+
+        novosDados.inventario.push(id);
+
+        registrarMovimento(
+            novosDados,
+            "gasto",
+            item.preco,
+            "Compra: " + item.nome,
+            item.icone
+        );
+
+        if (!salvar(novosDados)) {
+
+            aviso.textContent =
+                "Não foi possível concluir a compra.";
+
+            return;
+        }
+
+        aviso.textContent =
+            `${item.icone} ${item.nome} comprado com sucesso!`;
+
+        atualizarTudo();
+    }
+
+    /* ATUALIZAR LOJINHA */
+
+    function atualizarLoja() {
+
+        const loja = $("economia-loja");
+
+        loja.replaceChildren();
+
+        itens.forEach(item => {
+
+            const comprado =
+                estado.inventario.includes(item.id);
+
+            const card = document.createElement("div");
+
+            card.className = "economia-item";
+
+            if (comprado) {
+
+                card.classList.add("comprado");
+            }
+
+            const icone = document.createElement("span");
+
+            icone.className = "economia-item-icone";
+
+            icone.textContent = item.icone;
+
+            const nome = document.createElement("strong");
+
+            nome.textContent = item.nome;
+
+            const descricao = document.createElement("small");
+
+            descricao.textContent = item.descricao;
+
+            const preco = document.createElement("span");
+
+            preco.className = "economia-item-preco";
+
+            preco.textContent =
+                `🪙 ${formatarNumero(item.preco)}`;
+
+            const botao = document.createElement("button");
+
+            botao.type = "button";
+
+            botao.className = "economia-botao";
+
+            botao.textContent =
+                comprado ? "COMPRADO ✓" : "COMPRAR";
+
+            botao.disabled = comprado;
+
+            botao.addEventListener(
+                "click",
+                () => comprarItem(item.id)
+            );
+
+            card.append(
+                icone,
+                nome,
+                descricao,
+                preco,
+                botao
+            );
+
+            loja.appendChild(card);
+        });
+    }
+
+    /* INVENTÁRIO E RESGATE */
+    function atualizarInventario() {
+        const inventario = $("economia-inventario");
+        inventario.replaceChildren();
+        const comprados = itens.filter(item => estado.inventario.includes(item.id));
+        $("economia-inventario-vazio").hidden = comprados.length > 0;
+        comprados.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "economia-item-inventario";
+            const icone = document.createElement("span");
+            icone.textContent = item.icone;
+            const nome = document.createElement("strong");
+            nome.textContent = item.nome;
+            const status = document.createElement("small");
+            const resgatado = !!estado.resgates?.[item.id];
+            status.textContent = resgatado ? "Resgatado ✓" : "Disponível";
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "economia-botao";
+            botao.textContent = resgatado ? "Avisar novamente" : "Resgatar";
+            botao.addEventListener("click", () => {
+                estado = carregar();
+                if (!estado.inventario.includes(item.id)) return;
+                if (!estado.resgates?.[item.id]) {
+                    if (!window.confirm("Resgatar " + item.nome + "? Combine a entrega com seu amor.")) return;
+                    estado = carregar();
+                    if (!estado.inventario.includes(item.id)) return;
+                    const dados = copiarEstado();
+                    dados.resgates = dados.resgates || {};
+                    dados.resgates[item.id] = dados.resgates[item.id] || new Date().toISOString();
+                    if (!salvar(dados)) { alert("Não foi possível salvar o resgate."); return; }
+                }
+                atualizarTudo();
+                window.open("https://wa.me/5531983078828?text=" + encodeURIComponent("Amor, resgatei meu " + item.nome + " na Loja do Amor! Vamos combinar? ♥"), "_blank", "noopener,noreferrer");
+            });
+            card.append(icone, nome, status, botao);
+            inventario.appendChild(card);
+        });
+    }
+
+    /* HISTÓRICO */
+
+    function atualizarHistorico() {
+
+        const lista = $("economia-historico");
+
+        lista.replaceChildren();
+
+        const movimentos = estado.historico.filter(
+            movimento => {
+
+                if (filtroAtual === "ganhos") {
+
+                    return movimento.tipo === "ganho";
+                }
+
+                if (filtroAtual === "gastos") {
+
+                    return movimento.tipo === "gasto";
+                }
+
+                return true;
+            }
+        );
+
+        $("economia-historico-vazio").hidden =
+            movimentos.length > 0;
+
+        movimentos.forEach(movimento => {
+
+            const card = document.createElement("div");
+
+            card.className = "economia-movimento";
+
+            const icone = document.createElement("span");
+
+            icone.className =
+                "economia-movimento-icone";
+
+            icone.textContent = movimento.icone;
+
+            const info = document.createElement("div");
+
+            info.className =
+                "economia-movimento-info";
+
+            const nome = document.createElement("strong");
+
+            nome.textContent =
+                movimento.descricao;
+
+            const data = document.createElement("small");
+
+            data.textContent = new Date(
+                movimento.data
+            ).toLocaleString("pt-BR");
+
+            info.append(nome, data);
+
+            const valor = document.createElement("span");
+
+            valor.className =
+                "economia-movimento-valor";
+
+            if (movimento.tipo === "ganho") {
+
+                valor.classList.add("ganho");
+
+                valor.textContent =
+                    `+${formatarNumero(movimento.valor)}`;
+
+            } else if (movimento.tipo === "gasto") {
+
+                valor.classList.add("gasto");
+
+                valor.textContent =
+                    `-${formatarNumero(movimento.valor)}`;
+
+            } else {
+
+                valor.classList.add("transferencia");
+
+                valor.textContent =
+                    `↔ ${formatarNumero(movimento.valor)}`;
+            }
+
+            card.append(
+                icone,
+                info,
+                valor
+            );
+
+            lista.appendChild(card);
+        });
+    }
+
+    /* FILTROS DO HISTÓRICO */
+
+    const filtros = tela.querySelectorAll(
+        "[data-economia-filtro]"
+    );
+
+    filtros.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            filtroAtual =
+                botao.dataset.economiaFiltro;
+
+            filtros.forEach(item => {
+
+                item.classList.toggle(
+                    "ativo",
+                    item === botao
+                );
+            });
+
+            atualizarHistorico();
+        });
+    });
+
+    /* ATUALIZAR SALDOS */
+
+    function atualizarSaldos() {
+
+        $("economia-saldo").textContent =
+            formatarNumero(estado.saldo);
+
+        $("economia-total-ganho").textContent =
+            formatarNumero(estado.totalGanho);
+
+        $("economia-total-gasto").textContent =
+            formatarNumero(estado.totalGasto);
+
+        $("economia-cofrinho").textContent =
+            formatarNumero(estado.cofrinho);
+
+        const porcentagem = Math.min(
+            100,
+            Math.floor(
+                estado.cofrinho / META * 100
+            )
+        );
+
+        $("economia-progresso").style.width =
+            porcentagem + "%";
+
+        $("economia-porcentagem").textContent =
+            porcentagem >= 100
+                ? "100% — Meta alcançada! 💗"
+                : porcentagem + "%";
+    }
+
+    /* ATUALIZAÇÃO GERAL */
+
+    function atualizarTudo() {
+
+        atualizarSaldos();
+
+        atualizarPresenteDiario();
+
+        atualizarLoja();
+
+        atualizarInventario();
+
+        atualizarHistorico();
+    }
+
+    /* INICIALIZAÇÃO */
+
+    atualizarTudo();
+
+    setInterval(() => {
+
+        if (
+            !document.hidden &&
+            tela.classList.contains("ativa")
+        ) {
+
+            atualizarPresenteDiario();
+        }
+
+    }, 1000);
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                estado = carregar();
+
+                atualizarTudo();
+            }
+        }
+    );
+
+    window.addEventListener(
+        "storage",
+        evento => {
+
+            if (evento.key === CHAVE) {
+
+                estado = carregar();
+
+                atualizarTudo();
+            }
+        }
+    );
+
+    const observador = new MutationObserver(() => {
+
+        if (tela.classList.contains("ativa")) {
+
+            estado = carregar();
+
+            atualizarTudo();
+        }
+    });
+
+    observador.observe(tela, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+})();
+
+/* FIM DA ECONOMIA DO AMOR */
+
+/* ========================================
+   INTEGRAÇÃO DAS RECOMPENSAS DA ECONOMIA
+======================================== */
+
+(function iniciarRecompensasEconomia() {
+
+    if (
+        typeof window.receberMoedasAmor !== "function" ||
+        typeof window.consultarEconomiaAmor !== "function"
+    ) return;
+
+    function ler(chave, padrao = {}) {
+
+        try {
+
+            return JSON.parse(
+                localStorage.getItem(chave)
+            ) ?? padrao;
+
+        } catch {
+
+            return padrao;
+        }
+    }
+
+    function hoje() {
+
+        const data = new Date();
+
+        return [
+            data.getFullYear(),
+            String(data.getMonth() + 1).padStart(2, "0"),
+            String(data.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+
+    function recompensar(id, valor, descricao, icone) {
+
+        return window.receberMoedasAmor(
+            id,
+            valor,
+            descricao,
+            icone
+        );
+    }
+
+    /* QUEBRA-CABEÇAS */
+
+    function verificarQuebraCabeca() {
+
+        const recordes = ler(
+            "nosso-amor-quebra-cabeca"
+        );
+
+        Object.keys(recordes).forEach(chave => {
+
+            if (!recordes[chave]) return;
+
+            recompensar(
+                "jogo-quebra-" + chave,
+                20,
+                "Quebra-cabeça concluído",
+                "🧩"
+            );
+        });
+    }
+
+    /* MINI GAMES */
+
+    function verificarMiniGames() {
+
+        const recordes = ler(
+            "nosso-amor-mini-games"
+        );
+
+        const nomes = {
+            memoria: "Jogo da memória",
+            coracoes: "Caça aos corações",
+            mascote: "Desafio do Arrozvaldo",
+            chuva: "Chuva de amor"
+        };
+
+        Object.entries(recordes).forEach(
+            ([chave, pontos]) => {
+
+                if (
+                    typeof pontos !== "number" ||
+                    pontos <= 0
+                ) return;
+
+                const jogo = chave.split("-")[0];
+
+                if (!Object.hasOwn(nomes, jogo)) return;
+
+                recompensar(
+                    "mini-game-" + chave,
+                    20,
+                    nomes[jogo] + " concluído",
+                    "🎮"
+                );
+            }
+        );
+    }
+
+    /* QUIZ DO CASAL */
+
+    function verificarQuiz() {
+
+        const recorde = Number(
+            localStorage.getItem(
+                "nosso-amor-recorde-quiz"
+            )
+        ) || 0;
+
+        if (recorde >= 10) {
+
+            recompensar(
+                "jogo-quiz-dez",
+                20,
+                "Quiz do casal: 10 acertos",
+                "💗"
+            );
+        }
+
+        if (recorde >= 15) {
+
+            recompensar(
+                "jogo-quiz-perfeito",
+                20,
+                "Quiz do casal perfeito",
+                "👑"
+            );
+        }
+    }
+
+    /* CUIDADOS COM ARROZVALDO */
+
+    function verificarArrozvaldo() {
+
+        const mascote = ler(
+            "nosso-amor-arrozvaldo"
+        );
+
+        const cuidados = [
+
+            {
+                id: "refeicao",
+                quantidade: mascote.refeicoes,
+                descricao: "Alimentou o Arrozvaldo",
+                icone: "🍚"
+            },
+
+            {
+                id: "carinho",
+                quantidade: mascote.carinhos,
+                descricao: "Deu carinho ao Arrozvaldo",
+                icone: "💗"
+            },
+
+            {
+                id: "brincadeira",
+                quantidade: mascote.brincadeiras,
+                descricao: "Brincou com o Arrozvaldo",
+                icone: "🐾"
+            }
+
+        ];
+
+        cuidados.forEach(cuidado => {
+
+            const quantidade = Number(
+                cuidado.quantidade
+            ) || 0;
+
+            if (
+                !Number.isSafeInteger(quantidade) ||
+                quantidade < 1
+            ) return;
+
+            const economia =
+                window.consultarEconomiaAmor();
+
+            for (let i = 1; i <= quantidade; i++) {
+
+                const id =
+                    "arrozvaldo-" + cuidado.id + "-" + i;
+
+                if (
+                    Object.hasOwn(
+                        economia.recompensas,
+                        id
+                    )
+                ) continue;
+
+                recompensar(
+                    id,
+                    5,
+                    cuidado.descricao,
+                    cuidado.icone
+                );
+            }
+        });
+    }
+
+    /* CONQUISTAS */
+
+    function verificarConquistas() {
+
+        const conquistas = ler(
+            "nosso-amor-conquistas"
+        );
+
+        Object.keys(conquistas).forEach(id => {
+
+            if (!conquistas[id]) return;
+
+            recompensar(
+                "conquista-" + id,
+                50,
+                "Conquista desbloqueada",
+                "🏆"
+            );
+        });
+    }
+
+    /* CÁPSULAS DO TEMPO */
+
+    function verificarCapsulas() {
+
+        const capsulas = ler(
+            "nosso-amor-capsulas"
+        );
+
+        Object.keys(capsulas).forEach(id => {
+
+            if (!capsulas[id]) return;
+
+            recompensar(
+                "capsula-" + id,
+                25,
+                "Cápsula do tempo aberta",
+                "💌"
+            );
+        });
+    }
+
+    /* CANTINHO DE SENTIMENTOS */
+
+    function verificarSentimentos() {
+
+        const registros = ler(
+            "nosso-amor-humor"
+        );
+
+        const data = hoje();
+
+        if (!registros[data]?.humor) return;
+
+        recompensar(
+            "sentimento-" + data,
+            10,
+            "Sentimento do dia registrado",
+            "💗"
+        );
+    }
+
+    /* VERIFICAÇÃO AUTOMÁTICA */
+
+    let verificando = false;
+
+    function verificarRecompensas() {
+
+        if (verificando || document.hidden) return;
+
+        if (
+            document.body.classList.contains(
+                "app-bloqueado"
+            )
+        ) return;
+
+        verificando = true;
+
+        try {
+
+            verificarQuebraCabeca();
+
+            verificarMiniGames();
+
+            verificarQuiz();
+
+            verificarArrozvaldo();
+
+            verificarConquistas();
+
+            verificarCapsulas();
+
+            verificarSentimentos();
+
+        } catch (erro) {
+
+            console.error(
+                "Erro nas recompensas da economia:",
+                erro
+            );
+
+        } finally {
+
+            verificando = false;
+        }
+    }
+
+    setTimeout(
+        verificarRecompensas,
+        1000
+    );
+
+    setInterval(
+        verificarRecompensas,
+        3000
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                verificarRecompensas();
+            }
+        }
+    );
+
+})();
+
+/* FIM DA INTEGRAÇÃO DAS RECOMPENSAS */

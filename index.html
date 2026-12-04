@@ -11,8 +11,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#10070D">
     <title>Nosso Amor ❤️</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=loja-20261205">
+
+    <!-- FIREBASE CLOUD MESSAGING -->
+
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js"></script>
+
+    <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+
+    <script src="script.js?v=loja-20261205" defer></script>
 </head>
 <body>
 <!-- BLOQUEIO TEMPORÁRIO DO APLICATIVO -->
@@ -80,6 +91,740 @@
 
 </div>
 
+<!-- NOTIFICAÇÕES DE AMOR -->
+
+<section id="notificacoes" class="tela">
+
+    <button class="voltar" data-ir="menu-principal">
+        ← Voltar
+    </button>
+
+    <div class="hero-notificacoes">
+
+        <div class="estrelas-notificacoes">
+            ✧ · ♡ · ✧
+        </div>
+
+        <div class="sino-notificacoes">
+            🔔
+        </div>
+
+        <p class="subtitulo-notificacoes">
+            PEQUENOS LEMBRETES DO NOSSO INFINITO
+        </p>
+
+        <h2>Notificações de amor</h2>
+
+        <div class="ornamento-notificacoes">
+            ✧ ─── ♡ ─── ✧
+        </div>
+
+        <p class="descricao-notificacoes">
+            Porque até nos pequenos detalhes
+            quero lembrar você do quanto é amada.
+        </p>
+
+    </div>
+
+    <!-- ESTATÍSTICAS -->
+
+    <div class="estatisticas-notificacoes">
+
+        <div class="estatistica-notificacao">
+            <span>💌</span>
+            <strong id="total-notificacoes">0</strong>
+            <small>Recebidas</small>
+        </div>
+
+        <div class="estatistica-notificacao">
+            <span>✨</span>
+            <strong id="nao-lidas-notificacoes">0</strong>
+            <small>Não lidas</small>
+        </div>
+
+        <div class="estatistica-notificacao">
+            <span>💗</span>
+            <strong id="lidas-notificacoes">0</strong>
+            <small>Lidas</small>
+        </div>
+
+    </div>
+
+    <!-- AVISO DE NOTIFICAÇÕES DESATIVADAS -->
+
+    <div id="aviso-notificacoes-desativadas" hidden>
+
+        <span>🔕</span>
+
+        <h3>Notificações pausadas</h3>
+
+        <p>
+            Seus lembretes de amor estão desativados,
+            mas suas mensagens continuam guardadas aqui.
+        </p>
+
+        <button
+            class="botao principal"
+            data-ir="configuracoes">
+
+            ABRIR CONFIGURAÇÕES
+
+        </button>
+
+    </div>
+
+    <!-- FILTROS -->
+
+    <div class="filtros-notificacoes">
+
+        <button
+            type="button"
+            class="filtro-notificacao selecionado"
+            data-filtro-notificacao="todas">
+
+            Todas
+
+        </button>
+
+        <button
+            type="button"
+            class="filtro-notificacao"
+            data-filtro-notificacao="nao-lidas">
+
+            Não lidas
+
+        </button>
+
+        <button
+            type="button"
+            class="filtro-notificacao"
+            data-filtro-notificacao="lidas">
+
+            Lidas
+
+        </button>
+
+    </div>
+
+    <!-- MARCAR COMO LIDAS -->
+
+    <button
+        id="marcar-todas-notificacoes"
+        type="button"
+        class="marcar-todas-notificacoes">
+
+        ✓ Marcar todas como lidas
+
+    </button>
+
+    <!-- LISTA DE NOTIFICAÇÕES -->
+
+    <div id="lista-notificacoes"></div>
+
+    <!-- LISTA VAZIA -->
+
+    <div id="notificacoes-vazias" hidden>
+
+        <div class="coracao-notificacoes-vazias">
+            ♡
+        </div>
+
+        <h3>Nenhuma mensagem por aqui...</h3>
+
+        <p>
+            Novos pedacinhos de amor chegarão
+            no momento certo, minha princesa.
+        </p>
+
+    </div>
+
+    <!-- MENSAGEM FINAL -->
+
+    <div class="rodape-notificacoes">
+
+        <span>♥</span>
+
+        <p>
+            Mesmo quando não estamos juntos,
+            meu coração sempre encontra um jeito
+            de estar pertinho do seu.
+        </p>
+
+        <small>
+            COM AMOR, SEMPRE SEU.
+        </small>
+
+    </div>
+
+    <button
+        class="botao principal"
+        data-ir="menu-principal">
+
+        VOLTAR AO NOSSO CANTINHO ♥
+
+    </button>
+
+</section>
+
+<!-- FIM DAS NOTIFICAÇÕES DE AMOR -->
+
+
+<!-- CENTRAL DE CONFIGURAÇÕES -->
+
+<section id="configuracoes" class="tela">
+
+    <button class="voltar"
+            data-ir="menu-principal">
+        ← Voltar
+    </button>
+
+    <div class="config-cabecalho">
+
+        <div class="config-emblema">⚙</div>
+
+        <p class="config-subtitulo">
+            PERSONALIZE NOSSO AMOR
+        </p>
+
+        <h2>Configurações</h2>
+
+        <p>
+            Nosso cantinho do seu jeitinho. ♡
+        </p>
+
+    </div>
+
+    <!-- APARÊNCIA -->
+
+    <div class="config-grupo">
+
+        <h3>✧ Aparência</h3>
+
+        <div class="config-card">
+
+            <h4>Tema do aplicativo</h4>
+
+            <p>
+                Escolha sua combinação favorita.
+            </p>
+
+            <div class="config-temas">
+
+                <button type="button"
+                        class="config-tema selecionado"
+                        data-tema="vinho">
+
+                    <span class="amostra-tema tema-vinho">
+                        ♥
+                    </span>
+
+                    <strong>Vinho</strong>
+
+                </button>
+
+                <button type="button"
+                        class="config-tema"
+                        data-tema="rosa">
+
+                    <span class="amostra-tema tema-rosa">
+                        ♥
+                    </span>
+
+                    <strong>Rosa</strong>
+
+                </button>
+
+                <button type="button"
+                        class="config-tema"
+                        data-tema="lilas">
+
+                    <span class="amostra-tema tema-lilas">
+                        ♥
+                    </span>
+
+                    <strong>Lilás</strong>
+
+                </button>
+
+                <button type="button"
+                        class="config-tema"
+                        data-tema="noturno">
+
+                    <span class="amostra-tema tema-noturno">
+                        ♥
+                    </span>
+
+                    <strong>Noturno</strong>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PERSONALIZAÇÃO -->
+
+    <div class="config-grupo">
+
+        <h3>✧ Personalização</h3>
+
+        <div class="config-card">
+
+            <label class="config-item">
+
+                <span class="config-icone">✨</span>
+
+                <span class="config-descricao">
+
+                    <strong>Animações</strong>
+
+                    <small>
+                        Corações, estrelas e efeitos.
+                    </small>
+
+                </span>
+
+                <span class="config-switch">
+
+                    <input type="checkbox"
+                           id="config-animacoes"
+                           checked>
+
+                    <span class="config-switch-trilho"></span>
+
+                </span>
+
+            </label>
+
+            <label class="config-item">
+
+                <span class="config-icone">💗</span>
+
+                <span class="config-descricao">
+
+                    <strong>Tela de abertura</strong>
+
+                    <small>
+                        Exibir a abertura personalizada.
+                    </small>
+
+                </span>
+
+                <span class="config-switch">
+
+                    <input type="checkbox"
+                           id="config-abertura"
+                           checked>
+
+                    <span class="config-switch-trilho"></span>
+
+                </span>
+
+            </label>
+
+            <label class="config-item">
+
+                <span class="config-icone">🔊</span>
+
+                <span class="config-descricao">
+
+                    <strong>Efeitos sonoros</strong>
+
+                    <small>
+                        Sons das interações compatíveis.
+                    </small>
+
+                </span>
+
+                <span class="config-switch">
+
+                    <input type="checkbox"
+                           id="config-sons">
+
+                    <span class="config-switch-trilho"></span>
+
+                </span>
+
+            </label>
+
+            <label class="config-item">
+
+                <span class="config-icone">🔔</span>
+
+                <span class="config-descricao">
+
+                    <strong>Notificações de amor</strong>
+
+                    <small>
+                        Avisos e lembretes carinhosos.
+                    </small>
+
+                </span>
+
+                <span class="config-switch">
+
+                    <input type="checkbox"
+                           id="config-notificacoes"
+                           checked>
+
+                    <span class="config-switch-trilho"></span>
+
+                </span>
+
+            </label>
+
+            <!-- NOTIFICAÇÕES PUSH NO CELULAR -->
+
+<div class="config-item">
+
+    <span class="config-icone">📲</span>
+
+    <div class="config-descricao">
+
+        <strong>Notificações no celular</strong>
+
+        <small>
+            Receba mensagens de amor mesmo
+            com o aplicativo fechado.
+        </small>
+
+    </div>
+
+</div>
+
+<button
+    id="config-ativar-push"
+    class="config-acao"
+    type="button">
+
+    🔔 Ativar notificações no celular
+
+</button>
+
+<button
+    id="config-desativar-push"
+    class="config-acao"
+    type="button"
+    hidden>
+
+    Desativar notificações no celular
+
+</button>
+
+<p
+    id="config-status-push"
+    class="config-aviso"
+    role="status"
+    aria-live="polite">
+
+    Notificações no celular ainda não ativadas.
+
+</p>
+
+<!-- FIM DAS NOTIFICAÇÕES PUSH -->
+
+
+        </div>
+
+    </div>
+
+    <!-- ATUALIZAÇÕES -->
+
+    <div class="config-grupo">
+
+        <h3>✧ Aplicativo</h3>
+
+        <div class="config-card">
+
+            <button type="button"
+                    id="config-verificar-atualizacao"
+                    class="config-acao">
+
+                <span class="config-icone">🔄</span>
+
+                <span class="config-descricao">
+
+                    <strong>
+                        Verificar atualizações
+                    </strong>
+
+                    <small>
+                        Confira se existem novidades.
+                    </small>
+
+                </span>
+
+                <span>›</span>
+
+            </button>
+
+            <p id="config-status-atualizacao"
+               role="status"
+               hidden></p>
+
+            <div class="config-item">
+
+                <span class="config-icone">📱</span>
+
+                <span class="config-descricao">
+
+                    <strong>Versão instalada</strong>
+
+                    <small>Nosso Amor</small>
+
+                </span>
+
+                <span id="config-versao">
+                    v22
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESTAURAR PREFERÊNCIAS -->
+
+    <div class="config-grupo">
+
+        <button type="button"
+                id="config-restaurar"
+                class="config-restaurar">
+
+            Restaurar configurações padrão
+
+        </button>
+
+        <p class="config-aviso">
+            Suas lembranças, conquistas e progresso
+            não serão apagados.
+        </p>
+
+    </div>
+
+    <!-- SOBRE -->
+
+    <div class="config-sobre">
+
+        <div class="config-coracao">♥</div>
+
+        <h3>Nosso Amor</h3>
+
+        <p>Marco &amp; Alicia</p>
+
+        <p>
+            Deus, você e eu. Hoje e sempre.
+        </p>
+
+        <div class="config-ornamento">
+            ✧ ─── ♡ ─── ✧
+        </div>
+
+        <small>
+            Desenvolvido com amor,
+            especialmente para você.
+        </small>
+
+    </div>
+
+    <button class="botao principal"
+            data-ir="menu-principal">
+
+        VOLTAR AO NOSSO CANTINHO ♥
+
+    </button>
+
+</section>
+
+<!-- FIM DA CENTRAL DE CONFIGURAÇÕES -->
+
+<!-- AVISO FLUTUANTE DE AMOR -->
+
+<div
+    id="aviso-flutuante-notificacao"
+    role="status"
+    aria-live="polite"
+    hidden>
+
+    <div id="icone-aviso-notificacao">
+        💌
+    </div>
+
+    <div class="conteudo-aviso-notificacao">
+
+        <strong id="titulo-aviso-notificacao">
+            Uma mensagem de amor
+        </strong>
+
+        <p id="texto-aviso-notificacao"></p>
+
+    </div>
+
+    <button
+        id="fechar-aviso-notificacao"
+        type="button"
+        aria-label="Fechar aviso">
+
+        ×
+
+    </button>
+
+</div>
+
+<!-- FIM DO AVISO FLUTUANTE -->
+
+
+<!-- TELA DE ABERTURA PERSONALIZADA -->
+
+<div id="abertura-app" hidden>
+
+    <div id="particulas-abertura"
+         aria-hidden="true"></div>
+
+    <div class="abertura-conteudo">
+
+        <div class="abertura-emblema">
+
+            <div class="abertura-anel"></div>
+
+            <div class="abertura-anel-interno"></div>
+
+            <div class="abertura-coracao">
+                ♥
+            </div>
+
+            <div class="abertura-iniciais">
+                M &amp; A
+            </div>
+
+        </div>
+
+        <h1 class="abertura-titulo">
+            Nosso Amor
+        </h1>
+
+        <p class="abertura-nomes">
+            Marco &amp; Alicia
+        </p>
+
+        <div class="abertura-ornamento">
+            ✧ ─── ♡ ─── ✧
+        </div>
+
+        <p class="abertura-frase">
+            Deus, você e eu. Hoje e sempre.
+        </p>
+
+        <div class="abertura-carregamento">
+
+            <div class="abertura-barra">
+
+                <div class="abertura-progresso"></div>
+
+            </div>
+
+            <p>
+                Preparando nosso cantinho...
+            </p>
+
+        </div>
+
+        <p class="abertura-assinatura">
+            UM PEQUENO INFINITO SÓ NOSSO
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FIM DA TELA DE ABERTURA PERSONALIZADA -->
+
+
+<!-- LIBERAÇÃO CINEMATOGRÁFICA -->
+
+<div id="liberacao-cinematografica" hidden>
+
+    <div id="particulas-liberacao"
+         aria-hidden="true"></div>
+
+    <div class="cinema-conteudo">
+
+        <div class="cinema-cadeado">
+            <span>🔓</span>
+        </div>
+
+        <p class="cinema-subtitulo">
+            ✧ A ESPERA ACABOU ✧
+        </p>
+
+        <div class="cinema-coracao">
+            ♥
+        </div>
+
+        <h1 class="cinema-nomes">
+            Marco &amp; Alicia
+        </h1>
+
+        <div class="cinema-ornamento">
+            ✧ ─── ♡ ─── ✧
+        </div>
+
+        <h2 class="cinema-titulo">
+            Bem-vinda ao nosso pequeno infinito!
+        </h2>
+
+        <div class="cinema-mensagem">
+
+            <p>
+                Finalmente chegou a hora, meu amor!
+            </p>
+
+            <p>
+                Cada detalhe deste cantinho foi pensado
+                especialmente para você.
+            </p>
+
+            <p>
+                Aqui estão nossas lembranças, nossos sonhos,
+                nossas brincadeiras e um pedacinho de tudo
+                que sinto por você.
+            </p>
+
+            <p>
+                Que Deus continue abençoando nossa história
+                e que nunca nos faltem motivos para sorrir
+                juntos.
+            </p>
+
+            <strong>
+                Deus, você e eu. Hoje e sempre.
+            </strong>
+
+        </div>
+
+        <button id="entrar-liberacao"
+                class="cinema-botao"
+                type="button">
+
+            ENTRAR NO NOSSO MUNDINHO ♥
+
+        </button>
+
+        <p class="cinema-assinatura">
+            Feito exclusivamente para você,
+            com amor, do seu mor. ♡
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FIM DA LIBERAÇÃO CINEMATOGRÁFICA -->
+
+
     <div id="coracoes" aria-hidden="true"></div>
 
     <main class="app">
@@ -114,6 +859,31 @@
     <div class="menu-romantico">
 
         <div class="menu-identidade">
+<button
+    class="botao-notificacoes-menu"
+    data-ir="notificacoes"
+    type="button"
+    aria-label="Notificações de amor"
+    title="Notificações de amor">
+
+    <span>🔔</span>
+
+    <span id="contador-notificacoes" hidden>
+        0
+    </span>
+
+</button>
+
+            <button
+    class="botao-configuracoes-menu"
+    data-ir="configuracoes"
+    type="button"
+    aria-label="Configurações"
+    title="Configurações">
+
+    ⚙
+
+</button>
             <span>♡ Nosso Amor</span>
             <small>✧ DESDE 07.09.26</small>
         </div>
@@ -413,6 +1183,12 @@
     <i>›</i>
 </button>
 
+        <button class="categoria-item" data-ir="humor">
+    <span>🥰</span>
+    <strong>Como você está hoje?</strong>
+    <i>›</i>
+</button>
+
         <button class="categoria-item" data-ir="pote-amor">
             <span>🫙</span>
             <strong>Nosso pote de amor diário</strong>
@@ -559,6 +1335,12 @@
             <strong>Nossas conquistas do amor</strong>
             <i>›</i>
         </button>
+
+        <button class="categoria-item" data-ir="economia">
+    <span>💰</span>
+    <strong>Economia do Amor</strong>
+    <i>›</i>
+</button>
 
     </div>
 
@@ -3234,6 +4016,544 @@
 <section id="boa-noite" class="tela novo-amor"><button class="voltar" data-ir="categoria-amor">← Voltar à categoria</button><div class="novo-hero"><span>🌙</span><small>✧ NOSSO PEQUENO INFINITO ✧</small><h2>Nosso Cantinho de Boa Noite</h2></div><div class="noite-ceu"><span>☾</span><p>Que Deus cuide dos seus sonhos.</p></div><div class="novo-painel"><h3>Uma mensagem para sua noite</h3><p id="noite-frase"></p><button class="botao" id="noite-outra">Outra mensagem ♥</button></div><div class="novo-painel"><h3>Nossa oração</h3><p>Senhor, obrigada por mais um dia. Guarda nossos corações, nossas famílias e nossos sonhos. Que possamos descansar em paz e acordar com fé, carinho e esperança. Amém.</p><button class="botao" id="noite-oracao">Marcar oração de hoje</button><p id="noite-total"></p></div><div class="novo-painel"><h3>Nossa música para descansar</h3><audio id="noite-audio" controls preload="none"></audio><p>Escolha dar play quando quiser.</p></div><button class="botao principal" data-ir="menu-principal">VOLTAR AO NOSSO CANTINHO ♥</button></section>
 <section id="calendario-amor" class="tela novo-amor"><button class="voltar" data-ir="categoria-surpresas">← Voltar à categoria</button><div class="novo-hero"><span>🎁</span><small>✧ NOSSO PEQUENO INFINITO ✧</small><h2>Calendário de Surpresas</h2></div><p class="introducao">30 pequenos presentes, um por dia a partir da sua primeira visita.</p><div class="novo-painel"><p id="cal-progresso"></p><progress id="cal-barra" max="30" value="0"></progress><p id="cal-espera"></p></div><div id="cal-grade" class="novo-grade"></div><div id="cal-presente" class="novo-painel" hidden aria-live="polite"></div><button class="botao principal" data-ir="menu-principal">VOLTAR AO NOSSO CANTINHO ♥</button></section>
 <section id="livro-amor" class="tela novo-amor"><button class="voltar" data-ir="categoria-historia">← Voltar à categoria</button><div class="novo-hero"><span>📖</span><small>✧ NOSSO PEQUENO INFINITO ✧</small><h2>O Livro da Nossa História</h2></div><div class="novo-livro"><p id="livro-num"></p><img id="livro-foto" alt="Nossa lembrança"><h3 id="livro-titulo"></h3><p id="livro-texto"></p><div class="novo-grade"><button id="livro-anterior">← Anterior</button><button id="livro-proximo">Próximo →</button></div><button class="botao" id="livro-marcar">♡ Guardar capítulo favorito</button><p id="livro-progresso"></p></div><button class="botao principal" data-ir="menu-principal">VOLTAR AO NOSSO CANTINHO ♥</button></section>
+
+        <!-- COMO VOCÊ ESTÁ HOJE -->
+
+<section id="humor" class="tela tela-humor">
+
+    <button class="voltar" data-ir="categoria-amor">
+        ← Voltar
+    </button>
+
+    <div class="humor-cabecalho">
+        <div class="humor-coracao">💗</div>
+
+        <h2>Como você está hoje?</h2>
+
+        <p>
+            Seu coração também merece cuidado,
+            minha princesa.
+        </p>
+    </div>
+
+    <div class="humor-painel">
+
+        <h3>O que você está sentindo?</h3>
+
+        <div class="humor-grade">
+
+            <button class="humor-opcao" data-humor="apaixonada">
+                <span>🥰</span>
+                <strong>Apaixonada</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="feliz">
+                <span>😊</span>
+                <strong>Feliz</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="tranquila">
+                <span>😌</span>
+                <strong>Tranquila</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="triste">
+                <span>😢</span>
+                <strong>Triste</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="ansiosa">
+                <span>😰</span>
+                <strong>Ansiosa</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="cansada">
+                <span>😴</span>
+                <strong>Cansada</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="irritada">
+                <span>😡</span>
+                <strong>Irritada</strong>
+            </button>
+
+            <button class="humor-opcao" data-humor="saudade">
+                <span>🥺</span>
+                <strong>Com saudade</strong>
+            </button>
+
+        </div>
+
+        <div id="humor-mensagem" class="humor-mensagem" hidden>
+            <span id="humor-mensagem-icone">💌</span>
+
+            <h3>Uma mensagem para você</h3>
+
+            <p id="humor-mensagem-texto"></p>
+        </div>
+
+        <div class="humor-diario">
+
+            <h3>Quer desabafar um pouquinho?</h3>
+
+            <p>
+                Este espaço é só seu.
+                Escreva o que quiser, sem pressão.
+            </p>
+
+            <textarea
+                id="humor-anotacao"
+                maxlength="1000"
+                placeholder="Hoje eu estou me sentindo..."
+            ></textarea>
+
+            <span id="humor-contador">0/1000</span>
+
+            <button
+                id="humor-salvar"
+                class="humor-salvar"
+                disabled
+            >
+                ♥ GUARDAR MEU SENTIMENTO
+            </button>
+
+            <p id="humor-aviso" aria-live="polite"></p>
+
+            <small>
+                🔒 Seus registros ficam neste dispositivo.
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="humor-estatisticas">
+
+        <h3>Meu cantinho de sentimentos</h3>
+
+        <div class="humor-estatisticas-grade">
+
+            <div>
+                <strong id="humor-total">0</strong>
+                <span>Dias registrados</span>
+            </div>
+
+            <div>
+                <strong id="humor-semana">0</strong>
+                <span>Nesta semana</span>
+            </div>
+
+            <div>
+                <strong id="humor-mes">0</strong>
+                <span>Neste mês</span>
+            </div>
+
+            <div>
+                <strong id="humor-frequente">—</strong>
+                <span>Mais frequente</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="humor-calendario">
+
+        <h3>📅 Calendário dos sentimentos</h3>
+
+        <div class="humor-calendario-topo">
+
+            <button id="humor-mes-anterior">‹</button>
+
+            <strong id="humor-calendario-titulo"></strong>
+
+            <button id="humor-mes-seguinte">›</button>
+
+        </div>
+
+        <div class="humor-dias-semana">
+            <span>Dom</span>
+            <span>Seg</span>
+            <span>Ter</span>
+            <span>Qua</span>
+            <span>Qui</span>
+            <span>Sex</span>
+            <span>Sáb</span>
+        </div>
+
+        <div id="humor-calendario-dias"></div>
+
+    </div>
+
+    <div class="humor-historico">
+
+        <h3>📖 Meu diário de sentimentos</h3>
+
+        <div id="humor-historico-lista"></div>
+
+        <p id="humor-historico-vazio">
+            Seus sentimentos guardados aparecerão aqui.
+        </p>
+
+    </div>
+
+    <div class="humor-frase-final">
+        <span>♥</span>
+
+        <p>
+            Nos dias bons e nos dias difíceis,
+            meu carinho por você continua.
+        </p>
+
+        <strong>Deus, você e eu. Hoje e sempre.</strong>
+    </div>
+
+    <button
+        class="botao principal"
+        data-ir="categoria-amor"
+    >
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- FIM DO CANTINHO DE SENTIMENTOS -->
+
+        <!-- ========================================
+     ECONOMIA DO AMOR
+========================================= -->
+
+<section id="economia" class="tela tela-economia">
+
+    <button class="voltar" data-ir="categoria-futuro">
+        ← Voltar
+    </button>
+
+    <div class="economia-cabecalho">
+
+        <div class="economia-icone">💰</div>
+
+        <h2>Economia do Amor</h2>
+
+        <p>
+            Cada pequeno momento do nosso amor
+            vale um pouquinho mais.
+        </p>
+
+    </div>
+
+    <!-- SALDO -->
+
+    <div class="economia-carteira">
+
+        <span>Seu saldo de amor</span>
+
+        <div class="economia-saldo">
+
+            <span>🪙</span>
+
+            <strong id="economia-saldo">0</strong>
+
+        </div>
+
+        <p>Moedas do Amor</p>
+
+        <div class="economia-resumo">
+
+            <div>
+                <strong id="economia-total-ganho">0</strong>
+                <span>Total recebido</span>
+            </div>
+
+            <div>
+                <strong id="economia-total-gasto">0</strong>
+                <span>Total gasto</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECOMPENSA DIÁRIA -->
+
+    <div class="economia-diaria">
+
+        <span class="economia-presente">🎁</span>
+
+        <h3>Seu presente diário</h3>
+
+        <p>
+            Um presentinho especial para você
+            todos os dias.
+        </p>
+
+        <strong class="economia-valor">
+            +10 moedas
+        </strong>
+
+        <button
+            id="economia-resgatar"
+            class="economia-botao"
+        >
+            RESGATAR PRESENTE ♥
+        </button>
+
+        <p id="economia-tempo-diario"></p>
+
+    </div>
+
+    <!-- FORMAS DE GANHAR -->
+
+    <div class="economia-painel">
+
+        <h3>✨ Como ganhar moedas</h3>
+
+        <div class="economia-recompensas">
+
+            <div class="economia-recompensa">
+                <span>🎁</span>
+
+                <div>
+                    <strong>Presente diário</strong>
+                    <small>Uma vez por dia</small>
+                </div>
+
+                <b>+10</b>
+            </div>
+
+            <div class="economia-recompensa">
+                <span>🎮</span>
+
+                <div>
+                    <strong>Completar jogos</strong>
+                    <small>Novos desafios concluídos</small>
+                </div>
+
+                <b>+20</b>
+            </div>
+
+            <div class="economia-recompensa">
+                <span>🐾</span>
+
+                <div>
+                    <strong>Cuidar do Arrozvaldo</strong>
+                    <small>Cuidados válidos com nosso mascote</small>
+                </div>
+
+                <b>+5</b>
+            </div>
+
+            <div class="economia-recompensa">
+                <span>🏆</span>
+
+                <div>
+                    <strong>Desbloquear conquistas</strong>
+                    <small>Uma recompensa por conquista</small>
+                </div>
+
+                <b>+50</b>
+            </div>
+
+            <div class="economia-recompensa">
+                <span>💌</span>
+
+                <div>
+                    <strong>Abrir cápsulas</strong>
+                    <small>Uma recompensa por cápsula</small>
+                </div>
+
+                <b>+25</b>
+            </div>
+
+            <div class="economia-recompensa">
+                <span>💗</span>
+
+                <div>
+                    <strong>Registrar sentimentos</strong>
+                    <small>Uma vez por dia</small>
+                </div>
+
+                <b>+10</b>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COFRINHO -->
+
+    <div class="economia-cofrinho">
+
+        <div class="economia-cofrinho-icone">🐷</div>
+
+        <h3>Nosso cofrinho</h3>
+
+        <p>
+            Guardando um pouquinho de amor
+            para nossos sonhos.
+        </p>
+
+        <div class="economia-cofrinho-saldo">
+
+            <span>🪙</span>
+
+            <strong id="economia-cofrinho">0</strong>
+
+        </div>
+
+        <div class="economia-meta">
+
+            <span>Nossa meta: 1.000 moedas</span>
+
+            <div class="economia-barra">
+
+                <div id="economia-progresso"></div>
+
+            </div>
+
+            <strong id="economia-porcentagem">0%</strong>
+
+        </div>
+
+        <input
+            type="number"
+            id="economia-quantidade"
+            min="1"
+            step="1"
+            placeholder="Quantidade de moedas"
+        >
+
+        <div class="economia-cofrinho-acoes">
+
+            <button
+                id="economia-depositar"
+                class="economia-botao"
+            >
+                Guardar
+            </button>
+
+            <button
+                id="economia-retirar"
+                class="economia-botao secundario"
+            >
+                Retirar
+            </button>
+
+        </div>
+
+        <p id="economia-aviso-cofrinho"
+           aria-live="polite"></p>
+
+    </div>
+
+    <!-- LOJINHA -->
+
+    <div class="economia-painel">
+
+        <h3>🛍️ Lojinha do Amor</h3>
+
+        <p class="economia-descricao">
+            Troque suas moedas por recompensas românticas.
+            Cada vale pode ser comprado uma vez; combine a entrega pelo WhatsApp.
+        </p>
+
+        <div id="economia-loja"
+             class="economia-loja"></div>
+
+        <p id="economia-aviso-loja"
+           aria-live="polite"></p>
+
+    </div>
+
+    <!-- INVENTÁRIO -->
+
+    <div class="economia-painel">
+
+        <h3>🎒 Meus vales</h3>
+
+        <div id="economia-inventario"
+             class="economia-inventario"></div>
+
+        <p id="economia-inventario-vazio">
+            Seus vales comprados aparecerão aqui.
+        </p>
+
+    </div>
+
+    <!-- HISTÓRICO -->
+
+    <div class="economia-painel">
+
+        <h3>📜 Histórico de moedas</h3>
+
+        <div class="economia-filtros">
+
+            <button
+                class="economia-filtro ativo"
+                data-economia-filtro="todos"
+            >
+                Todos
+            </button>
+
+            <button
+                class="economia-filtro"
+                data-economia-filtro="ganhos"
+            >
+                Ganhos
+            </button>
+
+            <button
+                class="economia-filtro"
+                data-economia-filtro="gastos"
+            >
+                Gastos
+            </button>
+
+        </div>
+
+        <div id="economia-historico"></div>
+
+        <p id="economia-historico-vazio">
+            Nenhuma movimentação por enquanto.
+        </p>
+
+    </div>
+
+    <!-- MENSAGEM FINAL -->
+
+    <div class="economia-frase-final">
+
+        <span>💗</span>
+
+        <p>
+            A maior riqueza da minha vida
+            não pode ser comprada.
+        </p>
+
+        <h3>É ter você comigo.</h3>
+
+        <small>
+            Deus, você e eu. Hoje e sempre.
+        </small>
+
+    </div>
+
+    <p class="economia-aviso-virtual">
+        As Moedas do Amor são exclusivamente virtuais
+        e não possuem valor em dinheiro real.
+    </p>
+
+    <button
+        class="botao principal"
+        data-ir="categoria-futuro"
+    >
+        VOLTAR AO NOSSO CANTINHO ♥
+    </button>
+
+</section>
+
+<!-- FIM DA ECONOMIA DO AMOR -->
+
 </main>
 </body>
 </html>
