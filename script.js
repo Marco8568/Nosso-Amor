@@ -10111,6 +10111,23 @@ const CHAVE_VAPID_PUSH =
 
 let messagingPush = null;
 
+// Cadastro privado por convite (o código não fica no repositório).
+const CHAVE_CONVITE_PUSH = "nosso-amor-convite-push";
+const conviteRecebido = new URLSearchParams(location.hash.slice(1)).get("convite");
+if (conviteRecebido && /^[a-f0-9]{48}$/.test(conviteRecebido)) {
+    localStorage.setItem(CHAVE_CONVITE_PUSH, conviteRecebido);
+    history.replaceState(null, "", location.pathname + location.search);
+}
+async function registrarPushNaNuvem(token) {
+    const convite = localStorage.getItem(CHAVE_CONVITE_PUSH);
+    if (!convite) throw new Error("Abra o link privado de convite para ativar as notificações.");
+    const uid = await window.identificarDispositivoNossoAmor();
+    if (!uid) throw new Error("Não foi possível autenticar o dispositivo.");
+    await firebase.firestore().collection("convitesPush").doc(convite).update({uid, token});
+}
+
+
+
 async function inicializarFirebasePush() {
 
     try {
@@ -10131,7 +10148,7 @@ async function inicializarFirebasePush() {
             return false;
         }
 
-        if (!firebase.messaging.isSupported()) {
+        if (!(await firebase.messaging.isSupported())) {
             return false;
         }
 
@@ -10252,6 +10269,7 @@ async function ativarNotificacoesPush() {
 
         }
 
+        await registrarPushNaNuvem(token);
         localStorage.setItem(
             "nosso-amor-push-token",
             token
@@ -10272,7 +10290,7 @@ async function ativarNotificacoesPush() {
         );
 
         status.textContent =
-            "Não foi possível ativar. Tente novamente.";
+            erro.message || "Não foi possível ativar. Tente novamente.";
 
     } finally {
 
@@ -10335,6 +10353,9 @@ await messagingPush.getToken({
 });
 
 await messagingPush.deleteToken();
+if (localStorage.getItem(CHAVE_CONVITE_PUSH)) {
+    await registrarPushNaNuvem("");
+}
 
         localStorage.removeItem(
             "nosso-amor-push-token"
@@ -12950,3 +12971,14 @@ window.identificarDispositivoNossoAmor = async function () {
 })();
 
 /* FIM DA INTEGRAÇÃO DAS RECOMPENSAS */
+
+// Atualiza o token quando o dispositivo autorizado volta ao app.
+window.addEventListener("load", async () => {
+    if (!localStorage.getItem(CHAVE_CONVITE_PUSH) || !localStorage.getItem("nosso-amor-push-token") || !window.Notification || Notification.permission !== "granted") return;
+    try {
+        if (!(await inicializarFirebasePush())) return;
+        const registro = await navigator.serviceWorker.ready;
+        const token = await messagingPush.getToken({vapidKey: CHAVE_VAPID_PUSH, serviceWorkerRegistration: registro});
+        if (token) { await registrarPushNaNuvem(token); localStorage.setItem("nosso-amor-push-token", token); }
+    } catch (erro) { console.warn("Cadastro push pendente:", erro); }
+});
