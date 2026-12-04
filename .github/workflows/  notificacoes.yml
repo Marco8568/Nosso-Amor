@@ -25,7 +25,6 @@ jobs:
       - name: Enviar notificacao
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          FCM_TOKEN: ${{ secrets.FCM_TOKEN }}
           HORARIO: ${{ github.event.schedule }}
 
         run: |
@@ -36,7 +35,7 @@ jobs:
           import firebase_admin
 
           from datetime import datetime, timezone, timedelta
-          from firebase_admin import credentials, messaging
+          from firebase_admin import credentials, messaging, firestore
 
           cred = credentials.Certificate(
               json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"])
@@ -226,22 +225,21 @@ jobs:
           }
 
           def enviar(identificador, titulo, texto, icone, tipo):
-
-              mensagem = messaging.Message(
-                  data={
-                      "id": identificador,
-                      "titulo": titulo,
-                      "mensagem": texto,
-                      "icone": icone,
-                      "tipo": tipo
-                  },
-                  token=os.environ["FCM_TOKEN"]
-              )
-
-              resposta = messaging.send(mensagem)
-
-              print("Categoria:", tipo)
-              print("Notificacao aceita pelo Firebase:", resposta)
+              banco = firestore.client()
+              tokens = {doc.to_dict().get("token") for doc in banco.collection("convitesPush").stream()}
+              tokens = {t for t in tokens if isinstance(t, str) and t}
+              if not tokens:
+                  print("Nenhum dispositivo cadastrado.")
+                  return
+              for token in tokens:
+                  try:
+                      messaging.send(messaging.Message(data={
+                          "id": identificador, "titulo": titulo,
+                          "mensagem": texto, "icone": icone, "tipo": tipo
+                      }, token=token))
+                      print("Notificacao aceita pelo Firebase:", tipo)
+                  except messaging.UnregisteredError:
+                      print("Dispositivo nao registrado; precisa reativar.")
 
           # NOTIFICACOES DAS CAPSULAS
 
