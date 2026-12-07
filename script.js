@@ -1686,7 +1686,7 @@ if (document.readyState === "loading") {
             alternativas: [
                 "Aliança",
                 "Velha Infância",
-                "Te Amo Disgraça",
+                "pouca pausa",
                 "Ainda Bem"
             ],
             correta: 2
