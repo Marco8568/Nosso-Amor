@@ -89,7 +89,7 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
-const CACHE_NAME = "nosso-amor-v24";
+const CACHE_NAME = "nosso-amor-v25";
 
 const ARQUIVOS = [
     "./",
